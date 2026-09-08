@@ -135,6 +135,54 @@ class CAPF_WhatsApp_API {
 	 * @return array          Response array with 'success' bool and 'response' string.
 	 */
 	public static function send_message( string $to, string $message, string $integration_slug = '' ): array {
+		return self::send_with_settings(
+			$to,
+			$message,
+			array(
+				'message_type'          => self::get_message_type( $integration_slug ),
+				'template_name'         => self::get_template_name( $integration_slug ),
+				'template_language'     => self::get_template_language( $integration_slug ),
+				'template_no_variables' => self::is_template_no_variables( $integration_slug ),
+			)
+		);
+	}
+
+	/**
+	 * Send a message using an already-resolved settings array — used by the
+	 * named-template trigger path, where each named template (e.g. "Welcome",
+	 * "Follow-up") carries its own message_type/template_name/language/
+	 * no_variables instead of one shared set per integration. Skips the
+	 * option-based lookup that send_message() does by slug.
+	 *
+	 * @param string $to       Recipient phone.
+	 * @param string $message  Plain text message / template body variable.
+	 * @param array  $settings message_type, template_name, template_language, template_no_variables.
+	 * @return array
+	 */
+	public static function send_message_with_settings( string $to, string $message, array $settings ): array {
+		return self::send_with_settings(
+			$to,
+			$message,
+			array(
+				'message_type'          => ( 'template' === ( $settings['message_type'] ?? 'text' ) ) ? 'template' : 'text',
+				'template_name'         => sanitize_text_field( $settings['template_name'] ?? '' ),
+				'template_language'     => sanitize_text_field( $settings['template_language'] ?? 'en_US' ),
+				'template_no_variables' => ! empty( $settings['template_no_variables'] ),
+			)
+		);
+	}
+
+	/**
+	 * Shared send path once message-format settings are resolved, regardless
+	 * of whether they came from the per-integration option (send_message) or
+	 * a named template row (send_message_with_settings).
+	 *
+	 * @param string $to       Recipient phone.
+	 * @param string $message  Plain text message / template body variable.
+	 * @param array  $settings message_type, template_name, template_language, template_no_variables.
+	 * @return array
+	 */
+	private static function send_with_settings( string $to, string $message, array $settings ): array {
 		$token           = self::get_token();
 		$phone_number_id = self::get_phone_number_id();
 
@@ -150,8 +198,8 @@ class CAPF_WhatsApp_API {
 			);
 		}
 
-		if ( 'template' === self::get_message_type( $integration_slug ) ) {
-			return self::send_template_message( $to, $message, $token, $phone_number_id, $integration_slug );
+		if ( 'template' === $settings['message_type'] ) {
+			return self::send_template_message_with_settings( $to, $message, $token, $phone_number_id, $settings );
 		}
 
 		return self::send_text_message( $to, $message, $token, $phone_number_id );
@@ -190,15 +238,16 @@ class CAPF_WhatsApp_API {
 	 * @param string $message         Body variable for {{1}} if the template expects one.
 	 * @param string $token           Access token.
 	 * @param string $phone_number_id Phone Number ID.
+	 * @param array  $settings        template_name, template_language, template_no_variables (already resolved).
 	 * @return array
 	 */
-	private static function send_template_message( string $to, string $message, string $token, string $phone_number_id, string $slug = '' ): array {
-		$template_name = self::get_template_name( $slug );
+	private static function send_template_message_with_settings( string $to, string $message, string $token, string $phone_number_id, array $settings ): array {
+		$template_name = $settings['template_name'] ?? '';
 
 		if ( empty( $template_name ) ) {
 			return array(
 				'success'  => false,
-				'response' => __( 'Message Type is set to "Template" but no Template Name is configured. Please go to WA Funnel → Settings.', 'captain-funnel' ),
+				'response' => __( 'Message Type is set to "Template" but no Template Name is configured. Please go to WA Funnel → Settings (or this named template\'s settings).', 'captain-funnel' ),
 			);
 		}
 
@@ -207,7 +256,7 @@ class CAPF_WhatsApp_API {
 		$template_payload = array(
 			'name'     => $template_name,
 			'language' => array(
-				'code' => self::get_template_language( $slug ),
+				'code' => $settings['template_language'] ?? 'en_US',
 			),
 		);
 
@@ -215,7 +264,7 @@ class CAPF_WhatsApp_API {
 		// This is required for templates like 'hello_world' that have zero placeholders.
 		// If variables are expected, split message by | to support multiple variables:
 		//   "Hello {name}|{phone}" → {{1}} = name, {{2}} = phone
-		if ( ! self::is_template_no_variables( $slug ) && '' !== trim( wp_strip_all_tags( $message ) ) ) {
+		if ( empty( $settings['template_no_variables'] ) && '' !== trim( wp_strip_all_tags( $message ) ) ) {
 			$raw_parts  = explode( '|', wp_strip_all_tags( $message ) );
 			$parameters = array();
 			foreach ( $raw_parts as $part ) {

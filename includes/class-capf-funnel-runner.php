@@ -193,13 +193,36 @@ class CAPF_Funnel_Runner {
 	 * CAPF_WhatsApp_API::send_message() never block the request that
 	 * originally triggered the notification.
 	 *
-	 * @param int    $log_id  Log row ID to update.
-	 * @param string $phone   Recipient phone.
-	 * @param string $message Message body.
-	 * @param string $slug    Integration slug (for message_type/template overrides).
+	 * @param int          $log_id            Log row ID to update.
+	 * @param string       $phone             Recipient phone.
+	 * @param string       $message           Message body.
+	 * @param string|array $slug_or_settings  Either an integration slug (string — old behaviour,
+	 *                                        used by Funnels/admin notifications/test messages,
+	 *                                        resolves message settings from the per-integration
+	 *                                        option), or an already-resolved named-template
+	 *                                        settings array (message_type/template_name/
+	 *                                        template_language/template_no_variables — used by
+	 *                                        the per-form named-template trigger path).
 	 */
-	public function dispatch_message( int $log_id, string $phone, string $message, string $slug = '' ): void {
-		$result = CAPF_WhatsApp_API::send_message( $phone, $message, $slug );
+	public function dispatch_message( int $log_id, string $phone, string $message, $slug_or_settings = '' ): void {
+		// Guard against WP-Cron firing this exact scheduled event more than
+		// once — a known WP-Cron quirk under concurrent/overlapping requests
+		// where the same event runs twice before it's removed from the
+		// schedule. Without this, a single trigger with exactly one log row
+		// can still result in two real outbound WhatsApp sends, since
+		// update_status() below is idempotent (an UPDATE by id) and would
+		// never reveal that the send itself ran twice.
+		if ( $log_id ) {
+			$guard_key = 'capf_dispatch_sent_' . $log_id;
+			if ( get_transient( $guard_key ) ) {
+				return;
+			}
+			set_transient( $guard_key, 1, MINUTE_IN_SECONDS );
+		}
+
+		$result = is_array( $slug_or_settings )
+			? CAPF_WhatsApp_API::send_message_with_settings( $phone, $message, $slug_or_settings )
+			: CAPF_WhatsApp_API::send_message( $phone, $message, (string) $slug_or_settings );
 
 		if ( $log_id ) {
 			CAPF_Logger::update_status( $log_id, $result['success'] ? 'sent' : 'failed', $result['response'] );

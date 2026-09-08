@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, automation, notifications, whatsapp cloud api
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,6 +92,8 @@ Send a test WhatsApp message directly from the Settings screen to confirm your M
 * Any WordPress site collecting leads through Elementor Forms, WPForms, Contact Form 7, Gravity Forms, or Fluent Forms
 
 With automated order notifications, bulk broadcasts, multi step funnels, dynamic message templates, wide integration support, detailed logs, and a fully accessible dark and light mode dashboard, <strong>Captain Funnel</strong> gives you everything you need to run reliable WhatsApp communication for your WordPress or WooCommerce website using Meta's own official API.
+
+[YouTube Tutorials](https://www.youtube.com/@captaininfotech) | [Facebook Community](https://www.facebook.com/people/Captain-InfoTech/61590753579945/) | [Free Support](https://wordpress.org/support/plugin/captain-funnel/)
 
 == How It Works ==
 
@@ -261,6 +263,19 @@ No data is collected, stored, or shared by the plugin author. All API credential
 The full source code, including build tools, is included in the plugin package under the `src/` directory. Build instructions are provided in `package.json`.
 
 == Changelog ==
+
+= 1.1.0 (07/09/2026) =
+* New: Elementor Forms : Added a native "WhatsApp (Captain Funnel)" action under Actions After Submit.
+* New: Elementor Forms : Added a Template dropdown in the "WhatsApp (Captain Funnel)" section to select a configured WhatsApp template after enabling the action.
+* New: Elementor Forms : Added an Elementor Forms integration video to the Integrations page, showing how to set up the "WhatsApp (Captain Funnel)" action.
+* New: Elementor Forms : Added support for multiple forms per trigger. Each form can now select its own WhatsApp template from the form's settings.
+* New: Gravity Forms : Added a per-form "WhatsApp" tab under Form Settings, allowing you to enable or disable WhatsApp messages and select a named template for each form.
+* New: Gravity Forms : Added support for multiple forms per trigger. Each form can now select its own WhatsApp template from the form's settings.
+* New: Fluent Forms : Added support for multiple forms per trigger. Each form can now select its own WhatsApp template from the form's settings.
+* New: WPForms : Added a per-form "WhatsApp" tab under the builder's Settings panel, allowing you to enable or disable WhatsApp messages and select a named template for each form.
+* New: Quick Support : Added a new Quick Support option for easier access to support and assistance.
+* Improvement: Integrations Page : Redesigned the Integrations page with an improved layout and user experience.
+* Fix: Minor bug fixes and overall improvements for better stability and performance.
 
 = 1.0.0 (01/09/2026) =
 * New: Initial release.

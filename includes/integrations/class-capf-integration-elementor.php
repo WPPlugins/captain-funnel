@@ -25,7 +25,7 @@ class CAPF_Integration_Elementor extends CAPF_Integration_Base {
 		return array(
 			'elementor_form_submitted' => array(
 				'label'       => __( 'Form Submitted', 'captain-funnel' ),
-				'description' => __( 'Fires when any Elementor form is submitted on the site. To be picked up correctly: set your Phone field\'s Elementor field type to "Tel" (preferred), or name its Field ID / Label one of: phone, whatsapp, mobile, tel, phone_number. Name field ID/Label should be one of: name, full_name, your_name, fname. Forms with no detected phone number will only notify the admin, not the visitor.', 'captain-funnel' ),
+				'description' => __( 'Fires when a form that has the "WhatsApp (Captain Funnel)" action added is submitted. Add this action from that form\'s "Actions After Submit" panel in the Elementor editor — only forms with the action added will trigger this. To be picked up correctly: set your Phone field\'s Elementor field type to "Tel" (preferred), or name its Field ID / Label one of: phone, whatsapp, mobile, tel, phone_number. Name field ID/Label should be one of: name, full_name, your_name, fname. Forms with no detected phone number will only notify the admin, not the visitor.', 'captain-funnel' ),
 				'variables'   => array(
 					'{form_name}'    => __( 'Form name (set in Elementor form widget)', 'captain-funnel' ),
 					'{form_id}'      => __( 'Elementor form widget ID', 'captain-funnel' ),
@@ -40,17 +40,41 @@ class CAPF_Integration_Elementor extends CAPF_Integration_Base {
 		);
 	}
 
+	/**
+	 * Register hooks. Unlike other integrations, Elementor does NOT hook a
+	 * site-wide "any form submitted" event — it registers a native Elementor
+	 * Pro form action ("WhatsApp (Captain Funnel)") that the site owner adds
+	 * per-form, from that form's own "Actions After Submit" panel in the
+	 * Elementor editor. Only forms with the action attached will fire.
+	 */
 	public function register_hooks(): void {
-		add_action( 'elementor_pro/forms/new_record', array( $this, 'on_submit' ), 10, 2 );
+		add_action( 'elementor_pro/forms/actions/register', array( $this, 'register_elementor_action' ) );
 	}
 
 	/**
-	 * Handle a new Elementor form submission.
+	 * Register our custom "WhatsApp (Captain Funnel)" action with Elementor
+	 * Pro's per-form "Actions After Submit" system.
 	 *
-	 * @param \ElementorPro\Modules\Forms\Classes\Form_Record $record       Submission record.
-	 * @param mixed                                           $ajax_handler Ajax handler instance.
+	 * @param mixed $action_registrar Elementor's \ElementorPro\Modules\Forms\Registrars\Form_Actions_Registrar.
 	 */
-	public function on_submit( $record, $ajax_handler ): void {
+	public function register_elementor_action( $action_registrar ): void {
+		if ( ! class_exists( '\ElementorPro\Modules\Forms\Classes\Action_Base' ) ) {
+			return;
+		}
+
+		require_once __DIR__ . '/class-capf-elementor-whatsapp-action.php';
+		$action_registrar->register( new CAPF_Elementor_WhatsApp_Action( $this ) );
+	}
+
+	/**
+	 * Handle a form submission coming from our "WhatsApp (Captain Funnel)"
+	 * per-form action. Public (rather than the old private on_submit) so
+	 * CAPF_Elementor_WhatsApp_Action::run() can call it — only for forms
+	 * that actually have this action attached.
+	 *
+	 * @param \ElementorPro\Modules\Forms\Classes\Form_Record $record Submission record.
+	 */
+	public function handle_submission( $record ): void {
 		if ( ! is_object( $record ) || ! method_exists( $record, 'get' ) ) {
 			return;
 		}
@@ -69,9 +93,10 @@ class CAPF_Integration_Elementor extends CAPF_Integration_Base {
 
 		$phone = $this->extract_phone( $fields );
 
-		$post_id     = $record->get( 'post_id' );
-		$form_name   = sanitize_text_field( $settings['form_name'] ?? '' );
-		$page_title  = $post_id ? get_the_title( $post_id ) : '';
+		$post_id        = $record->get( 'post_id' );
+		$form_name      = sanitize_text_field( $settings['form_name'] ?? '' );
+		$page_title     = $post_id ? get_the_title( $post_id ) : '';
+		$template_label = sanitize_key( $settings['capf_whatsapp_template'] ?? 'default' );
 
 		$vars = array(
 			'{form_name}'    => $form_name,
@@ -94,7 +119,7 @@ class CAPF_Integration_Elementor extends CAPF_Integration_Base {
 			return;
 		}
 
-		$this->fire_trigger( 'elementor_form_submitted', $phone, $vars, (int) $post_id );
+		$this->fire_trigger( 'elementor_form_submitted', $phone, $vars, (int) $post_id, $template_label ?: 'default' );
 	}
 
 	/**

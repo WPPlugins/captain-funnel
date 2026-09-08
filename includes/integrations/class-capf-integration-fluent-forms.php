@@ -25,7 +25,7 @@ class CAPF_Integration_FluentForms extends CAPF_Integration_Base {
 		return array(
 			'fluent_form_submitted' => array(
 				'label'       => __( 'Form Submitted', 'captain-funnel' ),
-				'description' => __( 'Fires after a Fluent Forms submission is inserted. In the form editor, set the phone field\'s "Name/Slug" to phone, phone_number, or mobile so it is detected; name field slug should be "name" (or a Name field with first_name).', 'captain-funnel' ),
+				'description' => __( 'Fires when a form with a "WhatsApp (Captain Funnel)" feed added is submitted. Add the feed from that form\'s Settings → Integrations → Add New Integration. Set the phone field\'s Name/Slug to phone, phone_number, or mobile so it is detected; name field slug should be "name" (or a Name field with first_name).', 'captain-funnel' ),
 				'variables'   => array(
 					'{form_name}'    => __( 'Form title', 'captain-funnel' ),
 					'{form_id}'      => __( 'Form ID', 'captain-funnel' ),
@@ -40,15 +40,69 @@ class CAPF_Integration_FluentForms extends CAPF_Integration_Base {
 	}
 
 	public function register_hooks(): void {
-		add_action( 'fluentform_submission_inserted', array( $this, 'on_submit' ), 10, 3 );
+		// Fluent Forms' native per-form extension point is its "Integration
+		// Feed" system (the same mechanism its Mailchimp/CRM/Slack add-ons
+		// use) — a form can add a "WhatsApp (Captain Funnel)" feed under its
+		// own Settings → Integrations tab and pick a template there, instead
+		// of a single site-wide hook firing for every form.
+		//
+		// Bootstrapped on fluentform_loaded (Fluent Forms' own "I'm fully
+		// initialized" hook) rather than here directly, so this never runs
+		// before Fluent Forms' own classes exist regardless of plugin load
+		// order.
+		add_action( 'fluentform_loaded', array( $this, 'bootstrap_provider' ) );
 	}
 
-	public function on_submit( int $entry_id, array $form_data, object $form ): void {
-		$phone = preg_replace( '/[^0-9]/', '', $form_data['phone'] ?? $form_data['phone_number'] ?? $form_data['mobile'] ?? '' );
+	/**
+	 * Register our Fluent Forms Integration Feed provider. Runs on
+	 * fluentform_loaded, so Fluent Forms' own classes are guaranteed to
+	 * already exist.
+	 *
+	 * @param mixed $app Fluent Forms' Application container, if passed by the hook.
+	 */
+	public function bootstrap_provider( $app = null ): void {
+		if ( ! class_exists( '\FluentForm\App\Services\Integrations\IntegrationManager' ) ) {
+			return;
+		}
+
+		if ( ! $app && function_exists( 'wpFluentForm' ) ) {
+			$app = wpFluentForm();
+		}
+
+		if ( ! $app ) {
+			return;
+		}
+
+		require_once CAPF_PLUGIN_DIR . 'includes/integrations/class-capf-fluentforms-provider.php';
+
+		if ( class_exists( 'CAPF_FluentForms_Provider' ) ) {
+			new CAPF_FluentForms_Provider( $app );
+		}
+	}
+
+	/**
+	 * Called by CAPF_FluentForms_Provider::notify() for each enabled
+	 * "WhatsApp (Captain Funnel)" feed configured on a form. Public because
+	 * the provider is a separate class (extending Fluent Forms' own
+	 * IntegrationManager, not CAPF_Integration_Base) and so cannot call the
+	 * protected fire_trigger() directly.
+	 *
+	 * @param array  $feed_settings This feed's own settings (name, template_label, enabled).
+	 * @param array  $form_data     Submitted field values, keyed by field name/slug.
+	 * @param mixed  $entry         Fluent Forms entry object/array.
+	 * @param object $form          Fluent Forms form object.
+	 */
+	public function handle_feed_submission( array $feed_settings, array $form_data, $entry, $form ): void {
+		if ( isset( $feed_settings['enabled'] ) && ! $feed_settings['enabled'] ) {
+			return;
+		}
+
+		$entry_id = is_object( $entry ) ? (int) ( $entry->id ?? 0 ) : (int) ( $entry['id'] ?? 0 );
+		$phone    = preg_replace( '/[^0-9]/', '', $form_data['phone'] ?? $form_data['phone_number'] ?? $form_data['mobile'] ?? '' );
 
 		$vars = array(
 			'{form_name}'    => sanitize_text_field( $form->title ?? '' ),
-			'{form_id}'      => (string) $form->id,
+			'{form_id}'      => (string) ( $form->id ?? '' ),
 			'{entry_id}'     => (string) $entry_id,
 			'{sender_name}'  => sanitize_text_field( $form_data['names']['first_name'] ?? $form_data['name'] ?? '' ),
 			'{sender_email}' => sanitize_email( $form_data['email'] ?? '' ),
@@ -60,6 +114,18 @@ class CAPF_Integration_FluentForms extends CAPF_Integration_Base {
 			return;
 		}
 
-		$this->fire_trigger( 'fluent_form_submitted', $phone, $vars, $entry_id );
+		// Guard against notify() firing more than once for the same entry —
+		// same defensive guard used for Gravity Forms and WPForms.
+		if ( $entry_id ) {
+			$guard_key = 'capf_ff_sent_' . $entry_id;
+			if ( get_transient( $guard_key ) ) {
+				return;
+			}
+			set_transient( $guard_key, 1, MINUTE_IN_SECONDS );
+		}
+
+		$template_label = sanitize_key( $feed_settings['template_label'] ?? 'default' ) ?: 'default';
+
+		$this->fire_trigger( 'fluent_form_submitted', $phone, $vars, $entry_id, $template_label );
 	}
 }

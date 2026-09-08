@@ -77,17 +77,28 @@ class CAPF_Activator {
 			KEY funnel_id (funnel_id)
 		) {$charset_collate};";
 
-		// ── wp_capf_templates — NEW unified template store ────────────────────
+		// ── wp_capf_templates — unified template store ─────────────────────────
+		// Each row is one NAMED template (e.g. "Welcome", "Follow-up") for a
+		// given integration + trigger. A form/action picks a template by its
+		// template_label; each named template owns its own full message
+		// settings (message_type/template_name/template_language/no_variables)
+		// so two named templates on the same trigger can point at two
+		// different Meta-approved WhatsApp templates.
 		$table_templates = $wpdb->prefix . 'capf_templates';
 		$sql_templates   = "CREATE TABLE IF NOT EXISTS {$table_templates} (
-			id                BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
-			integration_slug  VARCHAR(50)  NOT NULL DEFAULT '',
-			trigger_key       VARCHAR(100) NOT NULL DEFAULT '',
-			template_body     TEXT         NOT NULL,
-			status            VARCHAR(10)  NOT NULL DEFAULT 'active',
-			updated_at        DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+			id                     BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+			integration_slug       VARCHAR(50)  NOT NULL DEFAULT '',
+			trigger_key            VARCHAR(100) NOT NULL DEFAULT '',
+			template_label         VARCHAR(100) NOT NULL DEFAULT 'default',
+			template_body          TEXT         NOT NULL,
+			message_type           VARCHAR(10)  NOT NULL DEFAULT 'text',
+			template_name          VARCHAR(200) NOT NULL DEFAULT '',
+			template_language      VARCHAR(20)  NOT NULL DEFAULT 'en_US',
+			template_no_variables  TINYINT(1)   NOT NULL DEFAULT 0,
+			status                 VARCHAR(10)  NOT NULL DEFAULT 'active',
+			updated_at             DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 			PRIMARY KEY (id),
-			UNIQUE KEY integration_trigger (integration_slug, trigger_key)
+			UNIQUE KEY integration_trigger_label (integration_slug, trigger_key, template_label)
 		) {$charset_collate};";
 
 		// ── wp_capf_broadcasts — Bulk WhatsApp broadcast campaigns ─────────────
@@ -200,6 +211,80 @@ class CAPF_Activator {
 				)
 			);
 		}
+
+		self::maybe_upgrade_templates_table();
+	}
+
+	/**
+	 * Named-templates migration: upgrade capf_templates from the old
+	 * "one shared template per integration+trigger" schema to the new
+	 * "multiple named templates per integration+trigger" schema.
+	 *
+	 * Adds template_label + per-row message settings columns, backfills
+	 * every pre-existing row as its integration's "default" template using
+	 * whatever message settings that integration had saved under the old
+	 * capf_integration_settings option (so nobody's existing single template
+	 * silently stops working after the update), then widens the unique key
+	 * to (integration_slug, trigger_key, template_label).
+	 */
+	private static function maybe_upgrade_templates_table() {
+		global $wpdb;
+		$table = $wpdb->prefix . 'capf_templates';
+
+		$col = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare( "SHOW COLUMNS FROM %i LIKE 'template_label'", $table )
+		);
+
+		if ( ! empty( $col ) ) {
+			return; // Already migrated.
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+		$wpdb->query(
+			$wpdb->prepare(
+				"ALTER TABLE %i
+					ADD COLUMN `template_label` VARCHAR(100) NOT NULL DEFAULT %s AFTER `trigger_key`,
+					ADD COLUMN `message_type` VARCHAR(10) NOT NULL DEFAULT %s AFTER `template_body`,
+					ADD COLUMN `template_name` VARCHAR(200) NOT NULL DEFAULT %s AFTER `message_type`,
+					ADD COLUMN `template_language` VARCHAR(20) NOT NULL DEFAULT %s AFTER `template_name`,
+					ADD COLUMN `template_no_variables` TINYINT(1) NOT NULL DEFAULT 0 AFTER `template_language`",
+				$table,
+				'default',
+				'text',
+				'',
+				'en_US'
+			)
+		);
+
+		// Backfill each pre-existing row's message settings from the old
+		// per-integration option, so it keeps working exactly as before.
+		$old_settings = (array) get_option( 'capf_integration_settings', array() );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, integration_slug FROM %i', $table ) );
+
+		foreach ( $rows as $row ) {
+			$cfg = (array) ( $old_settings[ $row->integration_slug ] ?? array() );
+			$wpdb->update(
+				$table,
+				array(
+					'message_type'          => ( 'template' === ( $cfg['message_type'] ?? 'text' ) ) ? 'template' : 'text',
+					'template_name'         => sanitize_text_field( $cfg['template_name'] ?? '' ),
+					'template_language'     => sanitize_text_field( $cfg['template_language'] ?? 'en_US' ),
+					'template_no_variables' => empty( $cfg['template_no_variables'] ) ? 0 : 1,
+				),
+				array( 'id' => $row->id ),
+				array( '%s', '%s', '%s', '%d' ),
+				array( '%d' )
+			);
+		}
+
+		// Old unique key was (integration_slug, trigger_key) — widen it to
+		// include template_label so multiple named templates can coexist.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+		$wpdb->query( $wpdb->prepare( 'ALTER TABLE %i DROP INDEX integration_trigger', $table ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+		$wpdb->query( $wpdb->prepare( 'ALTER TABLE %i ADD UNIQUE KEY integration_trigger_label (integration_slug, trigger_key, template_label)', $table ) );
 	}
 
 	/**

@@ -2,25 +2,26 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Captain Funnel 1.0.0\n"
+"Project-Id-Version: Captain Funnel 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/captain-funnel\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-01T06:18:41+00:00\n"
+"POT-Creation-Date: 2026-09-08T16:19:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: captain-funnel\n"
 
 #. Plugin Name of the plugin
 #: captain-funnel.php
-#: admin/class-capf-admin.php:59
-#: admin/class-capf-admin.php:60
+#: admin/wp-menu/class-capf-menu.php:61
+#: admin/wp-menu/class-capf-menu.php:62
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35116
-#: build/capf-react-app.js:35482
+#: build/capf-react-app.js:39249
+#: build/capf-react-app.js:39617
+#: build/capf-react-app.js:39622
 msgid "Captain Funnel"
 msgstr ""
 
@@ -44,210 +45,245 @@ msgstr ""
 msgid "https://profiles.wordpress.org/devangvachheta/"
 msgstr ""
 
-#: admin/class-capf-admin.php:72
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:31339
-#: build/capf-react-app.js:31363
-#: build/capf-react-app.js:35415
-msgid "Dashboard"
-msgstr ""
-
-#: admin/class-capf-admin.php:73
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:35419
-msgid "Settings"
-msgstr ""
-
-#: admin/class-capf-admin.php:74
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32172
-#: build/capf-react-app.js:32187
-#: build/capf-react-app.js:35416
-msgid "Integrations"
-msgstr ""
-
-#: admin/class-capf-admin.php:75
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:35417
-msgid "Templates"
-msgstr ""
-
-#: admin/class-capf-admin.php:76
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33381
-#: build/capf-react-app.js:33394
-#: build/capf-react-app.js:33412
-#: build/capf-react-app.js:35418
-msgid "Funnels"
-msgstr ""
-
-#: admin/class-capf-admin.php:77
-#: build/capf-react-app.js:2
-msgid "Broadcasts"
-msgstr ""
-
-#: admin/class-capf-admin.php:78
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33752
-msgid "Message Logs"
-msgstr ""
-
-#: admin/class-capf-admin.php:78
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:35518
-msgid "Logs"
-msgstr ""
-
-#: admin/class-capf-admin.php:81
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:35423
-msgid "Help"
-msgstr ""
-
-#: admin/class-capf-admin.php:82
-msgid "Roll Back"
-msgstr ""
-
-#: admin/class-capf-admin.php:83
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:35294
-#: build/capf-react-app.js:35425
-msgid "Our Products"
-msgstr ""
-
-#: admin/class-capf-admin.php:161
+#: admin/class-capf-admin.php:105
 msgid "Permission denied."
 msgstr ""
 
-#: admin/class-capf-admin.php:201
+#: admin/class-capf-admin.php:147
 msgid "Unknown request type."
 msgstr ""
 
-#: admin/class-capf-admin.php:268
+#: admin/class-capf-admin.php:214
 msgid "Invalid settings data."
 msgstr ""
 
-#: admin/class-capf-admin.php:295
+#: admin/class-capf-admin.php:241
 msgid "Settings saved successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:307
+#: admin/class-capf-admin.php:253
 msgid "Please enter an Admin WhatsApp Number in Settings first."
 msgstr ""
 
 #. translators: %s: site name
-#: admin/class-capf-admin.php:314
+#: admin/class-capf-admin.php:260
 #, php-format
 msgid "👋 Hello from %s! Your WhatsApp notifications are working correctly. This is a test message from Captain Funnel."
 msgstr ""
 
-#: admin/class-capf-admin.php:321
+#: admin/class-capf-admin.php:267
 msgid "Test message sent successfully!"
 msgstr ""
 
-#: admin/class-capf-admin.php:323
+#: admin/class-capf-admin.php:269
 msgid "Failed to send test message."
 msgstr ""
 
-#: admin/class-capf-admin.php:379
+#: admin/class-capf-admin.php:325
 msgid "Invalid template data."
 msgstr ""
 
-#: admin/class-capf-admin.php:393
+#: admin/class-capf-admin.php:339
 msgid "Templates saved successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:415
+#: admin/class-capf-admin.php:361
 msgid "Funnel name and trigger are required."
 msgstr ""
 
-#: admin/class-capf-admin.php:471
+#: admin/class-capf-admin.php:417
 msgid "Funnel saved successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:482
+#: admin/class-capf-admin.php:428
 msgid "Invalid funnel ID."
 msgstr ""
 
-#: admin/class-capf-admin.php:489
+#: admin/class-capf-admin.php:435
 msgid "Funnel deleted."
 msgstr ""
 
-#: admin/class-capf-admin.php:540
+#: admin/class-capf-admin.php:486
 msgid "Please enter a valid number of days."
 msgstr ""
 
-#: admin/class-capf-admin.php:549
+#: admin/class-capf-admin.php:495
 msgid "Failed to clear logs. Please try again."
 msgstr ""
 
-#: admin/class-capf-admin.php:554
+#: admin/class-capf-admin.php:500
 msgid "Logs cleared successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:571
+#: admin/class-capf-admin.php:517
 msgid "Invalid data."
 msgstr ""
 
-#: admin/class-capf-admin.php:579
+#: admin/class-capf-admin.php:525
 msgid "Integrations saved."
 msgstr ""
 
-#: admin/class-capf-admin.php:634
+#: admin/class-capf-admin.php:580
 msgid "Integration slug and trigger key are required."
 msgstr ""
 
-#: admin/class-capf-admin.php:664
+#: admin/class-capf-admin.php:610
+#: admin/class-capf-admin.php:677
 msgid "Template saved."
 msgstr ""
 
-#: admin/class-capf-admin.php:682
+#: admin/class-capf-admin.php:646
+msgid "Integration, trigger, and a template name are required."
+msgstr ""
+
+#: admin/class-capf-admin.php:664
+msgid "A template with this name already exists for this trigger. Choose a different name."
+msgstr ""
+
+#: admin/class-capf-admin.php:691
+msgid "Missing template id."
+msgstr ""
+
+#: admin/class-capf-admin.php:697
+msgid "Template deleted."
+msgstr ""
+
+#: admin/class-capf-admin.php:715
 msgid "Invalid version."
 msgstr ""
 
-#: admin/class-capf-admin.php:688
+#: admin/class-capf-admin.php:721
 msgid "Invalid package URL."
 msgstr ""
 
-#: admin/class-capf-admin.php:716
+#: admin/class-capf-admin.php:749
 msgid "Installation failed. Check that WordPress has direct filesystem write access."
 msgstr ""
 
-#: admin/class-capf-admin.php:723
+#: admin/class-capf-admin.php:756
 msgid "Version installed, but re-activation failed. Please activate it manually from the Plugins page."
 msgstr ""
 
 #. translators: %s: plugin version number.
-#: admin/class-capf-admin.php:731
+#: admin/class-capf-admin.php:764
 #, php-format
 msgid "Version %s installed and activated successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:761
-#: admin/class-capf-admin.php:856
-#: admin/class-capf-admin.php:960
-#: admin/class-capf-admin.php:984
-#: admin/class-capf-admin.php:1014
-#: admin/class-capf-admin.php:1038
+#: admin/class-capf-admin.php:794
+#: admin/class-capf-admin.php:889
+#: admin/class-capf-admin.php:993
+#: admin/class-capf-admin.php:1017
+#: admin/class-capf-admin.php:1047
+#: admin/class-capf-admin.php:1071
 msgid "Invalid broadcast."
 msgstr ""
 
-#: admin/class-capf-admin.php:770
+#: admin/class-capf-admin.php:803
 #: includes/class-capf-broadcast-runner.php:109
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:36075
 msgid "Broadcast not found."
 msgstr ""
 
-#: admin/class-capf-admin.php:798
+#: admin/class-capf-admin.php:831
 msgid "Broadcast name is required."
 msgstr ""
 
-#: admin/class-capf-admin.php:878
+#: admin/class-capf-admin.php:911
 msgid "No numbers to add."
 msgstr ""
 
-#: admin/class-capf-admin.php:940
+#: admin/class-capf-admin.php:973
 msgid "Invalid contact."
+msgstr ""
+
+#: admin/wp-menu/class-capf-menu.php:74
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:33347
+#: build/capf-react-app.js:33372
+#: build/capf-react-app.js:39553
+msgid "Dashboard"
+msgstr ""
+
+#: admin/wp-menu/class-capf-menu.php:75
+#: admin/wp-menu/class-capf-plugin-links.php:47
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39558
+msgid "Settings"
+msgstr ""
+
+#: admin/wp-menu/class-capf-menu.php:76
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:34259
+#: build/capf-react-app.js:34273
+#: build/capf-react-app.js:39554
+msgid "Integrations"
+msgstr ""
+
+#: admin/wp-menu/class-capf-menu.php:77
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39555
+msgid "Templates"
+msgstr ""
+
+#: admin/wp-menu/class-capf-menu.php:78
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35502
+#: build/capf-react-app.js:35515
+#: build/capf-react-app.js:35533
+#: build/capf-react-app.js:39556
+msgid "Funnels"
+msgstr ""
+
+#: admin/wp-menu/class-capf-menu.php:79
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35737
+#: build/capf-react-app.js:35750
+#: build/capf-react-app.js:35767
+#: build/capf-react-app.js:39557
+msgid "Broadcasts"
+msgstr ""
+
+#: admin/wp-menu/class-capf-menu.php:80
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37137
+msgid "Message Logs"
+msgstr ""
+
+#: admin/wp-menu/class-capf-menu.php:80
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39661
+msgid "Logs"
+msgstr ""
+
+#: admin/wp-menu/class-capf-menu.php:83
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39562
+msgid "Help"
+msgstr ""
+
+#: admin/wp-menu/class-capf-menu.php:84
+msgid "Roll Back"
+msgstr ""
+
+#: admin/wp-menu/class-capf-menu.php:85
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39427
+#: build/capf-react-app.js:39564
+msgid "Our Products"
+msgstr ""
+
+#: admin/wp-menu/class-capf-plugin-links.php:72
+msgid "Video Tutorials"
+msgstr ""
+
+#: admin/wp-menu/class-capf-plugin-links.php:78
+msgid "Join Community"
+msgstr ""
+
+#: admin/wp-menu/class-capf-plugin-links.php:87
+msgid "Request Feature"
 msgstr ""
 
 #. translators: 1: Plugin label 2: Integration settings link
@@ -256,99 +292,214 @@ msgstr ""
 msgid "<strong>Captain Funnel</strong>: <strong>%1$s</strong> is enabled in your integrations but the plugin is not installed or activated. <a href=\"%2$s\">Disable it in Integrations</a> or install the plugin."
 msgstr ""
 
-#: includes/class-capf-loader.php:82
+#: captain-funnel.php:106
+msgid "Captain Funnel — Elementor Forms changed in 1.1.0"
+msgstr ""
+
+#: captain-funnel.php:107
+msgid "Elementor Forms now connects per form instead of site-wide. Your forms will stop sending WhatsApp messages until you add the new \"WhatsApp (Captain Funnel)\" action to each form you want connected — from that form's \"Actions After Submit\" panel in the Elementor editor."
+msgstr ""
+
+#: captain-funnel.php:135
+msgid "See how"
+msgstr ""
+
+#: captain-funnel.php:136
+msgid "Got it, dismiss"
+msgstr ""
+
+#: includes/class-capf-loader.php:90
 msgid "Phone Number"
 msgstr ""
 
-#: includes/class-capf-loader.php:83
+#: includes/class-capf-loader.php:91
 msgid "e.g. 919876543210 (with country code)"
 msgstr ""
 
 #. translators: %s: name of the missing credential
-#: includes/class-capf-whatsapp-api.php:147
+#: includes/class-capf-whatsapp-api.php:195
 #, php-format
 msgid "WhatsApp API credentials are not configured. Missing: %s. Please go to WA Funnel → Settings and save your credentials."
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:201
-msgid "Message Type is set to \"Template\" but no Template Name is configured. Please go to WA Funnel → Settings."
+#: includes/class-capf-whatsapp-api.php:250
+msgid "Message Type is set to \"Template\" but no Template Name is configured. Please go to WA Funnel → Settings (or this named template's settings)."
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:324
+#: includes/class-capf-whatsapp-api.php:373
 msgid "Access Token expired or invalid. Please generate a new token."
 msgstr ""
 
 #. translators: %s: name of the missing credential
-#: includes/class-capf-whatsapp-api.php:401
+#: includes/class-capf-whatsapp-api.php:450
 #, php-format
 msgid "WhatsApp API credentials are not configured for this broadcast. Missing: %s."
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:417
+#: includes/class-capf-whatsapp-api.php:466
 msgid "No Template Name configured for this broadcast."
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:491
+#: includes/class-capf-whatsapp-api.php:540
 msgid "Please enter Access Token and Phone Number ID first."
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:545
+#: includes/class-capf-whatsapp-api.php:594
 msgid "Token: Never expires (Permanent)"
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:552
+#: includes/class-capf-whatsapp-api.php:601
 msgid "Token: EXPIRED — please generate a new token!"
 msgstr ""
 
 #. translators: %d: number of minutes
-#: includes/class-capf-whatsapp-api.php:556
+#: includes/class-capf-whatsapp-api.php:605
 #, php-format
 msgid "Token expires in %d minutes — update soon!"
 msgstr ""
 
 #. translators: %d: number of hours
-#: includes/class-capf-whatsapp-api.php:560
+#: includes/class-capf-whatsapp-api.php:609
 #, php-format
 msgid "Token expires in %d hours — update soon!"
 msgstr ""
 
 #. translators: %d: number of days
-#: includes/class-capf-whatsapp-api.php:564
+#: includes/class-capf-whatsapp-api.php:613
 #, php-format
 msgid "Token expires in %d days"
 msgstr ""
 
 #. translators: 1: number of days, 2: expiry date string
-#: includes/class-capf-whatsapp-api.php:568
+#: includes/class-capf-whatsapp-api.php:617
 #, php-format
 msgid "Token valid for %1$d days (expires %2$s)"
 msgstr ""
 
 #. translators: 1: business name, 2: phone number
-#: includes/class-capf-whatsapp-api.php:573
+#: includes/class-capf-whatsapp-api.php:622
 #, php-format
 msgid "Connected! Business: %1$s | Phone: %2$s"
 msgstr ""
 
 #. translators: 1: business name, 2: phone number
-#: includes/class-capf-whatsapp-api.php:574
+#: includes/class-capf-whatsapp-api.php:623
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34659
+#: build/capf-react-app.js:37967
 msgid "Connection successful!"
 msgstr ""
 
 #. translators: %s: token expiry date and time
-#: includes/class-capf-whatsapp-api.php:593
+#: includes/class-capf-whatsapp-api.php:642
 #, php-format
 msgid "🔴 Token expired on %s. Go to Meta Business Manager → System Users → Generate New Token."
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:597
+#: includes/class-capf-whatsapp-api.php:646
 msgid "🔴 Token is invalid or expired. Go to Meta Business Manager → System Users → Generate New Token."
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:604
+#: includes/class-capf-whatsapp-api.php:653
 msgid "Connection failed. Please check your credentials."
+msgstr ""
+
+#: includes/integrations/class-capf-elementor-whatsapp-action.php:58
+#: includes/integrations/class-capf-elementor-whatsapp-action.php:104
+#: includes/integrations/class-capf-integration-cf7.php:86
+#: includes/integrations/class-capf-integration-gravity-forms.php:99
+#: includes/integrations/class-capf-integration-wpforms.php:79
+msgid "WhatsApp (Captain Funnel)"
+msgstr ""
+
+#: includes/integrations/class-capf-elementor-whatsapp-action.php:114
+#: includes/integrations/class-capf-fluentforms-provider.php:131
+#: includes/integrations/class-capf-integration-cf7.php:94
+#: includes/integrations/class-capf-integration-gravity-forms.php:108
+#: includes/integrations/class-capf-integration-wpforms.php:101
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:34563
+#: build/capf-react-app.js:35895
+#: build/capf-react-app.js:36484
+#: build/capf-react-app.js:38602
+msgid "Template"
+msgstr ""
+
+#: includes/integrations/class-capf-elementor-whatsapp-action.php:118
+msgid "Which named Captain Funnel template this form sends. Manage templates under WA Funnel → Integrations → Elementor Forms."
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:38
+msgid "Send an automatic WhatsApp message when this form is submitted."
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:56
+msgid "WhatsApp (Captain Funnel) Settings"
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:57
+msgid "WhatsApp is connected once, site-wide, in WA Funnel → Settings — there is nothing to configure here."
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:58
+msgid "Connected via WA Funnel → Settings."
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:59
+msgid "Not connected yet — go to WA Funnel → Settings first."
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:60
+#: includes/integrations/class-capf-integration-gravity-forms.php:126
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:33959
+msgid "Save Settings"
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:64
+msgid "WhatsApp (Captain Funnel) is connected."
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:65
+msgid "Disconnect"
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:79
+msgid "WhatsApp (Captain Funnel) is managed from WA Funnel → Settings."
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:95
+msgid "WhatsApp not connected yet"
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:97
+msgid "Connect your WhatsApp API credentials in WA Funnel → Settings first."
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:98
+msgid "Go to Settings"
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:124
+msgid "Feed Name"
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:126
+msgid "e.g. Send Welcome WhatsApp"
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:134
+msgid "Manage templates in WA Funnel → Integrations → Fluent Forms."
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:139
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:33575
+#: build/capf-react-app.js:35220
+msgid "Status"
+msgstr ""
+
+#: includes/integrations/class-capf-fluentforms-provider.php:141
+msgid "Enable This feed"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-amelia.php:26
@@ -403,7 +554,7 @@ msgstr ""
 #: includes/integrations/class-capf-integration-restrict-content.php:28
 #: includes/integrations/class-capf-integration-tutor-lms.php:31
 #: includes/integrations/class-capf-integration-user-registration.php:32
-#: includes/integrations/class-capf-integration-wpforms.php:84
+#: includes/integrations/class-capf-integration-wpforms.php:176
 msgid "Website name"
 msgstr ""
 
@@ -487,7 +638,8 @@ msgstr ""
 #: includes/integrations/class-capf-integration-cf7.php:26
 #: includes/integrations/class-capf-integration-fluent-forms.php:30
 #: includes/integrations/class-capf-integration-gravity-forms.php:30
-#: includes/integrations/class-capf-integration-wpforms.php:78
+#: includes/integrations/class-capf-integration-wpforms.php:170
+#: build/capf-react-app.js:2
 msgid "Form title"
 msgstr ""
 
@@ -516,7 +668,7 @@ msgid "Form Submitted (Mail Sent)"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-cf7.php:36
-msgid "Fires after CF7 successfully sends its mail. Name your phone field your-phone, phone, tel, mobile, whatsapp, or phone-number so it is detected."
+msgid "Fires after CF7 successfully sends its mail. Name your phone field your-phone, phone, tel, mobile, whatsapp, or phone-number so it is detected. Enable/disable this form and pick its named template from the form's own \"WhatsApp\" tab."
 msgstr ""
 
 #: includes/integrations/class-capf-integration-cf7.php:37
@@ -524,11 +676,43 @@ msgid "Form Submitted (Mail Failed)"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-cf7.php:37
-msgid "Fires when CF7 form is submitted but mail fails. Name your phone field your-phone, phone, tel, mobile, whatsapp, or phone-number so it is detected."
+msgid "Fires when CF7 form is submitted but mail fails. Name your phone field your-phone, phone, tel, mobile, whatsapp, or phone-number so it is detected. Uses the same form-level \"WhatsApp\" tab settings as Mail Sent."
+msgstr ""
+
+#: includes/integrations/class-capf-integration-cf7.php:63
+#: includes/integrations/class-capf-integration-gravity-forms.php:65
+#: includes/integrations/class-capf-integration-wpforms.php:55
+msgid "WhatsApp"
+msgstr ""
+
+#: includes/integrations/class-capf-integration-cf7.php:90
+#: includes/integrations/class-capf-integration-gravity-forms.php:104
+#: includes/integrations/class-capf-integration-wpforms.php:86
+msgid "Send WhatsApp notification"
+msgstr ""
+
+#: includes/integrations/class-capf-integration-cf7.php:91
+#: includes/integrations/class-capf-integration-gravity-forms.php:105
+#: includes/integrations/class-capf-integration-wpforms.php:89
+msgid "Enabled for this form"
+msgstr ""
+
+#: includes/integrations/class-capf-integration-cf7.php:98
+#: includes/integrations/class-capf-integration-gravity-forms.php:112
+msgid "No active templates yet."
+msgstr ""
+
+#: includes/integrations/class-capf-integration-cf7.php:99
+#: includes/integrations/class-capf-integration-gravity-forms.php:113
+msgid "Create one in WA Funnel → Integrations."
+msgstr ""
+
+#: includes/integrations/class-capf-integration-cf7.php:107
+msgid "Manage templates in WA Funnel → Integrations → Contact Form 7. Applies to both Mail Sent and Mail Failed."
 msgstr ""
 
 #. translators: %1$s: form name, %2$s: sender name
-#: includes/integrations/class-capf-integration-cf7.php:69
+#: includes/integrations/class-capf-integration-cf7.php:179
 #, php-format
 msgid "New form submission from %1$s on form \"%2$s\"."
 msgstr ""
@@ -685,7 +869,7 @@ msgid "Form Submitted"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-elementor.php:28
-msgid "Fires when any Elementor form is submitted on the site. To be picked up correctly: set your Phone field's Elementor field type to \"Tel\" (preferred), or name its Field ID / Label one of: phone, whatsapp, mobile, tel, phone_number. Name field ID/Label should be one of: name, full_name, your_name, fname. Forms with no detected phone number will only notify the admin, not the visitor."
+msgid "Fires when a form that has the \"WhatsApp (Captain Funnel)\" action added is submitted. Add this action from that form's \"Actions After Submit\" panel in the Elementor editor — only forms with the action added will trigger this. To be picked up correctly: set your Phone field's Elementor field type to \"Tel\" (preferred), or name its Field ID / Label one of: phone, whatsapp, mobile, tel, phone_number. Name field ID/Label should be one of: name, full_name, your_name, fname. Forms with no detected phone number will only notify the admin, not the visitor."
 msgstr ""
 
 #: includes/integrations/class-capf-integration-elementor.php:30
@@ -694,11 +878,13 @@ msgstr ""
 
 #: includes/integrations/class-capf-integration-elementor.php:31
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:38847
 msgid "Elementor form widget ID"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-elementor.php:32
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:38848
 msgid "Title of the page containing the form"
 msgstr ""
 
@@ -719,23 +905,24 @@ msgid "Message / textarea field value. Detected from a Textarea-type field, or a
 msgstr ""
 
 #. translators: %s: form name
-#: includes/integrations/class-capf-integration-elementor.php:90
+#: includes/integrations/class-capf-integration-elementor.php:115
 #, php-format
 msgid "New Elementor form submission on \"%s\"."
 msgstr ""
 
 #: includes/integrations/class-capf-integration-fluent-forms.php:28
-msgid "Fires after a Fluent Forms submission is inserted. In the form editor, set the phone field's \"Name/Slug\" to phone, phone_number, or mobile so it is detected; name field slug should be \"name\" (or a Name field with first_name)."
+msgid "Fires when a form with a \"WhatsApp (Captain Funnel)\" feed added is submitted. Add the feed from that form's Settings → Integrations → Add New Integration. Set the phone field's Name/Slug to phone, phone_number, or mobile so it is detected; name field slug should be \"name\" (or a Name field with first_name)."
 msgstr ""
 
 #: includes/integrations/class-capf-integration-fluent-forms.php:31
 #: includes/integrations/class-capf-integration-gravity-forms.php:31
-#: includes/integrations/class-capf-integration-wpforms.php:79
+#: includes/integrations/class-capf-integration-wpforms.php:171
 msgid "Form ID"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-fluent-forms.php:32
 #: includes/integrations/class-capf-integration-gravity-forms.php:32
+#: build/capf-react-app.js:2
 msgid "Entry ID"
 msgstr ""
 
@@ -752,7 +939,7 @@ msgid "Submitter phone. Field slug must be one of: phone, phone_number, mobile."
 msgstr ""
 
 #. translators: %s: form name
-#: includes/integrations/class-capf-integration-fluent-forms.php:59
+#: includes/integrations/class-capf-integration-fluent-forms.php:113
 #, php-format
 msgid "New Fluent Forms submission on \"%s\"."
 msgstr ""
@@ -773,8 +960,16 @@ msgstr ""
 msgid "Submitter phone. Requires a Phone-type field."
 msgstr ""
 
+#: includes/integrations/class-capf-integration-gravity-forms.php:88
+msgid "WhatsApp settings saved."
+msgstr ""
+
+#: includes/integrations/class-capf-integration-gravity-forms.php:121
+msgid "Manage templates in WA Funnel → Integrations → Gravity Forms."
+msgstr ""
+
 #. translators: %s: form name
-#: includes/integrations/class-capf-integration-gravity-forms.php:79
+#: includes/integrations/class-capf-integration-gravity-forms.php:202
 #, php-format
 msgid "New Gravity Forms submission on \"%s\"."
 msgstr ""
@@ -1101,6 +1296,7 @@ msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:27
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:38197
 msgid "Order Pending"
 msgstr ""
 
@@ -1110,6 +1306,7 @@ msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:28
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:38198
 msgid "Order Processing"
 msgstr ""
 
@@ -1119,6 +1316,7 @@ msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:29
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:38199
 msgid "Order On Hold"
 msgstr ""
 
@@ -1128,6 +1326,7 @@ msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:30
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:38200
 msgid "Order Completed"
 msgstr ""
 
@@ -1137,6 +1336,7 @@ msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:31
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:38201
 msgid "Order Cancelled"
 msgstr ""
 
@@ -1146,6 +1346,7 @@ msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:32
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:38202
 msgid "Order Refunded"
 msgstr ""
 
@@ -1155,6 +1356,7 @@ msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:33
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:38203
 msgid "Order Failed"
 msgstr ""
 
@@ -1168,16 +1370,19 @@ msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:173
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:38233
 msgid "WooCommerce order number"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:174
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:38234
 msgid "Formatted order total with currency"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:175
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:38235
 msgid "Current order status label"
 msgstr ""
 
@@ -1187,11 +1392,13 @@ msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:177
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:38237
 msgid "Customer email address"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:178
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:38238
 msgid "Applied coupon codes"
 msgstr ""
 
@@ -1205,11 +1412,14 @@ msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:181
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:38241
 msgid "Formatted billing address"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:182
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:38242
+#: build/capf-react-app.js:38853
 msgid "Your website name"
 msgstr ""
 
@@ -1217,3219 +1427,3899 @@ msgstr ""
 msgid "Fires when any WPForms form is submitted. Add a dedicated Phone field (type Phone) so it is detected; name field is matched by field name \"name\", \"first-name\" or \"full-name\"."
 msgstr ""
 
+#: includes/integrations/class-capf-integration-wpforms.php:94
+msgid "No active templates yet. Create one in WA Funnel → Integrations → WPForms."
+msgstr ""
+
 #. translators: %s: form name
-#: includes/integrations/class-capf-integration-wpforms.php:50
+#: includes/integrations/class-capf-integration-wpforms.php:140
 #, php-format
 msgid "New WPForms submission on \"%s\"."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-wpforms.php:80
+#: includes/integrations/class-capf-integration-wpforms.php:172
+#: build/capf-react-app.js:2
 msgid "Submission entry ID"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-wpforms.php:81
+#: includes/integrations/class-capf-integration-wpforms.php:173
 msgid "Submitter name. Matched by field name: name, first-name, or full-name."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-wpforms.php:82
+#: includes/integrations/class-capf-integration-wpforms.php:174
 msgid "Submitter email. Matched by field name: email."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-wpforms.php:83
+#: includes/integrations/class-capf-integration-wpforms.php:175
 msgid "Submitter phone. Requires a Phone-type field in the form."
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33031
 msgid "Loading…"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33225
 msgid "Connect WhatsApp API"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33226
 msgid "Create your first template"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33227
 msgid "Set up an automation funnel"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31297
+#: build/capf-react-app.js:33267
 msgid "Network error. Please refresh the page."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31313
-#: build/capf-react-app.js:31586
-#: build/capf-react-app.js:31598
-#: build/capf-react-app.js:31614
+#: build/capf-react-app.js:33324
+#: build/capf-react-app.js:33916
+#: build/capf-react-app.js:33928
+#: build/capf-react-app.js:33944
 msgid "WhatsApp Settings"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33325
 msgid "Configure API credentials and connections."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31320
+#: build/capf-react-app.js:33330
 msgid "Manage Funnels"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33331
 msgid "Create and edit automation sequences."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31327
+#: build/capf-react-app.js:33336
 msgid "View Logs"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33337
 msgid "Check detailed message activity history."
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33361
 msgid "Loading dashboard…"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31365
+#: build/capf-react-app.js:33374
 msgid "Send automated WhatsApp messages for every order, form & funnel event."
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33382
 msgid "WHATSAPP ACTIVE"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33387
 msgid "Manage"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33393
 msgid "WhatsApp Disconnected"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33395
 msgid "Connect Now"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33403
 msgid "Quick Connect — WhatsApp Cloud API"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33405
 msgid "Paste the 3 credentials from your Meta App's API Setup page."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31619
+#: build/capf-react-app.js:33408
+#: build/capf-react-app.js:33949
 msgid "📖 How to get credentials?"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31640
+#: build/capf-react-app.js:33413
+#: build/capf-react-app.js:33970
+#: build/capf-react-app.js:36418
 msgid "Access Token"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33428
+#: build/capf-react-app.js:33986
+#: build/capf-react-app.js:36434
 msgid "Hide access token"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33428
+#: build/capf-react-app.js:33986
+#: build/capf-react-app.js:36434
 msgid "Show access token"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31670
+#: build/capf-react-app.js:33449
+#: build/capf-react-app.js:34008
+#: build/capf-react-app.js:36445
 msgid "Phone Number ID"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31679
+#: build/capf-react-app.js:33459
+#: build/capf-react-app.js:34018
+#: build/capf-react-app.js:36449
 msgid "Business Account ID"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33291
 msgid "Saved! You can Test Connection now."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:32580
-#: build/capf-react-app.js:32674
-#: build/capf-react-app.js:32981
+#: build/capf-react-app.js:33293
+#: build/capf-react-app.js:34746
+#: build/capf-react-app.js:35073
 msgid "Failed to save."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31545
-#: build/capf-react-app.js:31566
-#: build/capf-react-app.js:34995
+#: build/capf-react-app.js:33296
+#: build/capf-react-app.js:33316
+#: build/capf-react-app.js:33875
+#: build/capf-react-app.js:33896
+#: build/capf-react-app.js:39121
 msgid "Network error."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31628
-#: build/capf-react-app.js:32065
-#: build/capf-react-app.js:32197
-#: build/capf-react-app.js:32587
-#: build/capf-react-app.js:32681
-#: build/capf-react-app.js:32988
-#: build/capf-react-app.js:33252
+#: build/capf-react-app.js:33473
+#: build/capf-react-app.js:33958
+#: build/capf-react-app.js:34755
+#: build/capf-react-app.js:35082
+#: build/capf-react-app.js:35371
+#: build/capf-react-app.js:36471
+#: build/capf-react-app.js:36573
+#: build/capf-react-app.js:36679
+#: build/capf-react-app.js:36749
 msgid "Saving…"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33474
 msgid "Save"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31692
+#: build/capf-react-app.js:33479
+#: build/capf-react-app.js:34032
+#: build/capf-react-app.js:36456
 msgid "Testing…"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31693
+#: build/capf-react-app.js:33480
+#: build/capf-react-app.js:34033
+#: build/capf-react-app.js:36456
 msgid "Test Connection"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:32061
-#: build/capf-react-app.js:33243
-#: build/capf-react-app.js:33651
+#: build/capf-react-app.js:33484
+#: build/capf-react-app.js:35362
+#: build/capf-react-app.js:37025
 msgid "Cancel"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33493
 msgid "This saves the same settings used on the WhatsApp Settings page — order status rules, admin notifications, etc. can be fine-tuned there anytime."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31373
+#: build/capf-react-app.js:33502
 msgid "Messages Sent"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31379
+#: build/capf-react-app.js:33508
 msgid "Failed Messages"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31385
+#: build/capf-react-app.js:33514
 msgid "Pending Messages"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31393
+#: build/capf-react-app.js:33526
 msgid "Quick Actions"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31414
+#: build/capf-react-app.js:33549
 msgid "Recent Messages"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31417
+#: build/capf-react-app.js:33552
 msgid "View All"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33561
 msgid "No messages yet"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33562
 msgid "Automated messages appear here."
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33564
 msgid "Create Funnel"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33569
 msgid "Most recent WhatsApp messages sent"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31429
+#: build/capf-react-app.js:33572
 msgid "Order"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31430
+#: build/capf-react-app.js:33573
+#: build/capf-react-app.js:38778
 msgid "Phone"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31431
+#: build/capf-react-app.js:33574
+#: build/capf-react-app.js:36524
+#: build/capf-react-app.js:38790
 msgid "Message"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31432
-#: build/capf-react-app.js:33136
-msgid "Status"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:31433
+#: build/capf-react-app.js:33576
 msgid "Sent At"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33613
 msgid "Getting Started"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33614
 msgid "Complete these steps to start automating your WhatsApp communication."
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33623
 msgid " (completed)"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33623
 msgid " (not completed)"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33633
 msgid "Documentation & Guides"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33635
 msgid "Learn how to get the most out of Captain Funnel with our detailed guides and tutorials."
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:33638
 msgid "View Documentation"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31478
+#: build/capf-react-app.js:33805
 msgid "Pending Payment"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31479
+#: build/capf-react-app.js:33806
 msgid "Processing"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31480
+#: build/capf-react-app.js:33807
 msgid "On Hold"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31481
+#: build/capf-react-app.js:33808
 msgid "Completed"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31482
+#: build/capf-react-app.js:33809
 msgid "Cancelled"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31483
+#: build/capf-react-app.js:33810
 msgid "Refunded"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31484
-#: build/capf-react-app.js:33742
+#: build/capf-react-app.js:33811
+#: build/capf-react-app.js:37127
 msgid "Failed"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31506
+#: build/capf-react-app.js:33835
 msgid "Failed to load settings."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31509
+#: build/capf-react-app.js:33838
 msgid "Network error loading settings."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31616
+#: build/capf-react-app.js:33946
 msgid "Configure your WhatsApp Cloud API credentials."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31624
-#: build/capf-react-app.js:32193
+#: build/capf-react-app.js:33954
 msgid "Saved!"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31625
-#: build/capf-react-app.js:32194
+#: build/capf-react-app.js:33955
 msgid "Failed."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31629
-#: build/capf-react-app.js:32066
-#: build/capf-react-app.js:32588
-msgid "Save Settings"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:31637
+#: build/capf-react-app.js:33967
+#: build/capf-react-app.js:36399
 msgid "WhatsApp Cloud API Credentials"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31665
+#: build/capf-react-app.js:34003
 msgid "Enter your permanent access token from Meta Business Manager."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31712
+#: build/capf-react-app.js:34046
 msgid "Admin Notifications"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31714
+#: build/capf-react-app.js:34049
 msgid "Admin WhatsApp Number"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:34053
 msgid "The test message is sent as free-form text, which WhatsApp only delivers if this number has messaged your WhatsApp Business number within the last 24 hours. If nothing arrives, send any message to your business number first, then try again."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31561
+#: build/capf-react-app.js:33891
 msgid "Test message sent!"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31562
+#: build/capf-react-app.js:33892
 msgid "Failed to send."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31698
+#: build/capf-react-app.js:34067
+#: build/capf-react-app.js:36798
 msgid "Sending…"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:34068
 msgid "Send Test Message"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31722
+#: build/capf-react-app.js:34078
 msgid "Receive notifications for new, failed, and high-value orders. Use E.164 format (country code + number)."
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:34090
 msgid "WooCommerce Settings"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31729
+#: build/capf-react-app.js:34095
 msgid "Order Status Notifications"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31731
+#: build/capf-react-app.js:34098
 msgid "Select which order statuses trigger a WhatsApp notification to the customer."
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:34118
 msgid "Checkout Phone"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31761
+#: build/capf-react-app.js:34132
 msgid "Require phone number at checkout"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:31764
+#: build/capf-react-app.js:34135
 msgid "Make billing phone mandatory so WhatsApp messages can be delivered. Recommended."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:32098
+#: build/capf-react-app.js:34208
 msgid "Failed to load integrations."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:32102
+#: build/capf-react-app.js:34215
 msgid "Network error. Please refresh."
 msgstr ""
 
 #: build/capf-react-app.js:2
-msgid "Turning an integration on or off saves right away. Click ⚙ to manage that integration's message settings and templates."
+msgid "Manage your app connections and automated triggers. Click ⚙ Settings to configure message templates."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:32237
+msgid "Search integrations…"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Search integrations"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "No integrations found"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#, js-format
+msgid "Nothing matches \"%s\". Try a different search."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#, js-format
+msgid "%d integrations"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:34310
 msgid "Installed"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:32238
+#: build/capf-react-app.js:34311
 msgid "Plugin not installed"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:34319
 msgid "Could not save. Try again."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:32251
+#: build/capf-react-app.js:34329
+#: build/capf-react-app.js:34330
 msgid "Message Settings & Templates"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:34338
 msgid "Turn the integration on to manage its settings"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:32348
-msgid "Integration not found or not enabled."
+msgid "Install the plugin to manage its settings"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:32365
-msgid "Network error loading this integration."
+msgid "Watch tutorial"
 msgstr ""
 
 #: build/capf-react-app.js:2
-msgid "Integration Editor"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32474
-msgid "Back to Integrations"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Back"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:31975
-#: build/capf-react-app.js:32502
-msgid "Template"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:31976
-#: build/capf-react-app.js:32503
-msgid "Text"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32009
-#: build/capf-react-app.js:32534
-msgid "Template Name"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32019
-#: build/capf-react-app.js:32542
-msgid "Exact name from Meta Business Manager."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32023
-#: build/capf-react-app.js:32545
-msgid "Template Language"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32032
-#: build/capf-react-app.js:32553
-msgid "e.g. en_US, hi, en"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "No Variables"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Enable if your template has zero placeholders (e.g. hello_world)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:31998
-#: build/capf-react-app.js:32525
-msgid "Text messages only deliver if the customer messaged you in the last 24 hours. Use Template for guaranteed delivery."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32599
-msgid "This integration has no triggers available."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Triggers"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Template saved"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "(template saved)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Message Body"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Type the message you want to send when this event occurs."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32638
-#: build/capf-react-app.js:32943
-msgid "Click to insert variable:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32641
-#: build/capf-react-app.js:32946
-msgid "Click a chip to insert it at your cursor. Hover a chip to see what it fills in. Add a space between two chips, e.g. {sender_name} {sender_phone}, so values don't run together."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32665
-#: build/capf-react-app.js:32971
-msgid "Write your WhatsApp message here. Use variables above to insert dynamic data."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Type your message here..."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "No variables needed for this template."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Variables are not supported for simple text messages. Use the Template option if you need dynamic data."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Save Changes"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32668
-#: build/capf-react-app.js:32974
-msgid "characters"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32669
-#: build/capf-react-app.js:32975
-msgid "Saved"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Draft"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32689
-#: build/capf-react-app.js:32996
-msgid "Select a trigger from the list to edit its template."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32735
-msgid "No active integrations found. Please enable integrations first."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32768
-msgid "Network error loading templates."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32596
-#: build/capf-react-app.js:32855
-#: build/capf-react-app.js:32868
-#: build/capf-react-app.js:32884
-msgid "Message Templates"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32873
-msgid "Go to Integrations"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32886
-msgid "Set the WhatsApp message for each trigger. Only enabled integrations are shown."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32892
-msgid "No templates saved yet. Select a trigger, write your message, and click Save."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32673
-#: build/capf-react-app.js:32980
-msgid "Template saved!"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:32682
-#: build/capf-react-app.js:32989
-msgid "Save Template"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33090
-msgid "Edit Funnel"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33090
-msgid "New Funnel"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Close"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33101
-msgid "Funnel Name"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33107
-msgid "e.g. Post-Purchase Follow-up"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33148
-msgid "Active"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33149
-msgid "Inactive"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33113
-msgid "Trigger Event"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Select a trigger"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33131
-msgid "WooCommerce not showing? Enable it in Integrations first."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33159
-msgid "Message Steps"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33160
-msgid "Add one or more messages. Each step fires after the delay."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33166
-msgid "Step"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33181
-msgid "Send after"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Delay unit"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33202
-msgid "Minutes"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33203
-msgid "Hours"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33204
-#: build/capf-react-app.js:33633
-msgid "Days"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33205
-msgid "Weeks"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Remove"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "message"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33213
-msgid "Write your WhatsApp message… Use {customer_name}, {order_total}, {site_name} etc."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33234
-msgid "Add Another Step"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33253
-msgid "Save Funnel"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33286
-msgid "Failed to load funnels."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33289
-msgid "Network error. Please refresh and try again."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33399
-msgid "Retry"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33414
-msgid "Auto-send WhatsApp messages after order events. Each funnel uses the message from the Templates page."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33419
-msgid "Add New Funnel"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33428
-msgid "No funnels yet"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33429
-msgid "Create a funnel to auto-send WhatsApp messages when an order status changes. The message from Templates page will be sent."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33431
-msgid "+ Add New Funnel"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Your WhatsApp funnels"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33439
-msgid "FUNNEL NAME"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33440
-msgid "TRIGGER"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33441
-#: build/capf-react-app.js:33827
-msgid "STATUS"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33442
-msgid "CREATED"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33443
-msgid "ACTIONS"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33453
-msgid "Click to edit"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33480
-msgid "Edit"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33365
-msgid "Are you sure you want to delete this funnel?"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33488
-msgid "Delete"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33354
-msgid "Failed to save funnel."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33357
-msgid "Network error. Please try again."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33328
-msgid "Please select a trigger event."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33324
-msgid "Funnel name is required."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Manual"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Not set"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid " (repeats: start of month)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid " (repeats: end of month)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Failed to load broadcasts."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Send one WhatsApp message to many customers at once: sale announcements, monthly reminders, or any one-off campaign."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "New Broadcast"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "No broadcasts yet"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Create a broadcast to send a bulk WhatsApp message, e.g. a sale announcement to 100-200 customers at once."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "+ New Broadcast"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Your WhatsApp broadcast campaigns"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "NAME"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "SCHEDULE"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "PROGRESS"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "CREDENTIALS"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "(untitled)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "sent"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "failed"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Custom app"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Global settings"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34419
-msgid "Open"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Delete this broadcast and all its contacts? This cannot be undone."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "WhatsApp Credentials"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Import Contacts"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Send & History"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Today"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "This Week"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "This Month"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "All Time"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Network error loading this broadcast."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Please give this broadcast a name."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Failed to save broadcast."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Send this broadcast to all pending contacts now?"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Broadcast Editor"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Back to Broadcasts"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Broadcast setup steps"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "(completed)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Broadcast Name"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "e.g. Black Friday Sale, Monthly Offer"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Use Global Settings"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Use a Separate WhatsApp App"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Pick \"Use a Separate WhatsApp App\" if this campaign should send from a different WhatsApp Business number/app, with its own Meta billing, kept independent of your main WA Funnel Settings."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Permanent access token from Meta Business Manager for this app."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Network error while testing."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Testing connection…"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Next: Template →"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Enable if your template has zero placeholders (e.g. hello_world)."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Text messages only deliver to a customer who has messaged you in the last 24 hours. Most bulk broadcasts should use Template."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "One value per template variable, separated by | (for example {name}|50% for a template with {{1}} {{2}})."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "The exact text message every contact will receive."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Click a chip to insert it at your cursor. Add a space between two chips, e.g. {name} {phone}, so values don't run together."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Contact's saved name"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Contact's phone number"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Hi {name}, flat 50% OFF today only, use code SALE50!"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "← Back"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Next: Import Contacts →"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Save this broadcast first, then you can import phone numbers."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Contacts"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Bulk import: paste numbers, one per line"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "One number per line, with country code, no + or spaces. Optionally add \", Name\" after the number."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "added"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "skipped (invalid or duplicate)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "No new numbers added: all were invalid or already in the list."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Import failed."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Network error during import."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Importing…"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Import Numbers"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Add one contact"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Phone number"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Phone (e.g. 919876543210)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Contact name"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Name (optional)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Could not add contact."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "+ Add One"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "contacts loaded"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33802
-msgid "total"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Remove all contacts from this broadcast?"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Remove all contacts"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Clear All"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Contacts in this broadcast"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33825
-msgid "PHONE"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Actions"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Next: Send & History →"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "When to Send"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "When to send"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Manual: I'll click Send"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Automatic: schedule it"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Repeat"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Does not repeat, send once"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Every month, on the 1st"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Every month, on the last day"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Send at"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Time of day"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Next send:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Contacts reset to pending automatically after each send."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Save Broadcast"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Save this broadcast first, then you can send it."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Send"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "pending"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33875
-msgid "of"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Send progress"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Resend this broadcast to all contacts again?"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Sending broadcast…"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Available in"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Resend to All"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Send Now"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "This is also scheduled to send automatically. Send Now sends immediately, in addition to that."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Run History"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Loading run history…"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "No sends recorded yet for this period."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Broadcast send history"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "DATE & TIME"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "SENT"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "FAILED"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "AUTO"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "MANUAL"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33563
-msgid "Message Preview"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33575
-msgid "Phone:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33579
-msgid "Status:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33583
-msgid "Sent At:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33592
-msgid "API Response"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33610
-#: build/capf-react-app.js:33661
-#: build/capf-react-app.js:33774
-#: build/capf-react-app.js:33781
-msgid "Clear Logs"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "What to clear"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33622
-msgid "Clear all logs"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33627
-msgid "Older than…"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33640
-msgid "Logs older than this many days will be permanently deleted."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33646
-msgid "This action cannot be undone."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33660
-msgid "Clearing…"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33740
-msgid "All"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33741
-msgid "Sent"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33743
-msgid "Pending"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33754
-msgid "Full history of WhatsApp messages sent by your store."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33762
-#: build/capf-react-app.js:33768
-msgid "Refresh"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Filter by status"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33815
-msgid "No messages logged yet"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33816
-msgid "WhatsApp messages sent by your store will appear here."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "WhatsApp message log"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33823
-msgid "ID"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33824
-msgid "ORDER"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33826
-msgid "MESSAGE"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33828
-msgid "SENT AT"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "(opens order in a new tab)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Preview message"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Log pages"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:33875
-msgid "Page"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Previous page"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Next page"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "WhatsApp Cloud API"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34291
-msgid "WhatsApp Cloud API — Setup Guide"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34294
-msgid "Complete step-by-step guide to create your Meta App, get API credentials, and connect the plugin."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34381
-msgid "Overview"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34382
-msgid "Captain Funnel uses the official WhatsApp Cloud API by Meta to send messages. You need three credentials from Meta to connect the plugin."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34384
-msgid "Authenticates your API calls — created via System User"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34385
-msgid "ID of your WhatsApp business phone number"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34386
-msgid "Your WhatsApp Business Account (WABA) ID"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34389
-msgid "Meta offers 1,000 free service conversations per month. After that, pricing is per conversation by country ($0.005–$0.09). See the Pricing link in the sidebar."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34395
-msgid "Prerequisites"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34396
-msgid "Before you begin, make sure you have:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34399
-msgid "A Facebook account (personal account is fine)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34400
-msgid "A Meta Business Account (free — business.facebook.com)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34401
-msgid "A phone number NOT already registered on WhatsApp personal or business app"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34402
-msgid "Business details ready — name, address, website (for verification later)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34411
-msgid "The phone number used for WhatsApp Business API must NOT be active on any WhatsApp app. Adding it here will deregister it from the app permanently. Use a dedicated business SIM or virtual number."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34417
-msgid "Step 1 — Create a Meta Business Account"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34418
-msgid "Go to Meta Business Suite"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34419
-msgid "and log in with your Facebook account."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34421
-msgid "Create a Business Account"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34422
-msgid "If you don't have a Business Account, click \"Create Account\". Enter your business name, your name, and business email."
+msgid "Tutorial video coming soon"
 msgstr ""
 
 #: build/capf-react-app.js:2
 #: build/capf-react-app.js:34424
-msgid "Note your Business Account ID"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34425
-msgid "Go to Business Settings → Business Info. Your Business Account ID is shown there. Keep it handy."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34431
-msgid "Step 2 — Create a Meta Developer App"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34432
-msgid "Open Meta Developers Portal"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34433
-msgid "Go to"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34433
-msgid "and log in."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34435
-msgid "Create a New App"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34436
-msgid "Click \"My Apps\" → \"Create App\". Select:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34438
-msgid "Use case:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34438
-msgid " Other"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34439
-msgid "App type:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34439
-msgid " Business"
+msgid "Integration not found or not enabled."
 msgstr ""
 
 #: build/capf-react-app.js:2
 #: build/capf-react-app.js:34440
-msgid "App name:"
+msgid "Network error loading this integration."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34440
-msgid " e.g. \"My Store WhatsApp\""
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34443
-msgid "Connect to Business Account"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34444
-msgid "Select the Meta Business Account from Step 1. Click \"Create App\"."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34450
-msgid "Step 3 — Add WhatsApp to Your App"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34451
-msgid "Add WhatsApp Product"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34452
-msgid "On the App Dashboard, scroll to find the \"WhatsApp\" product card. Click \"Set up\"."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34454
-msgid "Connect a WhatsApp Business Account"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34455
-msgid "Select \"Create new WhatsApp Business Account\" or connect an existing one. Meta will create a WABA automatically."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34456
-msgid "WABA (WhatsApp Business Account) is specifically for WhatsApp messaging — it is different from your Meta Business Account."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34458
-msgid "WhatsApp Quickstart"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34459
-msgid "You'll land on the WhatsApp Quickstart page with a free Meta test number. Use this to test the connection initially."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34465
-msgid "Step 4 — Get Your Credentials"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34466
-msgid "On the WhatsApp API Setup page (App Dashboard → WhatsApp → API Setup), find:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34468
-msgid "Testing only — expires in 24 hours. Create permanent token in Step 6."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34469
-msgid "Select your phone number in \"From\" section → the numeric ID appears below the dropdown"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34470
-msgid "Listed on the same API Setup page"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34473
-msgid "Phone Number ID and WABA ID are numeric only (no letters). Access Token starts with \"EAA\". Copy them carefully."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34479
-msgid "Step 5 — Add Your Business Phone Number"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34480
-msgid "The default Meta test number can only message 5 pre-approved contacts. Add your own business number to message real customers."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34481
-msgid "Go to WhatsApp → Phone Numbers → Add Phone Number"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34483
-msgid "Display name:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34483
-msgid " Your business name (needs Meta approval)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34484
-msgid "Category:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34484
-msgid " e.g. Retail, E-commerce"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34485
-msgid "Description:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34485
-msgid " Brief business description"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34488
-msgid "Verify Your Phone Number"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34489
-msgid "Enter the phone number → receive OTP via SMS or voice → enter OTP to verify."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34490
-msgid "This number will be DEREGISTERED from WhatsApp app after adding here. Use a dedicated business number."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34492
-msgid "Copy the New Phone Number ID"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34493
-msgid "Go to WhatsApp → API Setup → select your new number from \"From\" dropdown → copy the Phone Number ID shown below."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34499
-msgid "Step 6 — Create a Permanent Access Token"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34501
-msgid "The temporary token from the Quickstart page expires every 24 hours. You must create a permanent token for the plugin to keep working."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34504
-msgid "Permanent tokens are created in Meta Business Suite via a System User — NOT from the App Dashboard. This is where most people get confused."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34509
-msgid "Token Creation Flow"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34524
-msgid "Go to Meta Business Suite → Settings"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34526
-msgid "URL:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34536
-msgid "Create a System User"
+#: build/capf-react-app.js:34519
+#: build/capf-react-app.js:34532
+#: build/capf-react-app.js:34552
+msgid "Integration Editor"
 msgstr ""
 
 #: build/capf-react-app.js:2
 #: build/capf-react-app.js:34537
-msgid "Click \"Add\" to create a new System User:"
+msgid "Back to Integrations"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34540
-msgid "System User Name"
+#: build/capf-react-app.js:34549
+#: build/capf-react-app.js:36351
+msgid "Back"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34541
-msgid "e.g. \"WhatsApp Bot\" or \"WA Automation\""
+#: build/capf-react-app.js:34573
+#: build/capf-react-app.js:36487
+#: build/capf-react-app.js:38232
+#: build/capf-react-app.js:38233
+#: build/capf-react-app.js:38234
+#: build/capf-react-app.js:38235
+#: build/capf-react-app.js:38236
+#: build/capf-react-app.js:38237
+#: build/capf-react-app.js:38238
+#: build/capf-react-app.js:38239
+#: build/capf-react-app.js:38240
+#: build/capf-react-app.js:38241
+#: build/capf-react-app.js:38242
+#: build/capf-react-app.js:38606
+#: build/capf-react-app.js:38846
+#: build/capf-react-app.js:38847
+#: build/capf-react-app.js:38848
+#: build/capf-react-app.js:38849
+#: build/capf-react-app.js:38850
+#: build/capf-react-app.js:38851
+#: build/capf-react-app.js:38852
+#: build/capf-react-app.js:38853
+msgid "Text"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34544
-msgid "Role"
+#: build/capf-react-app.js:34585
+#: build/capf-react-app.js:36495
+msgid "Template Name"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34545
-msgid "Admin (required)"
+#: build/capf-react-app.js:34596
+#: build/capf-react-app.js:36497
+msgid "Exact name from Meta Business Manager."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34548
-msgid "Click \"Create System User\"."
+#: build/capf-react-app.js:34600
+#: build/capf-react-app.js:36500
+msgid "Template Language"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34551
-msgid "Assign Your WhatsApp App to the System User"
+#: build/capf-react-app.js:34611
+#: build/capf-react-app.js:36502
+msgid "e.g. en_US, hi, en"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34552
-msgid "Click \"Add Assets\" button on the System User page:"
+#: build/capf-react-app.js:34615
+#: build/capf-react-app.js:36506
+msgid "No Variables"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34557
-msgid "If you don't see your app in the list, make sure you connected it to your Business Account when creating it in Step 2."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34561
-msgid "Generate the Permanent Token"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34562
-msgid "Click \"Generate New Token\" on the System User row. A dialog will open:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34565
-msgid "Token Configuration"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34568
-msgid "Select App"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34570
-msgid "Choose your WhatsApp app from the dropdown"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34576
-msgid "Token Expiration"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34579
-msgid "Select \"Never\""
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34581
-msgid " — If you choose any other option, the token will expire and your plugin will stop sending messages."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34587
-msgid "Permissions"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34589
-msgid "Enable all three of these:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34592
-msgid "Send & receive WhatsApp messages"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34593
-msgid "Manage WhatsApp business settings"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34594
-msgid "Access business account info"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34609
-msgid "Click \"Generate Token\"."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34612
-msgid "Copy Your Token — Shown Only Once!"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34616
-msgid "Your token will look like this:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34619
-msgid "Copy the entire token immediately"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34620
-msgid "Store it in a password manager (1Password, Bitwarden, etc.) or secure notes"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34621
-msgid "If you close this dialog without copying, you must generate a NEW token"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34626
-msgid "This token is shown ONLY ONCE. Meta will never show it again. If lost, you must generate a new one from the System User page."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34633
-msgid "Step 7 — Enter Credentials in the Plugin"
+#: build/capf-react-app.js:34628
+msgid "Enable if your template has zero placeholders (e.g. hello_world)"
 msgstr ""
 
 #: build/capf-react-app.js:2
 #: build/capf-react-app.js:34634
-msgid "Go to WA Funnel → Settings"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34635
-msgid "In your WordPress admin, go to WA Funnel → Settings in the left sidebar."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34637
-msgid "Fill in the Three Fields"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34639
-msgid "Paste your permanent token (EAA...)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34640
-msgid "Paste the numeric Phone Number ID"
+msgid "Text messages only deliver if the customer messaged you in the last 24 hours. Use Template for guaranteed delivery."
 msgstr ""
 
 #: build/capf-react-app.js:2
 #: build/capf-react-app.js:34641
-msgid "Paste your WABA ID"
+msgid "This integration has no triggers available."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34644
-msgid "Click \"Save Settings\""
+#: build/capf-react-app.js:34646
+#: build/capf-react-app.js:34985
+msgid "Triggers"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34645
-msgid "Click the green \"Save Settings\" button. Your credentials are now stored securely in your WordPress database."
+msgid "Has templates"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34651
-msgid "Step 8 — Test the Connection"
+msgid "Templates for this trigger — pick one per form in that form's own settings:"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34652
-msgid "Click \"Test Connection\" on the Settings page"
+msgid "New template"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34653
-msgid "The plugin calls the Meta API with your credentials and verifies them in real time."
+msgid "(unsaved)"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34660
-msgid "Your credentials are correct. The plugin is ready to send WhatsApp messages."
+msgid "e.g. follow_up"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34666
-msgid "Connection failed"
+msgid "Add"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34667
-msgid "Check that your Access Token is the permanent one (not the 24h token), and the Phone Number ID matches the token's assigned number."
+msgid "New Template"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34675
-msgid "Going Live (Production)"
+#: build/capf-react-app.js:34692
+#: build/capf-react-app.js:35037
+#: build/capf-react-app.js:36535
+msgid "Click to insert variable:"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34676
-msgid "In Development mode you can only message 5 manually added test contacts. To send to any real customer number:"
+#: build/capf-react-app.js:34694
+msgid "Click a chip to insert it at your cursor. Hover a chip to see what it fills in. Add a space between two chips, e.g. {sender_name} {sender_phone}, so values don't run together."
 msgstr ""
 
 #: build/capf-react-app.js:2
 #: build/capf-react-app.js:34679
-msgid "Complete Business Verification"
+#: build/capf-react-app.js:34715
+msgid "Message Body"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34679
-msgid "Meta Business Suite → Security Center → Start Verification. Upload business documents."
+#: build/capf-react-app.js:34727
+#: build/capf-react-app.js:35063
+msgid "Write your WhatsApp message here. Use variables above to insert dynamic data."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34680
-msgid "Get Display Name Approved"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34680
-msgid "Your WhatsApp business display name needs Meta review — usually 1–3 business days."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34681
-msgid "Submit App for Review"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34681
-msgid "App Dashboard → App Review → Request \"whatsapp_business_messaging\" permission. Describe your use case."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34682
-msgid "Switch to Live Mode"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34682
-msgid "After approval, toggle your app from Development to Live in the App Dashboard top bar."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34691
-msgid "In Development mode you can add up to 5 test recipient numbers for free — useful for testing before going live."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34697
-msgid "Troubleshooting"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34701
-msgid "Test Connection says \"Connection failed\""
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34703
-msgid "Use the permanent token (not the 24-hour temporary token from Quickstart)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34704
-msgid "Verify the Phone Number ID matches the number selected in API Setup"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34705
-msgid "Ensure the System User has whatsapp_business_messaging permission"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34706
-msgid "Check the app is not suspended in App Dashboard"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34710
-msgid "Messages are not being received"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34712
-msgid "In Development mode, add recipient in Meta Developers → WhatsApp → API Setup → \"To\" section"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34713
-msgid "Phone must be E.164 format — country code + number, no +, no spaces (e.g. 919876543210)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34714
-msgid "Check the Logs page in the plugin for the API response and exact error"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34718
-msgid "Token expired / stopped working"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34720
-msgid "You used the temporary token — create a permanent one via System User (Step 6)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34721
-msgid "When generating token, set expiry to \"Never\" — other options cause expiry"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34725
-msgid "Error: \"Recipient phone number not in allowed list\""
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34726
-msgid "App is in Development mode — add test recipients in API Setup, or complete business verification and go Live"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34729
-msgid "Order notifications not firing"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34731
-msgid "Settings → Order Status Notifications → enable the relevant statuses"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34732
-msgid "Integrations page → WooCommerce must be enabled"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34733
-msgid "Customer order must have a billing phone number"
+#: build/capf-react-app.js:34728
+msgid "Type your message here..."
 msgstr ""
 
 #: build/capf-react-app.js:2
 #: build/capf-react-app.js:34734
-msgid "Check Logs page — if status is \"failed\", the response shows the exact error"
+msgid "No variables needed for this template."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34748
-#: build/capf-react-app.js:34865
-msgid "Frequently Asked Questions"
+#: build/capf-react-app.js:34740
+msgid "Variables are not supported for simple text messages. Use the Template option if you need dynamic data."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34751
-msgid "Is WhatsApp Cloud API free?"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34751
-msgid "Meta offers 1,000 free service conversations per month. After that, pricing is per conversation by country — typically $0.005–$0.09. Marketing messages cost more than utility messages."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34752
-msgid "Can I use my personal WhatsApp number?"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34752
-msgid "No. Adding a number to WhatsApp Business API deregisters it from the WhatsApp app permanently. Use a dedicated business SIM or virtual number (Twilio, etc.)."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34753
-msgid "Do I need WhatsApp message templates?"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34753
-msgid "Only for marketing messages outside a 24-hour customer window. WooCommerce order notifications are utility messages and can be sent as free-form text without pre-approved templates."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34754
-msgid "What phone number format is needed?"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34754
-msgid "E.164 format — country code + number, digits only, no +, no spaces. Example: 919876543210 for India (+91 98765 43210). The plugin strips non-numeric characters automatically."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34755
-msgid "Why is my display name \"Pending\"?"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34755
-msgid "WhatsApp display names require Meta review (1–3 business days). Messages still send during this time — the phone number shows instead of the business name until approved."
+msgid "Give this template a name first."
 msgstr ""
 
 #: build/capf-react-app.js:2
 #: build/capf-react-app.js:34756
-msgid "Can one Meta App serve multiple stores?"
+#: build/capf-react-app.js:36749
+msgid "Save Changes"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34756
-msgid "Yes — add multiple phone numbers to one WABA. Each store uses a different Phone Number ID but can share the same Access Token and WABA ID."
+msgid "Delete this template? Forms using it will stop sending until you pick a different one."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34368
-msgid "Official Links"
+msgid "Delete Template"
 msgstr ""
 
 #: build/capf-react-app.js:2
-msgid "Integrations Overview"
+#: build/capf-react-app.js:34763
+#: build/capf-react-app.js:35066
+msgid "characters"
 msgstr ""
 
 #: build/capf-react-app.js:2
-msgid "What Is the Integrations Page"
+#: build/capf-react-app.js:34769
+msgid "Draft"
 msgstr ""
 
 #: build/capf-react-app.js:2
-msgid "How enabling an integration works, and how to use the Integration Editor."
+#: build/capf-react-app.js:34767
+#: build/capf-react-app.js:35067
+#: build/capf-react-app.js:36746
+msgid "Saved"
 msgstr ""
 
 #: build/capf-react-app.js:2
-msgid "Each card on the Integrations page represents a plugin or event source — WooCommerce, Elementor Forms, Contact Form 7, WPForms, LearnDash, and more. Turn a card ON to start listening for that plugin's native event (e.g. \"form submitted\", \"order placed\") and automatically send a WhatsApp message."
+#: build/capf-react-app.js:34776
+#: build/capf-react-app.js:35090
+msgid "Select a trigger from the list to edit its template."
 msgstr ""
 
 #: build/capf-react-app.js:2
-msgid "Click the ⚙ gear icon on an enabled card to open its Integration Editor, where you configure exactly what message gets sent and when."
+#: build/capf-react-app.js:34822
+msgid "No active integrations found. Please enable integrations first."
 msgstr ""
 
 #: build/capf-react-app.js:2
-msgid "Template vs Text Mode"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "The toggle at the top of the Integration Editor picks how the message is sent:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Sends a pre-approved WhatsApp Template from Meta Business Manager. Not limited to a 24-hour window — recommended for reliability."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Sends a plain free-form message. Only delivers if the customer messaged your number in the last 24 hours (Meta's session-window rule)."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "In Template mode you also fill in:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Template Name — must exactly match the approved template name in Meta Business Manager (e.g. hello_world)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Template Language — e.g. en_US, hi, en"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "No Variables toggle — turn ON only if the approved template has zero {{1}} {{2}}... placeholders"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Text mode does not support variables at all — switch to Template mode if you need dynamic data like the customer's name."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Triggers & Message Templates"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "The left sidebar lists every trigger (event) this integration can fire on. Select one, write the message body on the right, and use the variable chips above the textarea to insert dynamic data at your cursor. \"Save Changes\" saves the Template/Text settings and the message body for the currently selected trigger together — switch triggers and save again for each one you use."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Related"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Go to Integrations →"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "View Logs →"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Forms Integrations"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Forms Integrations — Elementor, CF7, WPForms & More"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Field detection rules and the #1 mistake that stops visitor messages: missing country code on phone numbers."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Elementor Forms — Worked Example"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "The \"Form Submitted\" trigger fires when any Elementor form on the site is submitted. The plugin auto-detects each field by TYPE first, then by Field ID / Label as a fallback:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Field type \"Tel\" (preferred), else ID/Label: phone, whatsapp, mobile, tel, phone_number"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Name"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "ID/Label: name, full_name, your_name, fname"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Email"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Field type \"Email\", else ID/Label: email"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Field type \"Textarea\", else ID/Label: message, comments"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "If no phone number is detected on a submission, only the site admin is notified — the visitor does not receive a WhatsApp message."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Other Form Plugins"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Every form integration follows the same \"detect by type, then by field name\" pattern. Accepted phone field names/types per plugin:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Contact Form 7"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Name the field: your-phone, phone, tel, mobile, whatsapp, or phone-number (e.g. [tel* your-phone])"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "WPForms"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Use a Phone-type field"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Gravity Forms"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Detection is by field TYPE ONLY — use a Phone-type field, not plain Single Line Text"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Fluent Forms"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Set the phone field's Name/Slug to phone, phone_number, or mobile"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "⚠ Country Code Requirement"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "WhatsApp Cloud API requires the full international number — country code first, no leading 0, no +, no spaces. The plugin only strips non-numeric characters from whatever the visitor typed; it does NOT add a country code for you."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Correct"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "91 = India country code + 10-digit number"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Wrong"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "No country code — message will not deliver"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Leading 0 — message will not deliver"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "This applies to every country, not just India — always the country calling code + local number, digits only."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "How to make sure it's captured correctly:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Best: set the phone field's type to \"Tel\" — most form builders show visitors a country picker and prefix the code automatically."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Otherwise: add placeholder text on the phone field, e.g. \"Enter number with country code, e.g. +91 98765 43210\", so visitors type it themselves."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Always test with your own number first, then check the Logs page for the exact digits the plugin received."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Variables Reference (Elementor Forms)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Form name set in the Elementor form widget"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Detected Name field value"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Detected Email field value"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Detected Phone field value"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Detected Message / textarea field value"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Add a space between two variables, e.g. {sender_name} {sender_phone}, so values don't run together in the message."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Visitor never gets a WhatsApp message"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Check the phone field type is \"Tel\", or its Field ID/Label matches one of the accepted names"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Confirm the number visitors submit includes the country code (see the Country Code section above)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Open the Logs page and check the exact number and API response for that submission"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Only the admin gets notified, not the visitor"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "This means no phone number was detected on that submission — recheck the field type/name."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Message sends but variables show literally as {sender_name}"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "You are in Template mode with \"No Variables\" turned ON but your template body still has placeholders — turn the toggle off, or switch to Text mode"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "For Template mode, variables must be pre-approved in Meta Business Manager, not typed freely"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "WooCommerce Integration"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Order status triggers, where the phone number comes from, and variables you can use."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Order Status Triggers"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Enable WooCommerce on the Integrations page, then open its Integration Editor. Each order status is its own trigger with its own message:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Order placed, awaiting payment"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Payment received, order processing"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Order on hold, awaiting action"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Order fulfilled and complete"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Order cancelled by admin or customer"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Order fully refunded"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Payment failed or declined"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Works with classic checkout, block/Store API checkout, and HPOS (High-Performance Order Storage) — no extra setup needed."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "⚠ Where the Phone Number Comes From"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "The message is sent to the customer's WooCommerce billing phone field — whatever they typed at checkout, with non-numeric characters stripped. Same rule as every other integration: the plugin does NOT add a country code for you."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "If your checkout's phone field does not force a country code, many customers will type only the local number (e.g. 9876543210 for India) and the WhatsApp message will not deliver."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Recommended checkout field setup:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Use a phone field/plugin that shows a country-code dropdown at checkout"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Or add a note near the phone field: \"Include country code, e.g. +91 98765 43210\""
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "If all your customers are from one country, enforce the format at checkout via a checkout-field validation plugin"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Test a real order with your own number first, then check the Logs page for the exact digits the plugin received."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Variables Reference"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Full customer name (billing first + last)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Customer billing phone, as entered"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Shipment tracking number, if set by a shipping plugin"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Delivery date, if set by a delivery-date plugin"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Order notifications not firing at all"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Integrations page — WooCommerce card must be enabled"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Open the Integration Editor and confirm the relevant order status trigger has a saved message"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Customer doesn't get the message but logs show it sent"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Billing phone is missing the country code — see the section above"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Check the Logs page for the exact number and the API's error response"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "{tracking_number} or {delivery_date} is always empty"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "These read from post meta set by a separate shipping/delivery-date plugin — if you don't use one, these variables stay blank."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Download this category as a .txt file — share with ChatGPT or Claude for help"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34309
-#: build/capf-react-app.js:34363
-msgid "Downloaded!"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Download This Guide"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "File downloaded."
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Confused about any step? Download the current category and share the .txt file with "
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34329
-msgid "or"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34330
-msgid " — they can walk you through it in your language."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34840
-#: build/capf-react-app.js:35509
-msgid "Documentation"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Previous"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Next"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Copy a direct link to this step"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Link copied"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Copy link to this step"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34803
-msgid "How do I connect my WhatsApp Cloud API account?"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34804
-msgid "Go to Settings and enter your Access Token, Phone Number ID, and Business Account ID from Meta Business Manager. Click \"Test Connection\" to confirm they work, then Save Settings."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34807
-msgid "Where do I get my WhatsApp Cloud API credentials?"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34808
-msgid "Visit the Documentation page in the sidebar for a step-by-step guide to creating an app in Meta Business Manager and generating a permanent access token."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34811
-msgid "How do triggers and templates work?"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34812
-msgid "Enable an integration (WooCommerce, a form plugin, an LMS, etc.) on the Integrations page, then set a message template for each trigger on the Templates page. Placeholders like the customer name or order total are filled in automatically when a message sends."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34815
-msgid "What are Funnels for?"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34816
-msgid "A funnel sends a sequence of follow-up WhatsApp messages after a trigger fires — for example a reminder a day after checkout, then a discount code two days later. Build the steps on the Funnels page."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34819
-msgid "A message shows as \"Failed\" in Logs — what do I check?"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34820
-msgid "Open Logs and check the response next to the failed entry — it usually shows the exact reason from the WhatsApp Cloud API (an expired token, an unverified recipient number, or a template outside the 24-hour session window are the most common causes)."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34823
-msgid "Why is an integration showing a \"plugin not installed\" notice?"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34824
-msgid "That integration is enabled in Integrations but its parent plugin (WooCommerce, Contact Form 7, etc.) isn’t active on this site. Either install/activate that plugin or disable the integration."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34831
-msgid "Help & Support"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34832
-msgid "Find answers to common questions and get started quickly."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34841
-msgid "Read the Documentation to learn how to connect WhatsApp Cloud API."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34842
-msgid "View Docs →"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34849
-msgid "Support"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34850
-msgid "Open a support ticket and our team will get back to you quickly."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34851
-msgid "Get Support →"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "opens in a new tab"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34858
-msgid "Rate Us"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34859
-msgid "Enjoying the plugin? Leave us a 5-star review on WordPress.org!"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34860
-msgid "Rate Plugin →"
+#: build/capf-react-app.js:34855
+msgid "Network error loading templates."
 msgstr ""
 
 #: build/capf-react-app.js:2
 #: build/capf-react-app.js:34942
-msgid "Could not load version data."
+#: build/capf-react-app.js:34955
+#: build/capf-react-app.js:34971
+msgid "Message Templates"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34965
-msgid "Failed to load versions."
+#: build/capf-react-app.js:34960
+msgid "Go to Integrations"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35007
-#: build/capf-react-app.js:35424
-msgid "Rollback"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:35008
-msgid "Downgrade or re-install a previous version of Captain Funnel. Your funnels, templates, integrations, and logs will remain intact."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:35014
-msgid "Currently installed:"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:35021
-msgid "Rolling back will replace the current plugin files. We recommend creating a backup before proceeding."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:35034
-msgid "AVAILABLE VERSIONS"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:35040
-msgid "Loading versions…"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:35052
-msgid "No versions found."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:35069
-msgid "LATEST"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:35074
-msgid "INSTALLED"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/capf-react-app.js:34977
-msgid "Are you sure you want to install version"
+#: build/capf-react-app.js:34973
+msgid "Set the WhatsApp message for each trigger. Only enabled integrations are shown."
 msgstr ""
 
 #: build/capf-react-app.js:2
 #: build/capf-react-app.js:34979
-msgid "This will replace the current plugin files."
+msgid "No templates saved yet. Select a trigger, write your message, and click Save."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34989
-msgid "installed & activated successfully. Reloading…"
+#: build/capf-react-app.js:34663
+#: build/capf-react-app.js:35008
+msgid "Template saved"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:34992
-msgid "Installation failed."
+#: build/capf-react-app.js:34665
+#: build/capf-react-app.js:35009
+msgid "(template saved)"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35093
-msgid "Re-install"
+#: build/capf-react-app.js:35072
+msgid "Template saved!"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35096
-msgid "Install & Activate"
+#: build/capf-react-app.js:35083
+msgid "Save Template"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35088
-msgid "Installing…"
+#: build/capf-react-app.js:35193
+msgid "Edit Funnel"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35117
-msgid "Automate WhatsApp order notifications, form-submission alerts, and multi-step follow-up funnels for your WordPress site."
+#: build/capf-react-app.js:35193
+msgid "New Funnel"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35125
-msgid "Captain Widgets Kit"
+#: build/capf-react-app.js:35195
+#: build/capf-react-app.js:36931
+#: build/capf-react-app.js:36983
+msgid "Close"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35126
-msgid "A powerful Elementor addon with 50+ creative widgets to build stunning WordPress websites without coding."
+#: build/capf-react-app.js:35205
+msgid "Funnel Name"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35133
-msgid "Captain Feed for YouTube"
+#: build/capf-react-app.js:35213
+msgid "e.g. Post-Purchase Follow-up"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35134
-msgid "Display highly customizable YouTube video feeds, channels, and playlists on your WordPress website."
+#: build/capf-react-app.js:35232
+msgid "Active"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35141
-msgid "Captain Advance Filter"
+#: build/capf-react-app.js:35233
+msgid "Inactive"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35142
-msgid "Add powerful advanced filtering to your WordPress site so visitors can quickly narrow down products, posts, or listings."
+#: build/capf-react-app.js:35242
+msgid "Trigger Event"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35149
-msgid "Captain Social Review"
+#: build/capf-react-app.js:35250
+msgid "Select a trigger"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35150
-msgid "Aggregate and display reviews from Google, Facebook, Yelp, Tripadvisor and 15+ platforms on your WordPress website."
+#: build/capf-react-app.js:35262
+msgid "WooCommerce not showing? Enable it in Integrations first."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35295
-msgid "Explore our collection of free WordPress plugins."
+#: build/capf-react-app.js:35270
+msgid "Message Steps"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35271
+msgid "Add one or more messages. Each step fires after the delay."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35275
+#: build/capf-react-app.js:35277
+#: build/capf-react-app.js:35320
+#: build/capf-react-app.js:35327
+msgid "Step"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35281
+msgid "Send after"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35294
+msgid "Delay unit"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35305
+msgid "Minutes"
 msgstr ""
 
 #: build/capf-react-app.js:2
 #: build/capf-react-app.js:35306
-msgid "ACTIVE"
+msgid "Hours"
 msgstr ""
 
 #: build/capf-react-app.js:2
 #: build/capf-react-app.js:35307
-msgid "FREE"
+#: build/capf-react-app.js:37005
+msgid "Days"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35314
-msgid "View on WordPress.org →"
+#: build/capf-react-app.js:35308
+msgid "Weeks"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35318
-msgid "Rate Plugin"
+#: build/capf-react-app.js:35320
+#: build/capf-react-app.js:36659
+#: build/capf-react-app.js:36660
+msgid "Remove"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35327
+msgid "message"
 msgstr ""
 
 #: build/capf-react-app.js:2
 #: build/capf-react-app.js:35332
+msgid "Write your WhatsApp message… Use {customer_name}, {order_total}, {site_name} etc."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35353
+msgid "Add Another Step"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35372
+msgid "Save Funnel"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35406
+msgid "Failed to load funnels."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35409
+#: build/capf-react-app.js:35713
+msgid "Network error. Please refresh and try again."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35520
+#: build/capf-react-app.js:35755
+msgid "Retry"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35535
+msgid "Auto-send WhatsApp messages after order events. Each funnel uses the message from the Templates page."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35540
+msgid "Add New Funnel"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35549
+msgid "No funnels yet"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35550
+msgid "Create a funnel to auto-send WhatsApp messages when an order status changes. The message from Templates page will be sent."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35552
+msgid "+ Add New Funnel"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35558
+msgid "Your WhatsApp funnels"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35561
+msgid "FUNNEL NAME"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35562
+#: build/capf-react-app.js:36845
+msgid "TRIGGER"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35563
+#: build/capf-react-app.js:35795
+#: build/capf-react-app.js:36643
+#: build/capf-react-app.js:37214
+msgid "STATUS"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35564
+msgid "CREATED"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35565
+#: build/capf-react-app.js:35799
+msgid "ACTIONS"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35576
+msgid "Click to edit"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35603
+#: build/capf-react-app.js:35604
+msgid "Edit"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35486
+msgid "Are you sure you want to delete this funnel?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35612
+#: build/capf-react-app.js:35613
+#: build/capf-react-app.js:35838
+#: build/capf-react-app.js:35839
+msgid "Delete"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35475
+msgid "Failed to save funnel."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35478
+#: build/capf-react-app.js:36188
+msgid "Network error. Please try again."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35449
+msgid "Please select a trigger event."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35445
+msgid "Funnel name is required."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35689
+msgid "Manual"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35690
+msgid "Not set"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35692
+msgid " (repeats: start of month)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35692
+msgid " (repeats: end of month)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35711
+msgid "Failed to load broadcasts."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35769
+msgid "Send one WhatsApp message to many customers at once: sale announcements, monthly reminders, or any one-off campaign."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35774
+#: build/capf-react-app.js:36352
+msgid "New Broadcast"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35782
+msgid "No broadcasts yet"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35783
+msgid "Create a broadcast to send a bulk WhatsApp message, e.g. a sale announcement to 100-200 customers at once."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35785
+msgid "+ New Broadcast"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35791
+msgid "Your WhatsApp broadcast campaigns"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35794
+#: build/capf-react-app.js:36642
+msgid "NAME"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35796
+msgid "SCHEDULE"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35797
+msgid "PROGRESS"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35798
+msgid "CREDENTIALS"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35807
+#: build/capf-react-app.js:35831
+#: build/capf-react-app.js:35839
+msgid "(untitled)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35814
+#: build/capf-react-app.js:36773
+msgid "sent"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35816
+#: build/capf-react-app.js:36774
+msgid "failed"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35822
+msgid "Custom app"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35822
+msgid "Global settings"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35830
+#: build/capf-react-app.js:35831
+#: build/capf-react-app.js:37729
+msgid "Open"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35723
+msgid "Delete this broadcast and all its contacts? This cannot be undone."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35894
+msgid "WhatsApp Credentials"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35896
+msgid "Import Contacts"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35897
+msgid "Send & History"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35901
+msgid "Today"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35902
+msgid "This Week"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35903
+msgid "This Month"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:35904
+msgid "All Time"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36078
+msgid "Network error loading this broadcast."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36159
+msgid "Please give this broadcast a name."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36185
+msgid "Failed to save broadcast."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36287
+msgid "Send this broadcast to all pending contacts now?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36328
+#: build/capf-react-app.js:36337
+msgid "Broadcast Editor"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36340
+msgid "Back to Broadcasts"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36357
+msgid "Broadcast setup steps"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36372
+msgid "(completed)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36385
+msgid "Broadcast Name"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36391
+msgid "e.g. Black Friday Sale, Monthly Offer"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36403
+msgid "Use Global Settings"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36407
+msgid "Use a Separate WhatsApp App"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36411
+msgid "Pick \"Use a Separate WhatsApp App\" if this campaign should send from a different WhatsApp Business number/app, with its own Meta billing, kept independent of your main WA Funnel Settings."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36440
+msgid "Permanent access token from Meta Business Manager for this app."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36206
+msgid "Network error while testing."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36456
+msgid "Testing connection…"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36471
+msgid "Next: Template →"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36512
+msgid "Enable if your template has zero placeholders (e.g. hello_world)."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36516
+msgid "Text messages only deliver to a customer who has messaged you in the last 24 hours. Most bulk broadcasts should use Template."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36527
+msgid "One value per template variable, separated by | (for example {name}|50% for a template with {{1}} {{2}})."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36528
+msgid "The exact text message every contact will receive."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36537
+msgid "Click a chip to insert it at your cursor. Add a space between two chips, e.g. {name} {phone}, so values don't run together."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36545
+msgid "Contact's saved name"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36545
+msgid "Contact's phone number"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36562
+msgid "Hi {name}, flat 50% OFF today only, use code SALE50!"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36571
+#: build/capf-react-app.js:36677
+#: build/capf-react-app.js:36747
+msgid "← Back"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36573
+msgid "Next: Import Contacts →"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36584
+msgid "Save this broadcast first, then you can import phone numbers."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36589
+msgid "Contacts"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36593
+msgid "Bulk import: paste numbers, one per line"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36603
+msgid "One number per line, with country code, no + or spaces. Optionally add \", Name\" after the number."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36225
+msgid "added"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36225
+msgid "skipped (invalid or duplicate)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36226
+msgid "No new numbers added: all were invalid or already in the list."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36232
+msgid "Import failed."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36235
+msgid "Network error during import."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36607
+msgid "Importing…"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36607
+msgid "Import Numbers"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36613
+msgid "Add one contact"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36614
+msgid "Phone number"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36615
+msgid "Phone (e.g. 919876543210)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36616
+msgid "Contact name"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36617
+msgid "Name (optional)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36254
+msgid "Could not add contact."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36619
+msgid "+ Add One"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36625
+msgid "contacts loaded"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36626
+#: build/capf-react-app.js:36776
+#: build/capf-react-app.js:37188
+msgid "total"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36275
+msgid "Remove all contacts from this broadcast?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36629
+msgid "Remove all contacts"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36630
+msgid "Clear All"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36638
+msgid "Contacts in this broadcast"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36641
+#: build/capf-react-app.js:37212
+msgid "PHONE"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36644
+msgid "Actions"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36679
+msgid "Next: Send & History →"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36693
+msgid "When to Send"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36696
+msgid "When to send"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36699
+msgid "Manual: I'll click Send"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36703
+msgid "Automatic: schedule it"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36711
+msgid "Repeat"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36713
+msgid "Does not repeat, send once"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36714
+msgid "Every month, on the 1st"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36715
+msgid "Every month, on the last day"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36721
+msgid "Send at"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36726
+msgid "Time of day"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36735
+msgid "Next send:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36736
+msgid "Contacts reset to pending automatically after each send."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36749
+msgid "Save Broadcast"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36758
+msgid "Save this broadcast first, then you can send it."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36768
+msgid "Send"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36775
+msgid "pending"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36776
+#: build/capf-react-app.js:37270
+msgid "of"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36782
+msgid "Send progress"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36309
+msgid "Resend this broadcast to all contacts again?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36798
+msgid "Sending broadcast…"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36800
+msgid "Available in"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36801
+msgid "Resend to All"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36801
+msgid "Send Now"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36805
+msgid "This is also scheduled to send automatically. Send Now sends immediately, in addition to that."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36817
+msgid "Run History"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36835
+msgid "Loading run history…"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36837
+msgid "No sends recorded yet for this period."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36841
+msgid "Broadcast send history"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36844
+msgid "DATE & TIME"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36846
+msgid "SENT"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36847
+msgid "FAILED"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36856
+msgid "AUTO"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36856
+msgid "MANUAL"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36928
+msgid "Message Preview"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36940
+msgid "Phone:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36944
+msgid "Status:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36948
+msgid "Sent At:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36957
+msgid "API Response"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36982
+#: build/capf-react-app.js:37036
+#: build/capf-react-app.js:37159
+#: build/capf-react-app.js:37166
+msgid "Clear Logs"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36990
+msgid "What to clear"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36994
+msgid "Clear all logs"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:36999
+msgid "Older than…"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37014
+msgid "Logs older than this many days will be permanently deleted."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37020
+msgid "This action cannot be undone."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37035
+msgid "Clearing…"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37125
+msgid "All"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37126
+msgid "Sent"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37128
+msgid "Pending"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37139
+msgid "Full history of WhatsApp messages sent by your store."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37147
+#: build/capf-react-app.js:37153
+msgid "Refresh"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37172
+msgid "Filter by status"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37201
+msgid "No messages logged yet"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37202
+msgid "WhatsApp messages sent by your store will appear here."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37207
+msgid "WhatsApp message log"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37210
+msgid "ID"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37211
+msgid "ORDER"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37213
+msgid "MESSAGE"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37215
+msgid "SENT AT"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37237
+msgid "(opens order in a new tab)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37249
+msgid "Preview message"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37268
+msgid "Log pages"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37270
+#: build/capf-react-app.js:37294
+msgid "Page"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37278
+msgid "Previous page"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37305
+msgid "Next page"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37405
+msgid "WhatsApp Cloud API"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37407
+msgid "WhatsApp Cloud API — Setup Guide"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37408
+msgid "Complete step-by-step guide to create your Meta App, get API credentials, and connect the plugin."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37691
+msgid "Overview"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37692
+msgid "Captain Funnel uses the official WhatsApp Cloud API by Meta to send messages. You need three credentials from Meta to connect the plugin."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37694
+msgid "Authenticates your API calls — created via System User"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37695
+msgid "ID of your WhatsApp business phone number"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37696
+msgid "Your WhatsApp Business Account (WABA) ID"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37699
+msgid "Meta offers 1,000 free service conversations per month. After that, pricing is per conversation by country ($0.005–$0.09). See the Pricing link in the sidebar."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37705
+msgid "Prerequisites"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37706
+msgid "Before you begin, make sure you have:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37709
+msgid "A Facebook account (personal account is fine)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37710
+msgid "A Meta Business Account (free — business.facebook.com)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37711
+msgid "A phone number NOT already registered on WhatsApp personal or business app"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37712
+msgid "Business details ready — name, address, website (for verification later)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37721
+msgid "The phone number used for WhatsApp Business API must NOT be active on any WhatsApp app. Adding it here will deregister it from the app permanently. Use a dedicated business SIM or virtual number."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37727
+msgid "Step 1 — Create a Meta Business Account"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37728
+msgid "Go to Meta Business Suite"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37729
+msgid "and log in with your Facebook account."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37731
+msgid "Create a Business Account"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37732
+msgid "If you don't have a Business Account, click \"Create Account\". Enter your business name, your name, and business email."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37734
+msgid "Note your Business Account ID"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37735
+msgid "Go to Business Settings → Business Info. Your Business Account ID is shown there. Keep it handy."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37741
+msgid "Step 2 — Create a Meta Developer App"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37742
+msgid "Open Meta Developers Portal"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37743
+msgid "Go to"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37743
+msgid "and log in."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37745
+msgid "Create a New App"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37746
+msgid "Click \"My Apps\" → \"Create App\". Select:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37748
+msgid "Use case:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37748
+msgid " Other"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37749
+msgid "App type:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37749
+msgid " Business"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37750
+msgid "App name:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37750
+msgid " e.g. \"My Store WhatsApp\""
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37753
+msgid "Connect to Business Account"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37754
+msgid "Select the Meta Business Account from Step 1. Click \"Create App\"."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37760
+msgid "Step 3 — Add WhatsApp to Your App"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37761
+msgid "Add WhatsApp Product"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37762
+msgid "On the App Dashboard, scroll to find the \"WhatsApp\" product card. Click \"Set up\"."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37764
+msgid "Connect a WhatsApp Business Account"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37765
+msgid "Select \"Create new WhatsApp Business Account\" or connect an existing one. Meta will create a WABA automatically."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37766
+msgid "WABA (WhatsApp Business Account) is specifically for WhatsApp messaging — it is different from your Meta Business Account."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37768
+msgid "WhatsApp Quickstart"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37769
+msgid "You'll land on the WhatsApp Quickstart page with a free Meta test number. Use this to test the connection initially."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37775
+msgid "Step 4 — Get Your Credentials"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37776
+msgid "On the WhatsApp API Setup page (App Dashboard → WhatsApp → API Setup), find:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37778
+msgid "Testing only — expires in 24 hours. Create permanent token in Step 6."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37779
+msgid "Select your phone number in \"From\" section → the numeric ID appears below the dropdown"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37780
+msgid "Listed on the same API Setup page"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37783
+msgid "Phone Number ID and WABA ID are numeric only (no letters). Access Token starts with \"EAA\". Copy them carefully."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37789
+msgid "Step 5 — Add Your Business Phone Number"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37790
+msgid "The default Meta test number can only message 5 pre-approved contacts. Add your own business number to message real customers."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37791
+msgid "Go to WhatsApp → Phone Numbers → Add Phone Number"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37793
+msgid "Display name:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37793
+msgid " Your business name (needs Meta approval)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37794
+msgid "Category:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37794
+msgid " e.g. Retail, E-commerce"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37795
+msgid "Description:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37795
+msgid " Brief business description"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37798
+msgid "Verify Your Phone Number"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37799
+msgid "Enter the phone number → receive OTP via SMS or voice → enter OTP to verify."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37800
+msgid "This number will be DEREGISTERED from WhatsApp app after adding here. Use a dedicated business number."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37802
+msgid "Copy the New Phone Number ID"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37803
+msgid "Go to WhatsApp → API Setup → select your new number from \"From\" dropdown → copy the Phone Number ID shown below."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37809
+msgid "Step 6 — Create a Permanent Access Token"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37811
+msgid "The temporary token from the Quickstart page expires every 24 hours. You must create a permanent token for the plugin to keep working."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37814
+msgid "Permanent tokens are created in Meta Business Suite via a System User — NOT from the App Dashboard. This is where most people get confused."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37818
+msgid "Token Creation Flow"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37832
+msgid "Go to Meta Business Suite → Settings"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37834
+msgid "URL:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37844
+msgid "Create a System User"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37845
+msgid "Click \"Add\" to create a new System User:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37848
+msgid "System User Name"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37849
+msgid "e.g. \"WhatsApp Bot\" or \"WA Automation\""
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37852
+msgid "Role"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37853
+msgid "Admin (required)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37856
+msgid "Click \"Create System User\"."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37859
+msgid "Assign Your WhatsApp App to the System User"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37860
+msgid "Click \"Add Assets\" button on the System User page:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37865
+msgid "If you don't see your app in the list, make sure you connected it to your Business Account when creating it in Step 2."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37869
+msgid "Generate the Permanent Token"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37870
+msgid "Click \"Generate New Token\" on the System User row. A dialog will open:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37873
+msgid "Token Configuration"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37876
+msgid "Select App"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37878
+msgid "Choose your WhatsApp app from the dropdown"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37884
+msgid "Token Expiration"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37887
+msgid "Select \"Never\""
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37889
+msgid " — If you choose any other option, the token will expire and your plugin will stop sending messages."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37895
+msgid "Permissions"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37897
+msgid "Enable all three of these:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37900
+msgid "Send & receive WhatsApp messages"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37901
+msgid "Manage WhatsApp business settings"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37902
+msgid "Access business account info"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37917
+msgid "Click \"Generate Token\"."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37920
+msgid "Copy Your Token — Shown Only Once!"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37924
+msgid "Your token will look like this:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37927
+msgid "Copy the entire token immediately"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37928
+msgid "Store it in a password manager (1Password, Bitwarden, etc.) or secure notes"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37929
+msgid "If you close this dialog without copying, you must generate a NEW token"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37934
+msgid "This token is shown ONLY ONCE. Meta will never show it again. If lost, you must generate a new one from the System User page."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37941
+msgid "Step 7 — Enter Credentials in the Plugin"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37942
+msgid "Go to WA Funnel → Settings"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37943
+msgid "In your WordPress admin, go to WA Funnel → Settings in the left sidebar."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37945
+msgid "Fill in the Three Fields"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37947
+msgid "Paste your permanent token (EAA...)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37948
+msgid "Paste the numeric Phone Number ID"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37949
+msgid "Paste your WABA ID"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37952
+msgid "Click \"Save Settings\""
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37953
+msgid "Click the green \"Save Settings\" button. Your credentials are now stored securely in your WordPress database."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37959
+msgid "Step 8 — Test the Connection"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37960
+msgid "Click \"Test Connection\" on the Settings page"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37961
+msgid "The plugin calls the Meta API with your credentials and verifies them in real time."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37968
+msgid "Your credentials are correct. The plugin is ready to send WhatsApp messages."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37974
+msgid "Connection failed"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37975
+msgid "Check that your Access Token is the permanent one (not the 24h token), and the Phone Number ID matches the token's assigned number."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37983
+msgid "Going Live (Production)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37984
+msgid "In Development mode you can only message 5 manually added test contacts. To send to any real customer number:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37987
+msgid "Complete Business Verification"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37987
+msgid "Meta Business Suite → Security Center → Start Verification. Upload business documents."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37988
+msgid "Get Display Name Approved"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37988
+msgid "Your WhatsApp business display name needs Meta review — usually 1–3 business days."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37989
+msgid "Submit App for Review"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37989
+msgid "App Dashboard → App Review → Request \"whatsapp_business_messaging\" permission. Describe your use case."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37990
+msgid "Switch to Live Mode"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37990
+msgid "After approval, toggle your app from Development to Live in the App Dashboard top bar."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37999
+msgid "In Development mode you can add up to 5 test recipient numbers for free — useful for testing before going live."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38005
+#: build/capf-react-app.js:38247
+#: build/capf-react-app.js:38861
+msgid "Troubleshooting"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38009
+msgid "Test Connection says \"Connection failed\""
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38011
+msgid "Use the permanent token (not the 24-hour temporary token from Quickstart)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38012
+msgid "Verify the Phone Number ID matches the number selected in API Setup"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38013
+msgid "Ensure the System User has whatsapp_business_messaging permission"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38014
+msgid "Check the app is not suspended in App Dashboard"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38018
+msgid "Messages are not being received"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38020
+msgid "In Development mode, add recipient in Meta Developers → WhatsApp → API Setup → \"To\" section"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38021
+msgid "Phone must be E.164 format — country code + number, no +, no spaces (e.g. 919876543210)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38022
+msgid "Check the Logs page in the plugin for the API response and exact error"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38026
+msgid "Token expired / stopped working"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38028
+msgid "You used the temporary token — create a permanent one via System User (Step 6)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38029
+msgid "When generating token, set expiry to \"Never\" — other options cause expiry"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38033
+msgid "Error: \"Recipient phone number not in allowed list\""
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38034
+msgid "App is in Development mode — add test recipients in API Setup, or complete business verification and go Live"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38037
+msgid "Order notifications not firing"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38039
+msgid "Settings → Order Status Notifications → enable the relevant statuses"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38040
+msgid "Integrations page → WooCommerce must be enabled"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38041
+#: build/capf-react-app.js:38255
+msgid "Customer order must have a billing phone number"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38042
+msgid "Check Logs page — if status is \"failed\", the response shows the exact error"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38056
+#: build/capf-react-app.js:38991
+msgid "Frequently Asked Questions"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38059
+msgid "Is WhatsApp Cloud API free?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38059
+msgid "Meta offers 1,000 free service conversations per month. After that, pricing is per conversation by country — typically $0.005–$0.09. Marketing messages cost more than utility messages."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38060
+msgid "Can I use my personal WhatsApp number?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38060
+msgid "No. Adding a number to WhatsApp Business API deregisters it from the WhatsApp app permanently. Use a dedicated business SIM or virtual number (Twilio, etc.)."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38061
+msgid "Do I need WhatsApp message templates?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38061
+msgid "Only for marketing messages outside a 24-hour customer window. WooCommerce order notifications are utility messages and can be sent as free-form text without pre-approved templates."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38062
+msgid "What phone number format is needed?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38062
+msgid "E.164 format — country code + number, digits only, no +, no spaces. Example: 919876543210 for India (+91 98765 43210). The plugin strips non-numeric characters automatically."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38063
+msgid "Why is my display name \"Pending\"?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38063
+msgid "WhatsApp display names require Meta review (1–3 business days). Messages still send during this time — the phone number shows instead of the business name until approved."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38064
+msgid "Can one Meta App serve multiple stores?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38064
+msgid "Yes — add multiple phone numbers to one WABA. Each store uses a different Phone Number ID but can share the same Access Token and WABA ID."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:37679
+msgid "Official Links"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38516
+msgid "Integrations Overview"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38518
+#: build/capf-react-app.js:38588
+msgid "What Is the Integrations Page"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38519
+msgid "How enabling an integration works, and how to use the Integration Editor."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38590
+msgid "Each card on the Integrations page represents a plugin or event source — WooCommerce, Elementor Forms, Contact Form 7, WPForms, LearnDash, and more. Turn a card ON to start listening for that plugin's native event (e.g. \"form submitted\", \"order placed\") and automatically send a WhatsApp message."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38593
+msgid "Click the ⚙ gear icon on an enabled card to open its Integration Editor, where you configure exactly what message gets sent and when."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38598
+msgid "Template vs Text Mode"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38599
+msgid "The toggle at the top of the Integration Editor picks how the message is sent:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38603
+msgid "Sends a pre-approved WhatsApp Template from Meta Business Manager. Not limited to a 24-hour window — recommended for reliability."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38607
+msgid "Sends a plain free-form message. Only delivers if the customer messaged your number in the last 24 hours (Meta's session-window rule)."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38610
+msgid "In Template mode you also fill in:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38612
+msgid "Template Name — must exactly match the approved template name in Meta Business Manager (e.g. hello_world)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38613
+msgid "Template Language — e.g. en_US, hi, en"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38614
+msgid "No Variables toggle — turn ON only if the approved template has zero {{1}} {{2}}... placeholders"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38617
+msgid "Text mode does not support variables at all — switch to Template mode if you need dynamic data like the customer's name."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38622
+msgid "Triggers & Message Templates"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38624
+msgid "The left sidebar lists every trigger (event) this integration can fire on. Select one, write the message body on the right, and use the variable chips above the textarea to insert dynamic data at your cursor. \"Save Changes\" saves the Template/Text settings and the message body for the currently selected trigger together — switch triggers and save again for each one you use."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38185
+#: build/capf-react-app.js:38579
+#: build/capf-react-app.js:38760
+msgid "Related"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38186
+#: build/capf-react-app.js:38580
+#: build/capf-react-app.js:38761
+msgid "Go to Integrations →"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38187
+#: build/capf-react-app.js:38581
+#: build/capf-react-app.js:38762
+msgid "View Logs →"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38638
+msgid "Forms Integrations"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38640
+msgid "Forms Integrations — Elementor, CF7, WPForms & More"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38641
+msgid "Field detection rules and the #1 mistake that stops visitor messages: missing country code on phone numbers."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38769
+msgid "Elementor Forms — Worked Example"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38771
+msgid "Elementor connects per-form, not site-wide. Open the form you want connected in the Elementor editor, go to Content → Actions After Submit → Add Action, and choose \"WhatsApp (Captain Funnel)\". Only forms with this action added will send WhatsApp messages — every other form on the site is left alone."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38774
+msgid "Once added, the \"Form Submitted\" trigger fires for that form. The plugin auto-detects each field by TYPE first, then by Field ID / Label as a fallback:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38779
+msgid "Field type \"Tel\" (preferred), else ID/Label: phone, whatsapp, mobile, tel, phone_number"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38782
+msgid "Name"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38783
+msgid "ID/Label: name, full_name, your_name, fname"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38786
+msgid "Email"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38787
+msgid "Field type \"Email\", else ID/Label: email"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38791
+msgid "Field type \"Textarea\", else ID/Label: message, comments"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38795
+msgid "If no phone number is detected on a submission, only the site admin is notified — the visitor does not receive a WhatsApp message."
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Gravity Forms — Setup"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Gravity Forms has no per-field \"Add Action\" step like Elementor — instead, the WhatsApp option lives on each form's own Settings page. Setup has two parts:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "1. Create a template (WA Funnel → Integrations → Gravity Forms)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Open the Integration Editor for Gravity Forms, select the \"Form Submitted\" trigger, and write your message. If you use more than one named template (e.g. \"Welcome\", \"Follow-up\"), each form picks which one to use in step 2."
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "2. Turn it on for a specific form (Gravity Forms → your form → Settings → WhatsApp)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Open the form in Gravity Forms, click Settings, then the WhatsApp tab. Tick \"Enabled for this form\" and choose which template it should send."
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Field detection works the same \"by TYPE\" rule as Elementor:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Must be a Phone-type field (Standard or International format) — a plain Single Line Text field will not be detected"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "A Name-type field — uses its First + Last inputs"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "An Email-type field"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Both Phone field formats work automatically — Standard, and International (the one with a country flag dropdown). The country code is captured correctly either way, no extra setup needed."
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Available variables"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Gravity Forms form ID"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Gravity Forms entry ID"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38849
+msgid "Detected Name field value"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38850
+msgid "Detected Email field value"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38851
+msgid "Detected Phone field value"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "WPForms — Setup"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Same two-part pattern as Gravity Forms — WPForms also has no per-field \"Add Action\" step, so the WhatsApp option lives on the form's own Settings panel instead."
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "1. Create a template (WA Funnel → Integrations → WPForms)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Open the Integration Editor for WPForms, select the \"Form Submitted\" trigger, and write your message. If you use more than one named template (e.g. \"Welcome\", \"Follow-up\"), each form picks which one to use in step 2."
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "2. Turn it on for a specific form (WPForms builder → Settings → WhatsApp)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Open the form in the WPForms builder, click Settings in the left panel, then the WhatsApp tab. Tick \"Send WhatsApp notification\" and choose which template it should send."
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Field detection:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Must be a Phone-type field"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Field name/slug: name, first-name, or full-name"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Field name/slug: email"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "WPForms form ID"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Fluent Forms — Setup"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Fluent Forms has its own native \"Integration Feed\" system — the same mechanism its Mailchimp and CRM add-ons use. Connect per form from inside that form's own builder, no separate Captain Funnel settings tab needed."
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "1. Create a template (WA Funnel → Integrations → Fluent Forms)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Open the Integration Editor for Fluent Forms, select the \"Form Submitted\" trigger, and write your message."
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "2. Add the feed to a specific form (Fluent Forms builder → Settings → Integrations)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Open the form, go to Settings → Integrations, click Add New Integration, and choose \"WhatsApp (Captain Funnel)\". Give the feed a name, pick which template it should send, and make sure Status is enabled."
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Set the field's Name/Slug to phone, phone_number, or mobile"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Field slug \"name\", or a Name-type field (uses its first_name)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Field slug \"email\""
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Fluent Forms form ID"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38800
+msgid "Other Form Plugins"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Contact Form 7 follows the \"detect by field name\" pattern:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38804
+msgid "Contact Form 7"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38805
+msgid "Name the field: your-phone, phone, tel, mobile, whatsapp, or phone-number (e.g. [tel* your-phone])"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38823
+msgid "⚠ Country Code Requirement"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38825
+msgid "WhatsApp Cloud API requires the full international number — country code first, no leading 0, no +, no spaces. The plugin only strips non-numeric characters from whatever the visitor typed; it does NOT add a country code for you."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38828
+msgid "Correct"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38828
+msgid "91 = India country code + 10-digit number"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38829
+#: build/capf-react-app.js:38830
+msgid "Wrong"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38829
+msgid "No country code — message will not deliver"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38830
+msgid "Leading 0 — message will not deliver"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38833
+msgid "This applies to every country, not just India — always the country calling code + local number, digits only."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38835
+msgid "How to make sure it's captured correctly:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38837
+msgid "Best: set the phone field's type to \"Tel\" — most form builders show visitors a country picker and prefix the code automatically."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38838
+msgid "Otherwise: add placeholder text on the phone field, e.g. \"Enter number with country code, e.g. +91 98765 43210\", so visitors type it themselves."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38839
+msgid "Always test with your own number first, then check the Logs page for the exact digits the plugin received."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38844
+msgid "Variables Reference (Elementor Forms)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38846
+msgid "Form name set in the Elementor form widget"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38852
+msgid "Detected Message / textarea field value"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38856
+msgid "Add a space between two variables, e.g. {sender_name} {sender_phone}, so values don't run together in the message."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38865
+msgid "Visitor never gets a WhatsApp message"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38867
+msgid "Check the phone field type is \"Tel\", or its Field ID/Label matches one of the accepted names"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38868
+msgid "Confirm the number visitors submit includes the country code (see the Country Code section above)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38869
+msgid "Open the Logs page and check the exact number and API response for that submission"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38873
+msgid "Only the admin gets notified, not the visitor"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38874
+msgid "This means no phone number was detected on that submission — recheck the field type/name."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38877
+msgid "Message sends but variables show literally as {sender_name}"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38879
+msgid "You are in Template mode with \"No Variables\" turned ON but your template body still has placeholders — turn the toggle off, or switch to Text mode"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38880
+msgid "For Template mode, variables must be pre-approved in Meta Business Manager, not typed freely"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38084
+#: build/capf-react-app.js:38086
+msgid "WooCommerce Integration"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38087
+msgid "Order status triggers, where the phone number comes from, and variables you can use."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38194
+msgid "Order Status Triggers"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38195
+msgid "Enable WooCommerce on the Integrations page, then open its Integration Editor. Each order status is its own trigger with its own message:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38197
+msgid "Order placed, awaiting payment"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38198
+msgid "Payment received, order processing"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38199
+msgid "Order on hold, awaiting action"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38200
+msgid "Order fulfilled and complete"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38201
+msgid "Order cancelled by admin or customer"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38202
+msgid "Order fully refunded"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38203
+msgid "Payment failed or declined"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38206
+msgid "Works with classic checkout, block/Store API checkout, and HPOS (High-Performance Order Storage) — no extra setup needed."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38211
+msgid "⚠ Where the Phone Number Comes From"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38213
+msgid "The message is sent to the customer's WooCommerce billing phone field — whatever they typed at checkout, with non-numeric characters stripped. Same rule as every other integration: the plugin does NOT add a country code for you."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38216
+msgid "If your checkout's phone field does not force a country code, many customers will type only the local number (e.g. 9876543210 for India) and the WhatsApp message will not deliver."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38218
+msgid "Recommended checkout field setup:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38220
+msgid "Use a phone field/plugin that shows a country-code dropdown at checkout"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38221
+msgid "Or add a note near the phone field: \"Include country code, e.g. +91 98765 43210\""
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38222
+msgid "If all your customers are from one country, enforce the format at checkout via a checkout-field validation plugin"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38225
+msgid "Test a real order with your own number first, then check the Logs page for the exact digits the plugin received."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38230
+msgid "Variables Reference"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38232
+msgid "Full customer name (billing first + last)"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38236
+msgid "Customer billing phone, as entered"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38239
+msgid "Shipment tracking number, if set by a shipping plugin"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38240
+msgid "Delivery date, if set by a delivery-date plugin"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38251
+msgid "Order notifications not firing at all"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38253
+msgid "Integrations page — WooCommerce card must be enabled"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38254
+msgid "Open the Integration Editor and confirm the relevant order status trigger has a saved message"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38259
+msgid "Customer doesn't get the message but logs show it sent"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38261
+msgid "Billing phone is missing the country code — see the section above"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38262
+msgid "Check the Logs page for the exact number and the API's error response"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38266
+msgid "{tracking_number} or {delivery_date} is always empty"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38267
+msgid "These read from post meta set by a separate shipping/delivery-date plugin — if you don't use one, these variables stay blank."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38386
+msgid "Download this category as a .txt file — share with ChatGPT or Claude for help"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38393
+#: build/capf-react-app.js:38464
+msgid "Downloaded!"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38402
+#: build/capf-react-app.js:38464
+msgid "Download This Guide"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38406
+msgid "File downloaded."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38412
+msgid "Confused about any step? Download the current category and share the .txt file with "
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38413
+msgid "or"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38414
+msgid " — they can walk you through it in your language."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38422
+#: build/capf-react-app.js:38962
+#: build/capf-react-app.js:39651
+msgid "Documentation"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38478
+msgid "Previous"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38483
+msgid "Next"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38494
+msgid "Copy a direct link to this step"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38497
+msgid "Link copied"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38498
+msgid "Copy link to this step"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38925
+msgid "How do I connect my WhatsApp Cloud API account?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38926
+msgid "Go to Settings and enter your Access Token, Phone Number ID, and Business Account ID from Meta Business Manager. Click \"Test Connection\" to confirm they work, then Save Settings."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38929
+msgid "Where do I get my WhatsApp Cloud API credentials?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38930
+msgid "Visit the Documentation page in the sidebar for a step-by-step guide to creating an app in Meta Business Manager and generating a permanent access token."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38933
+msgid "How do triggers and templates work?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38934
+msgid "Enable an integration (WooCommerce, a form plugin, an LMS, etc.) on the Integrations page, then set a message template for each trigger on the Templates page. Placeholders like the customer name or order total are filled in automatically when a message sends."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38937
+msgid "What are Funnels for?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38938
+msgid "A funnel sends a sequence of follow-up WhatsApp messages after a trigger fires — for example a reminder a day after checkout, then a discount code two days later. Build the steps on the Funnels page."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38941
+msgid "A message shows as \"Failed\" in Logs — what do I check?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38942
+msgid "Open Logs and check the response next to the failed entry — it usually shows the exact reason from the WhatsApp Cloud API (an expired token, an unverified recipient number, or a template outside the 24-hour session window are the most common causes)."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38945
+msgid "Why is an integration showing a \"plugin not installed\" notice?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38946
+msgid "That integration is enabled in Integrations but its parent plugin (WooCommerce, Contact Form 7, etc.) isn’t active on this site. Either install/activate that plugin or disable the integration."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38953
+msgid "Help & Support"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38954
+msgid "Find answers to common questions and get started quickly."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38971
+msgid "Support"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38972
+msgid "Open a support ticket and our team will get back to you quickly."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38974
+msgid "Get Support →"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38974
+#: build/capf-react-app.js:38985
+#: build/capf-react-app.js:39447
+#: build/capf-react-app.js:39451
+#: build/capf-react-app.js:39469
+msgid "opens in a new tab"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38982
+msgid "Rate Us"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38983
+msgid "Enjoying the plugin? Leave us a 5-star review on WordPress.org!"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:38985
+msgid "Rate Plugin →"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Facebook Community"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Join discussions and share tips with other users."
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Join Group →"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Discord"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Chat with the community and get quicker answers."
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Join Server →"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "YouTube"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Watch setup guides and feature walkthroughs."
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Watch Videos →"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Twitter / X"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Follow along for updates and announcements."
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Follow →"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39068
+msgid "Could not load version data."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39091
+msgid "Failed to load versions."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39133
+#: build/capf-react-app.js:39563
+msgid "Rollback"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39134
+msgid "Downgrade or re-install a previous version of Captain Funnel. Your funnels, templates, integrations, and logs will remain intact."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39140
+msgid "Currently installed:"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39147
+msgid "Rolling back will replace the current plugin files. We recommend creating a backup before proceeding."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39160
+msgid "AVAILABLE VERSIONS"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39166
+msgid "Loading versions…"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39178
+msgid "No versions found."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39195
+msgid "LATEST"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39200
+msgid "INSTALLED"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39103
+msgid "Are you sure you want to install version"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39105
+msgid "This will replace the current plugin files."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39115
+msgid "installed & activated successfully. Reloading…"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39118
+msgid "Installation failed."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39214
+#: build/capf-react-app.js:39226
+msgid "Re-install"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39215
+#: build/capf-react-app.js:39229
+msgid "Install & Activate"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39221
+msgid "Installing…"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39250
+msgid "Automate WhatsApp order notifications, form-submission alerts, and multi-step follow-up funnels for your WordPress site."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39258
+msgid "Captain Widgets Kit"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39259
+msgid "A powerful Elementor addon with 50+ creative widgets to build stunning WordPress websites without coding."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39266
+msgid "Captain Feed for YouTube"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39267
+msgid "Display highly customizable YouTube video feeds, channels, and playlists on your WordPress website."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39274
+msgid "Captain Advance Filter"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39275
+msgid "Add powerful advanced filtering to your WordPress site so visitors can quickly narrow down products, posts, or listings."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39282
+msgid "Captain Social Review"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39283
+msgid "Aggregate and display reviews from Google, Facebook, Yelp, Tripadvisor and 15+ platforms on your WordPress website."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39428
+msgid "Explore our collection of free WordPress plugins."
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39439
+msgid "ACTIVE"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39440
+msgid "FREE"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39447
+msgid "View on WordPress.org →"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39451
+msgid "Rate Plugin"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39465
 msgid "Need Help?"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35333
+#: build/capf-react-app.js:39466
 msgid "Open a support ticket on WordPress.org and our team will get back to you quickly."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35336
+#: build/capf-react-app.js:39469
 msgid "Get Support"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:39600
 msgid "Close menu"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:39600
 msgid "Open menu"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35483
+msgid "Expand sidebar"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Collapse sidebar"
+msgstr ""
+
+#: build/capf-react-app.js:2
+#: build/capf-react-app.js:39623
 msgid "WhatsApp Automation"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/capf-react-app.js:39628
 msgid "Main navigation"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35501
+#: build/capf-react-app.js:39642
 msgid "General"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35528
+#: build/capf-react-app.js:39672
 msgid "Extra Options"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35557
+#: build/capf-react-app.js:39702
+#: build/capf-react-app.js:39703
 msgid "Switch to Light Mode"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/capf-react-app.js:35557
+#: build/capf-react-app.js:39702
+#: build/capf-react-app.js:39703
 msgid "Switch to Dark Mode"
 msgstr ""
 
-#: build/capf-react-app.js:31314
-msgid "Configure API credentials"
+#: build/capf-react-app.js:2
+msgid "Get Free Support"
 msgstr ""
 
-#: build/capf-react-app.js:31321
-msgid "Create automation sequences"
+#: build/capf-react-app.js:2
+msgid "Fast response ticket assistance"
 msgstr ""
 
-#: build/capf-react-app.js:31328
-msgid "Message activity history"
+#: build/capf-react-app.js:2
+msgid "What's New?"
 msgstr ""
 
-#: build/capf-react-app.js:31424
-msgid "No messages sent yet."
+#: build/capf-react-app.js:2
+msgid "Changelog & feature highlights"
 msgstr ""
 
-#: build/capf-react-app.js:31699
-msgid "📤 Send Test Message"
+#: build/capf-react-app.js:2
+msgid "Join Facebook Community"
 msgstr ""
 
-#: build/capf-react-app.js:31749
-msgid "Checkout Settings"
+#: build/capf-react-app.js:2
+msgid "Discussions & video tips"
 msgstr ""
 
-#: build/capf-react-app.js:31959
-#: build/capf-react-app.js:32496
-msgid "Message Settings"
+#: build/capf-react-app.js:2
+msgid "Suggest Features & Report Bug"
 msgstr ""
 
-#: build/capf-react-app.js:31971
-#: build/capf-react-app.js:32499
-msgid "Message Type"
+#: build/capf-react-app.js:2
+msgid "Feature roadmap & technical feedback"
 msgstr ""
 
-#: build/capf-react-app.js:31975
-#: build/capf-react-app.js:32502
-msgid "Approved · Always delivers"
+#: build/capf-react-app.js:2
+msgid "YouTube Channel"
 msgstr ""
 
-#: build/capf-react-app.js:31976
-#: build/capf-react-app.js:32503
-msgid "Free-form · 24h window"
+#: build/capf-react-app.js:2
+msgid "Powered by"
 msgstr ""
 
-#: build/capf-react-app.js:32046
-#: build/capf-react-app.js:32567
-msgid "Template has no variables"
+#: build/capf-react-app.js:2
+msgid "Toggle Quick Support"
 msgstr ""
 
-#: build/capf-react-app.js:32049
-#: build/capf-react-app.js:32570
-msgid "Enable if your template has zero placeholders (e.g. hello_world). Leave unchecked if it has a {{1}} body variable."
+#: build/capf-react-app.js:2
+msgid "Support online"
 msgstr ""
 
-#: build/capf-react-app.js:32189
-msgid "Enable integrations and click ⚙ to manage that integration's message settings and templates."
+#: build/capf-react-app.js:2
+msgid "Quick Support"
 msgstr ""
 
-#: build/capf-react-app.js:32198
-msgid "Save Integrations"
+#: build/capf-react-app.js:2
+msgid "Free"
 msgstr ""
 
-#: build/capf-react-app.js:32456
-#: build/capf-react-app.js:32469
-msgid "Manage Integration"
+#: build/capf-react-app.js:2
+msgid "Support Resources"
 msgstr ""
 
-#: build/capf-react-app.js:32486
-msgid "All Integrations"
+#: build/capf-react-app.js:2
+msgid "More Free Captain Tools"
 msgstr ""
 
-#: build/capf-react-app.js:32490
-msgid "Message settings and WhatsApp templates for this integration only."
+#: build/capf-react-app.js:2
+msgid "Explore other 100% free plugins by Captain"
 msgstr ""
 
-#: build/capf-react-app.js:32579
-msgid "Settings saved!"
+#: build/capf-react-app.js:2
+msgid "Social and Community Channels"
 msgstr ""
 
-#: build/capf-react-app.js:33119
-msgid "— Select a trigger —"
+#: build/capf-react-app.js:2
+msgid "X Profile"
 msgstr ""
 
-#: build/capf-react-app.js:33837
-msgid "Click to preview message"
+#: build/capf-react-app.js:2
+msgid "Facebook Group"
 msgstr ""
 
-#: build/capf-react-app.js:34302
-msgid "Download as .txt file — share with ChatGPT or Claude for help"
+#: build/capf-react-app.js:2
+msgid "Discord Community"
 msgstr ""
 
-#: build/capf-react-app.js:34318
-#: build/capf-react-app.js:34363
-msgid "Download Guide"
+#: build/capf-react-app.js:2
+msgid "WordPress Version:"
 msgstr ""
 
-#: build/capf-react-app.js:34328
-msgid "Confused about any step? Download this guide and share the .txt file with "
+#: build/capf-react-app.js:2
+msgid "Plugin Version:"
 msgstr ""
 
-#: build/capf-react-app.js:34338
-msgid "On This Page"
+#: build/capf-react-app.js:2
+msgid "Captain Tools Ecosystem"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Filter Suite"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Filter by plan"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Pro"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Coming Soon"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Upgrade"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Get Free"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Looking for custom solutions?"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Contact Captain Support"
+msgstr ""
+
+#: build/capf-react-app.js:34275
+msgid "Turning an integration on or off saves right away. Click ⚙ to manage that integration's message settings and templates."
+msgstr ""
+
+#: build/capf-react-app.js:34684
+msgid "Type the message you want to send when this event occurs."
+msgstr ""
+
+#: build/capf-react-app.js:38801
+msgid "Every form integration follows the same \"detect by type, then by field name\" pattern. Accepted phone field names/types per plugin:"
+msgstr ""
+
+#: build/capf-react-app.js:38808
+msgid "WPForms"
+msgstr ""
+
+#: build/capf-react-app.js:38809
+msgid "Use a Phone-type field"
+msgstr ""
+
+#: build/capf-react-app.js:38812
+msgid "Gravity Forms"
+msgstr ""
+
+#: build/capf-react-app.js:38813
+msgid "Detection is by field TYPE ONLY — use a Phone-type field, not plain Single Line Text"
+msgstr ""
+
+#: build/capf-react-app.js:38816
+msgid "Fluent Forms"
+msgstr ""
+
+#: build/capf-react-app.js:38817
+msgid "Set the phone field's Name/Slug to phone, phone_number, or mobile"
+msgstr ""
+
+#: build/capf-react-app.js:38963
+msgid "Read the Documentation to learn how to connect WhatsApp Cloud API."
+msgstr ""
+
+#: build/capf-react-app.js:38964
+msgid "View Docs →"
 msgstr ""

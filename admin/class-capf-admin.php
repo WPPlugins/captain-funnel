@@ -20,67 +20,11 @@ class CAPF_Admin {
 	 * Register all admin hooks.
 	 */
 	public function init() {
-		add_action( 'admin_menu', array( $this, 'register_menu_pages' ) );
+		// Menu registration now lives in its own class — see
+		// admin/wp-menu/class-capf-menu.php — instantiated from the loader
+		// alongside this one.
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_action( 'wp_ajax_capf_react_ajax', array( $this, 'handle_react_ajax' ) );
-		add_action( 'admin_head', array( $this, 'print_menu_icon_css' ) );
-	}
-
-	/**
-	 * The WP admin left-hand menu draws icons at 20px by default. Size ours
-	 * at 24px specifically, on every admin page (the top-level menu item is
-	 * present sitewide, not just on our own pages).
-	 *
-	 * The menu icon itself is set here as a background-image (rather than
-	 * being passed to add_menu_page()) so WP core doesn't recolor it via its
-	 * CSS filter for the active admin colour scheme — our logo ships with
-	 * its own fixed colours.
-	 */
-	public function print_menu_icon_css() {
-		$icon_url = esc_url( CAPF_PLUGIN_URL . 'assets/svg/logo/capf-logo-t.svg' );
-		echo '<style>
-			#adminmenu #toplevel_page_capf-dashboard .wp-menu-image {
-				background-image: url(' . $icon_url . ') !important;
-				background-repeat: no-repeat !important;
-				background-position: center !important;
-				background-size: 24px 24px !important;
-			}
-			#adminmenu #toplevel_page_capf-dashboard .wp-menu-image::before {
-				content: "" !important;
-			}
-		</style>';
-	}
-
-	/**
-	 * Register admin menu pages.
-	 */
-	public function register_menu_pages() {
-		add_menu_page(
-			esc_html__( 'Captain Funnel', 'captain-funnel' ),
-			esc_html__( 'Captain Funnel', 'captain-funnel' ),
-			'manage_options',
-			'capf-dashboard',
-			array( $this, 'render_app_page' ),
-			// Fix: pass 'none' here — WP core recolors base64/SVG icon_url
-			// menu icons via CSS filter to match the active admin colour
-			// scheme. The real icon is set via background-image CSS in
-			// print_menu_icon_css() instead, so our logo keeps its own colours.
-			'none',
-			69
-		);
-
-		add_submenu_page( 'capf-dashboard', esc_html__( 'Dashboard', 'captain-funnel' ),    esc_html__( 'Dashboard', 'captain-funnel' ),      'manage_options', 'capf-dashboard',     array( $this, 'render_app_page' ) );
-		add_submenu_page( 'capf-dashboard', esc_html__( 'Settings', 'captain-funnel' ),     esc_html__( 'Settings', 'captain-funnel' ),       'manage_options', 'capf-settings',      array( $this, 'render_app_page' ) );
-		add_submenu_page( 'capf-dashboard', esc_html__( 'Integrations', 'captain-funnel' ), esc_html__( 'Integrations', 'captain-funnel' ),   'manage_options', 'capf-integrations',  array( $this, 'render_app_page' ) );
-		add_submenu_page( 'capf-dashboard', esc_html__( 'Templates', 'captain-funnel' ),    esc_html__( 'Templates', 'captain-funnel' ),      'manage_options', 'capf-templates',     array( $this, 'render_app_page' ) );
-		add_submenu_page( 'capf-dashboard', esc_html__( 'Funnels', 'captain-funnel' ),      esc_html__( 'Funnels', 'captain-funnel' ),        'manage_options', 'capf-funnels',       array( $this, 'render_app_page' ) );
-		add_submenu_page( 'capf-dashboard', esc_html__( 'Broadcasts', 'captain-funnel' ),  esc_html__( 'Broadcasts', 'captain-funnel' ),     'manage_options', 'capf-broadcasts',    array( $this, 'render_app_page' ) );
-		add_submenu_page( 'capf-dashboard', esc_html__( 'Message Logs', 'captain-funnel' ), esc_html__( 'Logs', 'captain-funnel' ),           'manage_options', 'capf-logs',          array( $this, 'render_app_page' ) );
-
-		// Extra Options — Help, Roll Back, Our Products (rendered inside the React app; not shown as their own WP submenu rows).
-		add_submenu_page( '', esc_html__( 'Help', 'captain-funnel' ),         esc_html__( 'Help', 'captain-funnel' ),         'manage_options', 'capf-help',          array( $this, 'render_app_page' ) );
-		add_submenu_page( '', esc_html__( 'Roll Back', 'captain-funnel' ),    esc_html__( 'Roll Back', 'captain-funnel' ),    'manage_options', 'capf-rollback',      array( $this, 'render_app_page' ) );
-		add_submenu_page( '', esc_html__( 'Our Products', 'captain-funnel' ), esc_html__( 'Our Products', 'captain-funnel' ), 'manage_options', 'capf-our-products',  array( $this, 'render_app_page' ) );
 	}
 
 	/**
@@ -109,14 +53,23 @@ class CAPF_Admin {
 			return;
 		}
 
-		wp_register_style( 'capf-react-app-css', CAPF_PLUGIN_URL . 'build/capf-react-app.css', array(), CAPF_VERSION );
+		// Cache-bust against the actual file's last-modified time, not just
+		// CAPF_VERSION — otherwise rebuilding the JS/CSS without bumping the
+		// plugin version (e.g. patch fixes between releases) means browsers
+		// keep serving an old cached copy of the same ?ver=X.Y.Z URL.
+		$capf_css_path = CAPF_PLUGIN_DIR . 'build/capf-react-app.css';
+		$capf_js_path  = CAPF_PLUGIN_DIR . 'build/capf-react-app.js';
+		$capf_css_ver  = file_exists( $capf_css_path ) ? filemtime( $capf_css_path ) : CAPF_VERSION;
+		$capf_js_ver   = file_exists( $capf_js_path ) ? filemtime( $capf_js_path ) : CAPF_VERSION;
+
+		wp_register_style( 'capf-react-app-css', CAPF_PLUGIN_URL . 'build/capf-react-app.css', array(), $capf_css_ver );
 		wp_enqueue_style( 'capf-react-app-css' );
 
 		// The compiled bundle (capf-react-app.js) ships with React 18 bundled inside.
 		// DO NOT list wp-element here — that would load a second React instance from
 		// WordPress core (potentially React 19 in WP 7.x), causing the fatal
 		// "recentlyCreatedOwnerStacks" conflict. wp-i18n is safe as it has no React dep.
-		wp_register_script( 'capf-react-app-js', CAPF_PLUGIN_URL . 'build/capf-react-app.js', array( 'wp-i18n' ), CAPF_VERSION, true );
+		wp_register_script( 'capf-react-app-js', CAPF_PLUGIN_URL . 'build/capf-react-app.js', array( 'wp-i18n' ), $capf_js_ver, true );
 		wp_enqueue_script( 'capf-react-app-js' );
 
 		wp_localize_script(
@@ -129,21 +82,12 @@ class CAPF_Admin {
 				'plugin_url' => CAPF_PLUGIN_URL,
 				'version'    => CAPF_VERSION,
 				'home_url'   => home_url(),
+				'wp_version' => get_bloginfo( 'version' ),
 				'page'       => sanitize_key( $_GET['page'] ?? 'capf-dashboard' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			)
 		);
 
 		wp_set_script_translations( 'capf-react-app-js', 'captain-funnel', CAPF_PLUGIN_DIR . 'languages' );
-	}
-
-	/**
-	 * Render the single-page React app container.
-	 */
-	public function render_app_page() {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			return;
-		}
-		echo '<div id="capf-react-app"></div>';
 	}
 
 	// =========================================================================
@@ -185,6 +129,8 @@ class CAPF_Admin {
 			case 'get_available_triggers':$this->ajax_get_available_triggers(); break;
 			case 'get_integration_templates': $this->ajax_get_integration_templates(); break;
 			case 'save_integration_template': $this->ajax_save_integration_template(); break;
+			case 'save_named_template':       $this->ajax_save_named_template();       break;
+			case 'delete_named_template':     $this->ajax_delete_named_template();     break;
 			case 'rollback_install':          $this->ajax_rollback_install();          break;
 			case 'get_broadcasts':            $this->ajax_get_broadcasts();            break;
 			case 'get_broadcast':             $this->ajax_get_broadcast();             break;
@@ -662,6 +608,93 @@ class CAPF_Admin {
 		}
 
 		wp_send_json_success( array( 'message' => esc_html__( 'Template saved.', 'captain-funnel' ) ) );
+	}
+
+	/**
+	 * Create or update a single NAMED template row — its label, body, and its
+	 * own message settings (message_type/template_name/template_language/
+	 * template_no_variables), independent of every other named template on
+	 * the same integration + trigger.
+	 *
+	 * Pass `id` to update an existing named template (including renaming its
+	 * label). Omit `id` to create a new one.
+	 */
+	private function ajax_save_named_template() {
+		global $wpdb;
+		$table = $wpdb->prefix . 'capf_templates';
+
+		$id          = absint( wp_unslash( $_POST['id'] ?? 0 ) );
+		$slug        = sanitize_key( wp_unslash( $_POST['integration_slug'] ?? '' ) );
+		$trigger_key = sanitize_key( wp_unslash( $_POST['trigger_key'] ?? '' ) );
+		$label       = sanitize_key( wp_unslash( $_POST['label'] ?? '' ) );
+		$body        = sanitize_textarea_field( wp_unslash( $_POST['template_body'] ?? '' ) );
+		$status      = ( 'inactive' === sanitize_key( wp_unslash( $_POST['status'] ?? 'active' ) ) ) ? 'inactive' : 'active';
+
+		$data = array(
+			'integration_slug'      => $slug,
+			'trigger_key'           => $trigger_key,
+			'template_label'        => $label,
+			'template_body'         => $body,
+			'status'                => $status,
+			'message_type'          => ( 'template' === ( $_POST['message_type'] ?? 'text' ) ) ? 'template' : 'text', // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			'template_name'         => sanitize_text_field( wp_unslash( $_POST['template_name'] ?? '' ) ),
+			'template_language'     => sanitize_text_field( wp_unslash( $_POST['template_language'] ?? 'en_US' ) ),
+			'template_no_variables' => empty( $_POST['template_no_variables'] ) ? 0 : 1, // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		);
+
+		if ( empty( $slug ) || empty( $trigger_key ) || empty( $label ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Integration, trigger, and a template name are required.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		// A different row already using this exact label on this integration+trigger? Block it —
+		// labels must stay unique per trigger so the per-form dropdown isn't ambiguous.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$clash = $wpdb->get_var(
+			$wpdb->prepare(
+				'SELECT id FROM %i WHERE integration_slug = %s AND trigger_key = %s AND template_label = %s AND id != %d',
+				$table,
+				$slug,
+				$trigger_key,
+				$label,
+				$id
+			)
+		);
+		if ( $clash ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'A template with this name already exists for this trigger. Choose a different name.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		if ( $id ) {
+			$wpdb->update( $table, $data, array( 'id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		} else {
+			$wpdb->insert( $table, $data ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+			$id = (int) $wpdb->insert_id;
+		}
+
+		wp_send_json_success(
+			array(
+				'message' => esc_html__( 'Template saved.', 'captain-funnel' ),
+				'id'      => $id,
+			)
+		);
+	}
+
+	/**
+	 * Delete a single named template row.
+	 */
+	private function ajax_delete_named_template() {
+		global $wpdb;
+		$id = absint( wp_unslash( $_POST['id'] ?? 0 ) );
+
+		if ( ! $id ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Missing template id.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$wpdb->delete( $wpdb->prefix . 'capf_templates', array( 'id' => $id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		wp_send_json_success( array( 'message' => esc_html__( 'Template deleted.', 'captain-funnel' ) ) );
 	}
 
 	// ── Rollback ──────────────────────────────────────────────────────────────

@@ -1,0 +1,160 @@
+<?php
+/**
+ * Fluent Forms native "Integration Feed" provider for Captain Funnel.
+ *
+ * This is what makes a "WhatsApp (Captain Funnel)" option appear under a
+ * Fluent Forms form's own Settings → Integrations → Add New Integration —
+ * the same mechanism Fluent Forms' own Mailchimp/CRM/Slack add-ons use.
+ * Only loaded when Fluent Forms itself is active (guarded by the caller).
+ *
+ * @package captain-funnel
+ * @license     GPL-2.0-or-later https://www.gnu.org/licenses/gpl-2.0.html
+ * @copyright   Copyright (C) 2024 devangvachheta
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+if ( ! class_exists( '\FluentForm\App\Services\Integrations\IntegrationManager' ) ) {
+	return;
+}
+
+/**
+ * Class CAPF_FluentForms_Provider
+ */
+class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\IntegrationManager {
+
+	public function __construct( $application ) {
+		parent::__construct(
+			$application,
+			'WhatsApp (Captain Funnel)',
+			'captain_funnel_whatsapp',
+			'_captain_funnel_whatsapp_settings',
+			'captain_funnel_whatsapp_feeds',
+			24
+		);
+
+		$this->description = __( 'Send an automatic WhatsApp message when this form is submitted.', 'captain-funnel' );
+		$this->registerAdminHooks();
+	}
+
+	/**
+	 * Whether Captain Funnel's WhatsApp API is connected. Credentials live
+	 * in WA Funnel → Settings (shared across every integration) — there is
+	 * nothing separate to "connect" here, so this just reflects that
+	 * connection instead of asking for a duplicate API key.
+	 */
+	private function is_capf_connected(): bool {
+		$opts = get_option( 'capf_settings', array() );
+		return ! empty( $opts['access_token'] ) && ! empty( $opts['phone_number_id'] );
+	}
+
+	public function getGlobalFields( $fields ) {
+		return array(
+			'logo'             => $this->logo,
+			'menu_title'       => __( 'WhatsApp (Captain Funnel) Settings', 'captain-funnel' ),
+			'menu_description' => __( 'WhatsApp is connected once, site-wide, in WA Funnel → Settings — there is nothing to configure here.', 'captain-funnel' ),
+			'valid_message'    => __( 'Connected via WA Funnel → Settings.', 'captain-funnel' ),
+			'invalid_message'  => __( 'Not connected yet — go to WA Funnel → Settings first.', 'captain-funnel' ),
+			'save_button_text' => __( 'Save Settings', 'captain-funnel' ),
+			'fields'           => array(),
+			'hide_on_valid'    => false,
+			'discard_settings' => array(
+				'section_description' => __( 'WhatsApp (Captain Funnel) is connected.', 'captain-funnel' ),
+				'button_text'         => __( 'Disconnect', 'captain-funnel' ),
+				'data'                => array( 'status' => false ),
+				'show_verify'         => false,
+			),
+		);
+	}
+
+	public function getGlobalSettings( $settings ) {
+		return array( 'status' => $this->is_capf_connected() );
+	}
+
+	public function saveGlobalSettings( $settings ) {
+		wp_send_json_success(
+			array(
+				'message' => __( 'WhatsApp (Captain Funnel) is managed from WA Funnel → Settings.', 'captain-funnel' ),
+				'status'  => $this->is_capf_connected(),
+			),
+			200
+		);
+	}
+
+	public function isConfigured() {
+		return $this->is_capf_connected();
+	}
+
+	public function pushIntegration( $integrations, $formId ) {
+		$integrations[ $this->integrationKey ] = array(
+			'title'                 => $this->title,
+			'logo'                  => $this->logo,
+			'is_active'             => $this->isConfigured(),
+			'configure_title'       => __( 'WhatsApp not connected yet', 'captain-funnel' ),
+			'global_configure_url'  => admin_url( 'admin.php?page=capf-dashboard#/settings' ),
+			'configure_message'     => __( 'Connect your WhatsApp API credentials in WA Funnel → Settings first.', 'captain-funnel' ),
+			'configure_button_text' => __( 'Go to Settings', 'captain-funnel' ),
+		);
+		return $integrations;
+	}
+
+	public function getIntegrationDefaults( $settings, $formId ) {
+		return array(
+			'name'           => '',
+			'template_label' => 'default',
+			'enabled'        => true,
+		);
+	}
+
+	public function getSettingsFields( $settings, $formId ) {
+		$labels  = class_exists( 'CAPF_Integration_Registry' )
+			? CAPF_Integration_Registry::instance()->get_active_template_labels( 'fluent_forms', 'fluent_form_submitted' )
+			: array();
+		$options = array();
+		foreach ( $labels as $label ) {
+			$options[ $label ] = ucwords( str_replace( array( '-', '_' ), ' ', $label ) );
+		}
+
+		return array(
+			'fields'             => array(
+				array(
+					'key'         => 'name',
+					'label'       => __( 'Feed Name', 'captain-funnel' ),
+					'required'    => true,
+					'placeholder' => __( 'e.g. Send Welcome WhatsApp', 'captain-funnel' ),
+					'component'   => 'text',
+				),
+				array(
+					'key'      => 'template_label',
+					'label'    => __( 'Template', 'captain-funnel' ),
+					'required' => true,
+					'options'  => $options,
+					'tips'     => __( 'Manage templates in WA Funnel → Integrations → Fluent Forms.', 'captain-funnel' ),
+					'component'=> 'select',
+				),
+				array(
+					'key'            => 'enabled',
+					'label'          => __( 'Status', 'captain-funnel' ),
+					'component'      => 'checkbox-single',
+					'checkbox_label' => __( 'Enable This feed', 'captain-funnel' ),
+				),
+			),
+			'integration_title' => $this->title,
+		);
+	}
+
+	public function notify( $feed, $formData, $entry, $form ) {
+		$settings = is_array( $feed ) && isset( $feed['settings'] ) ? $feed['settings'] : (array) $feed;
+
+		if ( ! class_exists( 'CAPF_Integration_Registry' ) ) {
+			return;
+		}
+
+		$bridge = CAPF_Integration_Registry::instance()->get( 'fluent_forms' );
+		if ( $bridge && method_exists( $bridge, 'handle_feed_submission' ) ) {
+			$bridge->handle_feed_submission( $settings, (array) $formData, $entry, $form );
+		}
+	}
+}

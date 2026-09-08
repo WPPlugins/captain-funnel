@@ -105,14 +105,17 @@ abstract class CAPF_Integration_Base {
 	}
 
 	/**
-	 * Fire a trigger: resolve template → send WhatsApp → log it.
+	 * Fire a trigger: resolve named template → send WhatsApp → log it.
 	 *
-	 * @param string $trigger_key  Trigger key, e.g. 'order_completed'.
-	 * @param string $phone        Recipient phone in E.164 format.
-	 * @param array  $variables    Key-value pairs for template replacement.
-	 * @param int    $ref_id       Optional reference ID (order ID, form entry ID, etc.).
+	 * @param string $trigger_key    Trigger key, e.g. 'order_completed'.
+	 * @param string $phone          Recipient phone in E.164 format.
+	 * @param array  $variables      Key-value pairs for template replacement.
+	 * @param int    $ref_id         Optional reference ID (order ID, form entry ID, etc.).
+	 * @param string $template_label Which named template to use (e.g. 'welcome', 'follow_up').
+	 *                               Defaults to 'default' — the template created before named
+	 *                               templates existed, or a site's first/only template.
 	 */
-	protected function fire_trigger( string $trigger_key, string $phone, array $variables, int $ref_id = 0 ): void {
+	protected function fire_trigger( string $trigger_key, string $phone, array $variables, int $ref_id = 0, string $template_label = 'default' ): void {
 
 		if ( empty( $phone ) ) {
 			return;
@@ -144,7 +147,7 @@ abstract class CAPF_Integration_Base {
 		// ── Add {site_name} to every trigger's variables ─────────────────────────
 		$variables['{site_name}'] = get_bloginfo( 'name' );
 
-		$template = $this->get_template( $trigger_key );
+		$template = $this->get_template( $trigger_key, $template_label );
 		if ( empty( $template ) ) {
 			// Log the skip so admins can see it in WA Funnel → Logs and diagnose easily.
 			CAPF_Logger::log(
@@ -153,7 +156,7 @@ abstract class CAPF_Integration_Base {
 					'customer_phone'   => $phone,
 					'message'          => '',
 					'status'           => 'skipped',
-					'response'         => 'No active template found for integration "' . $this->get_slug() . '" / trigger "' . $trigger_key . '". Go to WA Funnel → Templates to create one.',
+					'response'         => 'No active "' . $template_label . '" template found for integration "' . $this->get_slug() . '" / trigger "' . $trigger_key . '". Go to WA Funnel → Integrations to create one.',
 					'integration_slug' => $this->get_slug(),
 					'trigger_key'      => $trigger_key,
 				)
@@ -161,7 +164,7 @@ abstract class CAPF_Integration_Base {
 			return;
 		}
 
-		$message = $this->parse_variables( $template, $variables );
+		$message = $this->parse_variables( $template['template_body'], $variables );
 
 		// Fix: log as pending and dispatch the actual API call via WP-Cron
 		// instead of sending synchronously here. This request may be a
@@ -181,10 +184,24 @@ abstract class CAPF_Integration_Base {
 			)
 		);
 
+		// Pass this named template's own message settings straight through to
+		// the dispatcher (as an array) instead of just the integration slug —
+		// each named template can point at a different Meta-approved template,
+		// so the send step must not re-resolve "the" settings for this slug.
 		wp_schedule_single_event(
 			time(),
 			'capf_dispatch_message',
-			array( (int) $log_id, $phone, $message, $this->get_slug() )
+			array(
+				(int) $log_id,
+				$phone,
+				$message,
+				array(
+					'message_type'          => $template['message_type'],
+					'template_name'         => $template['template_name'],
+					'template_language'     => $template['template_language'],
+					'template_no_variables' => $template['template_no_variables'],
+				),
+			)
 		);
 
 		// Dispatch to funnel runner.
@@ -192,26 +209,41 @@ abstract class CAPF_Integration_Base {
 	}
 
 	/**
-	 * Retrieve saved template for this integration + trigger.
+	 * Retrieve a saved NAMED template for this integration + trigger.
 	 *
-	 * @param string $trigger_key Trigger key.
-	 * @return string
+	 * @param string $trigger_key    Trigger key.
+	 * @param string $template_label Which named template (e.g. 'default', 'welcome').
+	 * @return array Empty array if none found/active, otherwise the full row:
+	 *               template_body, message_type, template_name, template_language,
+	 *               template_no_variables.
 	 */
-	protected function get_template( string $trigger_key ): string {
+	protected function get_template( string $trigger_key, string $template_label = 'default' ): array {
 		global $wpdb;
 		$table = $wpdb->prefix . 'capf_templates';
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 		$row = $wpdb->get_row(
 			$wpdb->prepare(
-				"SELECT template_body FROM %i WHERE integration_slug = %s AND trigger_key = %s AND status = 'active' LIMIT 1",
+				"SELECT template_body, message_type, template_name, template_language, template_no_variables
+				FROM %i WHERE integration_slug = %s AND trigger_key = %s AND template_label = %s AND status = 'active' LIMIT 1",
 				$table,
 				$this->get_slug(),
-				$trigger_key
+				$trigger_key,
+				$template_label
 			)
 		);
 
-		return $row ? sanitize_textarea_field( $row->template_body ) : '';
+		if ( ! $row ) {
+			return array();
+		}
+
+		return array(
+			'template_body'         => sanitize_textarea_field( $row->template_body ),
+			'message_type'          => ( 'template' === $row->message_type ) ? 'template' : 'text',
+			'template_name'         => sanitize_text_field( $row->template_name ),
+			'template_language'     => $row->template_language ? sanitize_text_field( $row->template_language ) : 'en_US',
+			'template_no_variables' => (bool) $row->template_no_variables,
+		);
 	}
 
 	/**

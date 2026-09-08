@@ -218,10 +218,16 @@ class CAPF_Integration_Registry {
 	}
 
 	/**
-	 * Get templates for a specific integration grouped by trigger.
+	 * Get all NAMED templates for a specific integration, grouped by trigger.
+	 *
+	 * Each trigger can have several named templates (e.g. "Welcome",
+	 * "Follow-up"), each with its own body and its own message settings —
+	 * a form/action picks one by label rather than one shared template
+	 * applying to every form.
 	 *
 	 * @param string $integration_slug Integration slug.
-	 * @return array
+	 * @return array [ trigger_key => [ [ id, label, body, status, message_type,
+	 *                template_name, template_language, template_no_variables ], ... ] ]
 	 */
 	public function get_templates_for_integration( string $integration_slug ): array {
 		global $wpdb;
@@ -230,7 +236,8 @@ class CAPF_Integration_Registry {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				'SELECT trigger_key, template_body, status FROM %i WHERE integration_slug = %s',
+				'SELECT id, trigger_key, template_label, template_body, status, message_type, template_name, template_language, template_no_variables
+				FROM %i WHERE integration_slug = %s ORDER BY id ASC',
 				$table,
 				$integration_slug
 			)
@@ -238,13 +245,44 @@ class CAPF_Integration_Registry {
 
 		$result = array();
 		foreach ( $rows as $row ) {
-			$result[ $row->trigger_key ] = array(
-				'body'   => $row->template_body,
-				'status' => $row->status,
+			$result[ $row->trigger_key ][] = array(
+				'id'                    => (int) $row->id,
+				'label'                 => $row->template_label,
+				'body'                  => $row->template_body,
+				'status'                => $row->status,
+				'message_type'          => $row->message_type,
+				'template_name'         => $row->template_name,
+				'template_language'     => $row->template_language,
+				'template_no_variables' => (bool) $row->template_no_variables,
 			);
 		}
 
 		return $result;
+	}
+
+	/**
+	 * Lightweight lookup used by per-form action panels (e.g. Elementor's
+	 * "WhatsApp (Captain Funnel)" action settings) to build a "which
+	 * template should this form use" dropdown — just active labels, no
+	 * bodies or credentials.
+	 *
+	 * @param string $integration_slug Integration slug.
+	 * @param string $trigger_key      Trigger key.
+	 * @return string[] Active template labels for this integration + trigger.
+	 */
+	public function get_active_template_labels( string $integration_slug, string $trigger_key ): array {
+		global $wpdb;
+		$table = $wpdb->prefix . 'capf_templates';
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		return $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT template_label FROM %i WHERE integration_slug = %s AND trigger_key = %s AND status = 'active' ORDER BY id ASC",
+				$table,
+				$integration_slug,
+				$trigger_key
+			)
+		);
 	}
 
 	/**

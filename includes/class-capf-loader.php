@@ -67,6 +67,14 @@ class CAPF_Loader {
 		require_once CAPF_PLUGIN_DIR . 'admin/class-capf-admin.php';
 		$admin = new CAPF_Admin();
 		$admin->init();
+
+		require_once CAPF_PLUGIN_DIR . 'admin/wp-menu/class-capf-menu.php';
+		$menu = new CAPF_Menu();
+		$menu->init();
+
+		require_once CAPF_PLUGIN_DIR . 'admin/wp-menu/class-capf-plugin-links.php';
+		$plugin_links = new CAPF_Plugin_Links();
+		$plugin_links->init();
 	}
 
 	/**
