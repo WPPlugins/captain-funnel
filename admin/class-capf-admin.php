@@ -1,0 +1,1093 @@
+<?php
+/**
+ * Admin — registers menu pages, enqueues React app, handles unified AJAX.
+ *
+ * @package captain-funnel
+ * @license     GPL-2.0-or-later https://www.gnu.org/licenses/gpl-2.0.html
+ * @copyright   Copyright (C) 2024 devangvachheta
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Class CAPF_Admin
+ */
+class CAPF_Admin {
+
+	/**
+	 * Register all admin hooks.
+	 */
+	public function init() {
+		add_action( 'admin_menu', array( $this, 'register_menu_pages' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
+		add_action( 'wp_ajax_capf_react_ajax', array( $this, 'handle_react_ajax' ) );
+		add_action( 'admin_head', array( $this, 'print_menu_icon_css' ) );
+	}
+
+	/**
+	 * The WP admin left-hand menu draws icons at 20px by default. Size ours
+	 * at 24px specifically, on every admin page (the top-level menu item is
+	 * present sitewide, not just on our own pages).
+	 *
+	 * The menu icon itself is set here as a background-image (rather than
+	 * being passed to add_menu_page()) so WP core doesn't recolor it via its
+	 * CSS filter for the active admin colour scheme — our logo ships with
+	 * its own fixed colours.
+	 */
+	public function print_menu_icon_css() {
+		$icon_url = esc_url( CAPF_PLUGIN_URL . 'assets/svg/logo/capf-logo-t.svg' );
+		echo '<style>
+			#adminmenu #toplevel_page_capf-dashboard .wp-menu-image {
+				background-image: url(' . $icon_url . ') !important;
+				background-repeat: no-repeat !important;
+				background-position: center !important;
+				background-size: 24px 24px !important;
+			}
+			#adminmenu #toplevel_page_capf-dashboard .wp-menu-image::before {
+				content: "" !important;
+			}
+		</style>';
+	}
+
+	/**
+	 * Register admin menu pages.
+	 */
+	public function register_menu_pages() {
+		add_menu_page(
+			esc_html__( 'Captain Funnel', 'captain-funnel' ),
+			esc_html__( 'Captain Funnel', 'captain-funnel' ),
+			'manage_options',
+			'capf-dashboard',
+			array( $this, 'render_app_page' ),
+			// Fix: pass 'none' here — WP core recolors base64/SVG icon_url
+			// menu icons via CSS filter to match the active admin colour
+			// scheme. The real icon is set via background-image CSS in
+			// print_menu_icon_css() instead, so our logo keeps its own colours.
+			'none',
+			69
+		);
+
+		add_submenu_page( 'capf-dashboard', esc_html__( 'Dashboard', 'captain-funnel' ),    esc_html__( 'Dashboard', 'captain-funnel' ),      'manage_options', 'capf-dashboard',     array( $this, 'render_app_page' ) );
+		add_submenu_page( 'capf-dashboard', esc_html__( 'Settings', 'captain-funnel' ),     esc_html__( 'Settings', 'captain-funnel' ),       'manage_options', 'capf-settings',      array( $this, 'render_app_page' ) );
+		add_submenu_page( 'capf-dashboard', esc_html__( 'Integrations', 'captain-funnel' ), esc_html__( 'Integrations', 'captain-funnel' ),   'manage_options', 'capf-integrations',  array( $this, 'render_app_page' ) );
+		add_submenu_page( 'capf-dashboard', esc_html__( 'Templates', 'captain-funnel' ),    esc_html__( 'Templates', 'captain-funnel' ),      'manage_options', 'capf-templates',     array( $this, 'render_app_page' ) );
+		add_submenu_page( 'capf-dashboard', esc_html__( 'Funnels', 'captain-funnel' ),      esc_html__( 'Funnels', 'captain-funnel' ),        'manage_options', 'capf-funnels',       array( $this, 'render_app_page' ) );
+		add_submenu_page( 'capf-dashboard', esc_html__( 'Broadcasts', 'captain-funnel' ),  esc_html__( 'Broadcasts', 'captain-funnel' ),     'manage_options', 'capf-broadcasts',    array( $this, 'render_app_page' ) );
+		add_submenu_page( 'capf-dashboard', esc_html__( 'Message Logs', 'captain-funnel' ), esc_html__( 'Logs', 'captain-funnel' ),           'manage_options', 'capf-logs',          array( $this, 'render_app_page' ) );
+
+		// Extra Options — Help, Roll Back, Our Products (rendered inside the React app; not shown as their own WP submenu rows).
+		add_submenu_page( '', esc_html__( 'Help', 'captain-funnel' ),         esc_html__( 'Help', 'captain-funnel' ),         'manage_options', 'capf-help',          array( $this, 'render_app_page' ) );
+		add_submenu_page( '', esc_html__( 'Roll Back', 'captain-funnel' ),    esc_html__( 'Roll Back', 'captain-funnel' ),    'manage_options', 'capf-rollback',      array( $this, 'render_app_page' ) );
+		add_submenu_page( '', esc_html__( 'Our Products', 'captain-funnel' ), esc_html__( 'Our Products', 'captain-funnel' ), 'manage_options', 'capf-our-products',  array( $this, 'render_app_page' ) );
+	}
+
+	/**
+	 * Enqueue React app assets — only on plugin pages.
+	 * FIX: Correct WP submenu hook format: {parent_slug}_page_{submenu_slug}
+	 * FIX: Use wp-element (not react/react-dom) so WP 6.x React globals are available.
+	 *
+	 * @param string $hook Current admin page hook.
+	 */
+	public function enqueue_assets( string $hook ) {
+		$capf_pages = array(
+			'toplevel_page_capf-dashboard',
+			'capf-dashboard_page_capf-settings',
+			'capf-dashboard_page_capf-integrations',
+			'capf-dashboard_page_capf-templates',
+			'capf-dashboard_page_capf-funnels',
+			'capf-dashboard_page_capf-broadcasts',
+			'capf-dashboard_page_capf-logs',
+			// Extra Options pages — hidden (no parent menu), so WP hooks these as admin_page_*.
+			'admin_page_capf-help',
+			'admin_page_capf-rollback',
+			'admin_page_capf-our-products',
+		);
+
+		if ( ! in_array( $hook, $capf_pages, true ) ) {
+			return;
+		}
+
+		wp_register_style( 'capf-react-app-css', CAPF_PLUGIN_URL . 'build/capf-react-app.css', array(), CAPF_VERSION );
+		wp_enqueue_style( 'capf-react-app-css' );
+
+		// The compiled bundle (capf-react-app.js) ships with React 18 bundled inside.
+		// DO NOT list wp-element here — that would load a second React instance from
+		// WordPress core (potentially React 19 in WP 7.x), causing the fatal
+		// "recentlyCreatedOwnerStacks" conflict. wp-i18n is safe as it has no React dep.
+		wp_register_script( 'capf-react-app-js', CAPF_PLUGIN_URL . 'build/capf-react-app.js', array( 'wp-i18n' ), CAPF_VERSION, true );
+		wp_enqueue_script( 'capf-react-app-js' );
+
+		wp_localize_script(
+			'capf-react-app-js',
+			'capf_data',
+			array(
+				'ajax_url'   => admin_url( 'admin-ajax.php' ),
+				'admin_url'  => admin_url(),
+				'nonce'      => wp_create_nonce( 'capf_react_nonce' ),
+				'plugin_url' => CAPF_PLUGIN_URL,
+				'version'    => CAPF_VERSION,
+				'home_url'   => home_url(),
+				'page'       => sanitize_key( $_GET['page'] ?? 'capf-dashboard' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			)
+		);
+
+		wp_set_script_translations( 'capf-react-app-js', 'captain-funnel', CAPF_PLUGIN_DIR . 'languages' );
+	}
+
+	/**
+	 * Render the single-page React app container.
+	 */
+	public function render_app_page() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		echo '<div id="capf-react-app"></div>';
+	}
+
+	// =========================================================================
+	// Unified AJAX — single endpoint, routed by 'type' field.
+	// FIX: wp_die() only once at the end — removed duplicate calls inside methods.
+	// =========================================================================
+
+	/**
+	 * Main AJAX router.
+	 */
+	public function handle_react_ajax() {
+		check_ajax_referer( 'capf_react_nonce', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Permission denied.', 'captain-funnel' ) ) );
+			wp_die();
+		}
+
+		$type = sanitize_key( wp_unslash( $_POST['type'] ?? '' ) );
+
+		switch ( $type ) {
+			case 'get_stats':        $this->ajax_get_stats();        break;
+			case 'get_recent_logs':  $this->ajax_get_recent_logs();  break;
+			case 'get_settings':     $this->ajax_get_settings();     break;
+			case 'save_settings':    $this->ajax_save_settings();    break;
+			case 'test_connection':  $this->ajax_test_connection();  break;
+			case 'send_test_message':$this->ajax_send_test_message();break;
+			case 'get_templates':    $this->ajax_get_templates();    break;
+			case 'save_templates':   $this->ajax_save_templates();   break;
+			case 'get_funnels':      $this->ajax_get_funnels();      break;
+			case 'save_funnel':      $this->ajax_save_funnel();      break;
+			case 'delete_funnel':    $this->ajax_delete_funnel();    break;
+			case 'get_logs':              $this->ajax_get_logs();              break;
+			case 'clear_logs':            $this->ajax_clear_logs();            break;
+			case 'get_integrations':             $this->ajax_get_integrations();             break;
+			case 'save_integrations':            $this->ajax_save_integrations();            break;
+			case 'get_integration_msg_settings': $this->ajax_get_integration_msg_settings(); break;
+			case 'save_integration_msg_settings':$this->ajax_save_integration_msg_settings();break;
+			case 'get_available_triggers':$this->ajax_get_available_triggers(); break;
+			case 'get_integration_templates': $this->ajax_get_integration_templates(); break;
+			case 'save_integration_template': $this->ajax_save_integration_template(); break;
+			case 'rollback_install':          $this->ajax_rollback_install();          break;
+			case 'get_broadcasts':            $this->ajax_get_broadcasts();            break;
+			case 'get_broadcast':             $this->ajax_get_broadcast();             break;
+			case 'save_broadcast':            $this->ajax_save_broadcast();            break;
+			case 'delete_broadcast':          $this->ajax_delete_broadcast();          break;
+			case 'add_broadcast_contacts':    $this->ajax_add_broadcast_contacts();    break;
+			case 'remove_broadcast_contact':  $this->ajax_remove_broadcast_contact();  break;
+			case 'clear_broadcast_contacts':  $this->ajax_clear_broadcast_contacts();  break;
+			case 'resend_broadcast':          $this->ajax_resend_broadcast();          break;
+			case 'send_broadcast_batch':      $this->ajax_send_broadcast_batch();      break;
+			case 'get_broadcast_runs':        $this->ajax_get_broadcast_runs();        break;
+			case 'test_broadcast_connection': $this->ajax_test_broadcast_connection(); break;
+			default:
+				wp_send_json_error( array( 'message' => esc_html__( 'Unknown request type.', 'captain-funnel' ) ) );
+		}
+
+		wp_die(); // Single wp_die() at the end — no duplicates in private methods.
+	}
+
+	// ── Stats ─────────────────────────────────────────────────────────────────
+
+	private function ajax_get_stats() {
+		wp_send_json_success( CAPF_Logger::get_stats() );
+	}
+
+	private function ajax_get_recent_logs() {
+		wp_send_json_success( CAPF_Logger::get_logs( 5, 1 ) );
+	}
+
+	// ── Settings ──────────────────────────────────────────────────────────────
+
+	/**
+	 * Mask a sensitive token for display — shows only last 4 chars.
+	 *
+	 * @param string $token Raw token value.
+	 * @return string
+	 */
+	private function mask_token( string $token ): string {
+		if ( empty( $token ) ) {
+			return '';
+		}
+		$visible = substr( $token, -4 );
+		return str_repeat( '*', max( 8, strlen( $token ) - 4 ) ) . $visible;
+	}
+
+	private function ajax_get_settings() {
+		$settings = (array) get_option( 'capf_settings', array() );
+		$token    = sanitize_text_field( $settings['access_token'] ?? '' );
+
+		// WooCommerce-only sections (order status notifications, checkout phone
+		// requirement) should only show when WooCommerce is actually active.
+		$registry            = CAPF_Integration_Registry::instance();
+		$woocommerce         = $registry->get( 'woocommerce' );
+		$woocommerce_active  = $woocommerce ? $woocommerce->is_available() : false;
+
+		wp_send_json_success( array(
+			// Fix #4: Never send the raw token to the browser — send a masked version.
+			// The React UI shows this for UX confirmation; actual token stays server-side.
+			'access_token'        => $this->mask_token( $token ),
+			'access_token_is_set' => ! empty( $token ),
+			'phone_number_id'     => sanitize_text_field( $settings['phone_number_id']     ?? '' ),
+			'business_account_id' => sanitize_text_field( $settings['business_account_id'] ?? '' ),
+			'admin_phone'         => sanitize_text_field( $settings['admin_phone']         ?? '' ),
+			'enabled_statuses'    => (array) ( $settings['enabled_statuses'] ?? array() ),
+			'require_phone'       => ! empty( $settings['require_phone'] ),
+			'woocommerce_active'  => $woocommerce_active,
+			// Fix: Message Type toggle — 'text' (free-form, requires 24h customer
+			// service window) or 'template' (pre-approved, deliverable anytime).
+			'message_type'           => ( 'template' === ( $settings['message_type'] ?? 'text' ) ) ? 'template' : 'text',
+			'template_name'          => sanitize_text_field( $settings['template_name']        ?? '' ),
+			'template_language'      => sanitize_text_field( $settings['template_language']    ?? 'en_US' ),
+			'template_no_variables'  => ! empty( $settings['template_no_variables'] ),
+		) );
+	}
+
+	private function ajax_save_settings() {
+		$raw      = isset( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : '{}'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$incoming = json_decode( $raw, true );
+
+		if ( ! is_array( $incoming ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid settings data.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$settings       = (array) get_option( 'capf_settings', array() );
+		$incoming_token = sanitize_text_field( $incoming['access_token'] ?? '' );
+
+		// Fix #4: If the React UI sends back the masked placeholder (starts with '***'),
+		// the user did not change the token — preserve the existing stored value.
+		if ( ! empty( $incoming_token ) && strpos( $incoming_token, '***' ) !== 0 ) {
+			$settings['access_token'] = $incoming_token;
+		}
+
+		$settings['phone_number_id']     = sanitize_text_field( $incoming['phone_number_id']     ?? '' );
+		$settings['business_account_id'] = sanitize_text_field( $incoming['business_account_id'] ?? '' );
+		$settings['admin_phone']         = sanitize_text_field( $incoming['admin_phone']         ?? '' );
+		$settings['enabled_statuses']    = array_map( 'sanitize_key', (array) ( $incoming['enabled_statuses'] ?? array() ) );
+		$settings['require_phone']       = ! empty( $incoming['require_phone'] );
+
+		// Fix: Message Type toggle — 'text' or 'template'.
+		$incoming_type             = sanitize_text_field( $incoming['message_type'] ?? 'text' );
+		$settings['message_type']  = ( 'template' === $incoming_type ) ? 'template' : 'text';
+		$settings['template_name']         = sanitize_text_field( $incoming['template_name']        ?? '' );
+		$settings['template_language']     = sanitize_text_field( $incoming['template_language']    ?? 'en_US' );
+		$settings['template_no_variables'] = ! empty( $incoming['template_no_variables'] );
+
+		update_option( 'capf_settings', $settings );
+		wp_send_json_success( array( 'message' => esc_html__( 'Settings saved successfully.', 'captain-funnel' ) ) );
+	}
+
+	/**
+	 * Send a test WhatsApp message to the admin phone number.
+	 */
+	private function ajax_send_test_message(): void {
+		$settings    = (array) get_option( 'capf_settings', array() );
+		$phone_raw   = sanitize_text_field( wp_unslash( $_POST['phone'] ?? '' ) );
+		$phone       = preg_replace( '/[^0-9]/', '', $phone_raw );
+
+		if ( empty( $phone ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Please enter an Admin WhatsApp Number in Settings first.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		/* translators: %s: site name */
+		$message = sprintf(
+			/* translators: %s: site name */
+		esc_html__( '👋 Hello from %s! Your WhatsApp notifications are working correctly. This is a test message from Captain Funnel.', 'captain-funnel' ),
+			get_bloginfo( 'name' )
+		);
+
+		$result = CAPF_WhatsApp_API::send_message( $phone, $message, 'test' );
+
+		if ( $result['success'] ) {
+			wp_send_json_success( array( 'message' => esc_html__( 'Test message sent successfully!', 'captain-funnel' ) ) );
+		} else {
+			wp_send_json_error( array( 'message' => esc_html( $result['response'] ?? __( 'Failed to send test message.', 'captain-funnel' ) ) ) );
+		}
+	}
+
+	/**
+	 * Test API connection.
+	 *
+	 * React sends back the masked token (***...XXXX) when the user hasn't typed
+	 * a new one — in that case we must use the token stored in the DB, not the
+	 * masked display value which would fail authentication.
+	 */
+	private function ajax_test_connection() {
+		$settings   = (array) get_option( 'capf_settings', array() );
+		$saved_token = sanitize_text_field( $settings['access_token'] ?? '' );
+
+		$live_token = isset( $_POST['access_token'] )    ? sanitize_text_field( wp_unslash( $_POST['access_token'] ) )    : '';
+		$live_phone = isset( $_POST['phone_number_id'] ) ? sanitize_text_field( wp_unslash( $_POST['phone_number_id'] ) ) : '';
+
+		// If React sent back the masked placeholder, use the real saved token.
+		$token = ( ! empty( $live_token ) && strpos( $live_token, '***' ) !== 0 )
+			? $live_token
+			: $saved_token;
+
+		// Phone: prefer live form value, fall back to saved.
+		$phone = ! empty( $live_phone )
+			? $live_phone
+			: sanitize_text_field( $settings['phone_number_id'] ?? '' );
+
+		$result = CAPF_WhatsApp_API::test_connection_with( $token, $phone );
+
+		if ( $result['success'] ) {
+			wp_send_json_success( array( 'message' => esc_html( $result['message'] ) ) );
+		} else {
+			wp_send_json_error( array( 'message' => esc_html( $result['message'] ) ) );
+		}
+	}
+
+	// ── Templates ─────────────────────────────────────────────────────────────
+
+	private function ajax_get_templates() {
+		$settings  = (array) get_option( 'capf_settings', array() );
+		$statuses  = array( 'pending', 'processing', 'on-hold', 'completed', 'cancelled', 'refunded', 'failed' );
+		$templates = array();
+
+		foreach ( $statuses as $status ) {
+			$templates[ $status ] = sanitize_textarea_field( $settings[ 'template_' . sanitize_key( $status ) ] ?? '' );
+		}
+
+		wp_send_json_success( $templates );
+	}
+
+	private function ajax_save_templates() {
+		$raw      = isset( $_POST['templates'] ) ? wp_unslash( $_POST['templates'] ) : '{}'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$incoming = json_decode( $raw, true );
+
+		if ( ! is_array( $incoming ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid template data.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$settings = (array) get_option( 'capf_settings', array() );
+		$statuses = array( 'pending', 'processing', 'on-hold', 'completed', 'cancelled', 'refunded', 'failed' );
+
+		foreach ( $statuses as $status ) {
+			if ( array_key_exists( $status, $incoming ) ) {
+				$settings[ 'template_' . sanitize_key( $status ) ] = sanitize_textarea_field( $incoming[ $status ] );
+			}
+		}
+
+		update_option( 'capf_settings', $settings );
+		wp_send_json_success( array( 'message' => esc_html__( 'Templates saved successfully.', 'captain-funnel' ) ) );
+	}
+
+	// ── Funnels ───────────────────────────────────────────────────────────────
+
+	private function ajax_get_funnels() {
+		global $wpdb;
+		$table   = $wpdb->prefix . 'capf_funnels';
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$funnels = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i ORDER BY id DESC', $table ) );
+		wp_send_json_success( $funnels ?: array() );
+	}
+
+	private function ajax_save_funnel() {
+		global $wpdb;
+
+		$funnel_id   = absint( $_POST['funnel_id']     ?? 0 );
+		$funnel_name = sanitize_text_field( wp_unslash( $_POST['funnel_name']   ?? '' ) );
+		$trigger     = sanitize_key( wp_unslash( $_POST['trigger_event'] ?? '' ) );
+		$status      = sanitize_key( wp_unslash( $_POST['funnel_status'] ?? 'active' ) );
+
+		if ( empty( $funnel_name ) || empty( $trigger ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Funnel name and trigger are required.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$table = $wpdb->prefix . 'capf_funnels';
+
+		if ( $funnel_id > 0 ) {
+			$wpdb->update(
+				$table,
+				array( 'funnel_name' => $funnel_name, 'trigger_event' => $trigger, 'status' => $status ),
+				array( 'id' => $funnel_id ),
+				array( '%s', '%s', '%s' ),
+				array( '%d' )
+			);
+		} else {
+			$wpdb->insert(
+				$table,
+				array( 'funnel_name' => $funnel_name, 'trigger_event' => $trigger, 'status' => $status ),
+				array( '%s', '%s', '%s' )
+			);
+			$funnel_id = $wpdb->insert_id;
+		}
+
+		// ── Save funnel steps ────────────────────────────────────────────────────
+		// Fix: this is a JSON-encoded string, not plain text — sanitize_text_field()
+		// would strip tags from the raw JSON before it's decoded, corrupting any
+		// step message containing '<' or '>'. Unslash only; each field is already
+		// sanitized individually below after json_decode().
+		$steps_raw = isset( $_POST['funnel_steps'] ) ? wp_unslash( $_POST['funnel_steps'] ) : '[]'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$steps     = json_decode( $steps_raw, true );
+
+		if ( is_array( $steps ) ) {
+			$table_steps = $wpdb->prefix . 'capf_funnel_steps';
+
+			// Delete old steps for this funnel before re-inserting
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+			$wpdb->delete( $table_steps, array( 'funnel_id' => $funnel_id ), array( '%d' ) );
+
+			foreach ( $steps as $sort_order => $step ) {
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+				$wpdb->insert(
+					$table_steps,
+					array(
+						'funnel_id'        => $funnel_id,
+						'delay_value'      => absint( $step['delay_value'] ?? 0 ),
+						'delay_unit'       => sanitize_key( $step['delay_unit']  ?? 'minutes' ),
+						'message_template' => sanitize_textarea_field( wp_unslash( $step['message_template'] ?? '' ) ),
+						'sort_order'       => absint( $sort_order ),
+						'status'           => 'active',
+					),
+					array( '%d', '%d', '%s', '%s', '%d', '%s' )
+				);
+			}
+		}
+
+		wp_send_json_success( array(
+			'message'    => esc_html__( 'Funnel saved successfully.', 'captain-funnel' ),
+			'funnel_id'  => absint( $funnel_id ),
+			'created_at' => current_time( 'mysql' ),
+		) );
+	}
+
+	private function ajax_delete_funnel() {
+		global $wpdb;
+
+		$funnel_id = absint( $_POST['funnel_id'] ?? 0 );
+		if ( ! $funnel_id ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid funnel ID.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$wpdb->delete( $wpdb->prefix . 'capf_funnel_steps', array( 'funnel_id' => $funnel_id ), array( '%d' ) );
+		$wpdb->delete( $wpdb->prefix . 'capf_funnels',      array( 'id'        => $funnel_id ), array( '%d' ) );
+
+		wp_send_json_success( array( 'message' => esc_html__( 'Funnel deleted.', 'captain-funnel' ) ) );
+	}
+
+	// ── Logs ──────────────────────────────────────────────────────────────────
+
+	private function ajax_get_logs() {
+		$per_page      = absint( $_POST['per_page'] ?? 20 );
+		$paged         = absint( $_POST['paged']    ?? 1 );
+		$filter_status = sanitize_key( wp_unslash( $_POST['filter_status'] ?? 'all' ) );
+
+		global $wpdb;
+		$table  = $wpdb->prefix . 'capf_logs';
+		$offset = ( $paged - 1 ) * $per_page;
+		$where  = '';
+		$args   = array();
+
+		if ( 'all' !== $filter_status ) {
+			$where  = 'WHERE status = %s';
+			$args[] = $filter_status;
+		}
+
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		if ( $args ) {
+			$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i {$where}", array_merge( array( $table ), $args ) ) );
+		} else {
+			$total = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $table ) );
+		}
+
+		$query_args = array_merge( array( $table ), $args, array( $per_page, $offset ) );
+		$logs       = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i {$where} ORDER BY created_at DESC LIMIT %d OFFSET %d", $query_args ) );
+		// phpcs:enable
+
+		wp_send_json_success( array(
+			'logs'  => $logs ?: array(),
+			'total' => $total,
+		) );
+	}
+
+	/**
+	 * Clear logs — either all logs, or only logs older than N days.
+	 *
+	 * POST params:
+	 *   mode = 'all' | 'older_than'  (default 'all')
+	 *   days = int                  (used only when mode === 'older_than')
+	 */
+	private function ajax_clear_logs() {
+		$mode = sanitize_key( wp_unslash( $_POST['mode'] ?? 'all' ) );
+
+		if ( 'older_than' === $mode ) {
+			$days = absint( $_POST['days'] ?? 30 );
+			if ( $days < 1 ) {
+				wp_send_json_error( array( 'message' => esc_html__( 'Please enter a valid number of days.', 'captain-funnel' ) ) );
+				return;
+			}
+			$result = CAPF_Logger::clear_older_than( $days );
+		} else {
+			$result = CAPF_Logger::clear_all();
+		}
+
+		if ( false === $result ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Failed to clear logs. Please try again.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		wp_send_json_success( array(
+			'message' => esc_html__( 'Logs cleared successfully.', 'captain-funnel' ),
+			'deleted' => (int) $result,
+		) );
+	}
+
+	// ── Integrations ──────────────────────────────────────────────────────────
+
+	private function ajax_get_integrations() {
+		$registry = CAPF_Integration_Registry::instance();
+		wp_send_json_success( $registry->get_all_for_api() );
+	}
+
+	private function ajax_save_integrations() {
+		$raw      = isset( $_POST['enabled'] ) ? wp_unslash( $_POST['enabled'] ) : '[]'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$incoming = json_decode( $raw, true );
+
+		if ( ! is_array( $incoming ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid data.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$settings = (array) get_option( 'capf_settings', array() );
+		$settings['enabled_integrations'] = array_map( 'sanitize_key', $incoming );
+		update_option( 'capf_settings', $settings );
+
+		wp_send_json_success( array( 'message' => esc_html__( 'Integrations saved.', 'captain-funnel' ) ) );
+	}
+
+
+	private function ajax_get_integration_msg_settings() {
+		$all = (array) get_option( 'capf_integration_settings', array() );
+		wp_send_json_success( $all );
+	}
+
+	private function ajax_save_integration_msg_settings() {
+		$raw      = isset( $_POST['integration_settings'] ) ? wp_unslash( $_POST['integration_settings'] ) : '{}'; // phpcs:ignore
+		$incoming = json_decode( $raw, true );
+
+		if ( ! is_array( $incoming ) ) {
+			wp_send_json_error( array( 'message' => 'Invalid data.' ) );
+			return;
+		}
+
+		$sanitized = array();
+		foreach ( $incoming as $slug => $cfg ) {
+			$slug = sanitize_key( $slug );
+			if ( ! $slug || ! is_array( $cfg ) ) continue;
+			$sanitized[ $slug ] = array(
+				'message_type'         => ( 'template' === ( $cfg['message_type'] ?? 'text' ) ) ? 'template' : 'text',
+				'template_name'        => sanitize_text_field( $cfg['template_name']        ?? '' ),
+				'template_language'    => sanitize_text_field( $cfg['template_language']     ?? 'en_US' ),
+				'template_no_variables'=> ! empty( $cfg['template_no_variables'] ),
+			);
+		}
+
+		update_option( 'capf_integration_settings', $sanitized );
+		wp_send_json_success( array( 'message' => 'Integration message settings saved.' ) );
+	}
+
+	private function ajax_get_available_triggers() {
+		$registry = CAPF_Integration_Registry::instance();
+		wp_send_json_success( $registry->get_available_triggers() );
+	}
+
+	private function ajax_get_integration_templates() {
+		$slug     = sanitize_key( wp_unslash( $_POST['integration_slug'] ?? '' ) );
+		$registry = CAPF_Integration_Registry::instance();
+		wp_send_json_success( $registry->get_templates_for_integration( $slug ) );
+	}
+
+	private function ajax_save_integration_template() {
+		global $wpdb;
+
+		$slug        = sanitize_key( wp_unslash( $_POST['integration_slug'] ?? '' ) );
+		$trigger_key = sanitize_key( wp_unslash( $_POST['trigger_key'] ?? '' ) );
+		$body        = sanitize_textarea_field( wp_unslash( $_POST['template_body'] ?? '' ) );
+		$status      = sanitize_key( wp_unslash( $_POST['status'] ?? 'active' ) );
+
+
+		if ( empty( $slug ) || empty( $trigger_key ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Integration slug and trigger key are required.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$table = $wpdb->prefix . 'capf_templates';
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$existing = $wpdb->get_var( $wpdb->prepare(
+			'SELECT id FROM %i WHERE integration_slug = %s AND trigger_key = %s',
+			$table,
+			$slug,
+			$trigger_key
+		) );
+
+		if ( $existing ) {
+			$wpdb->update(
+				$table,
+				array( 'template_body' => $body, 'status' => $status ),
+				array( 'integration_slug' => $slug, 'trigger_key' => $trigger_key ),
+				array( '%s', '%s' ),
+				array( '%s', '%s' )
+			);
+		} else {
+			$wpdb->insert(
+				$table,
+				array( 'integration_slug' => $slug, 'trigger_key' => $trigger_key, 'template_body' => $body, 'status' => $status ),
+				array( '%s', '%s', '%s', '%s' )
+			);
+		}
+
+		wp_send_json_success( array( 'message' => esc_html__( 'Template saved.', 'captain-funnel' ) ) );
+	}
+
+	// ── Rollback ──────────────────────────────────────────────────────────────
+
+	/**
+	 * Install a specific past version of this plugin from the WordPress.org
+	 * SVN repository, then re-activate it if it was active before.
+	 *
+	 * The zip URL is not trusted as-is from the client — it must resolve to
+	 * downloads.wordpress.org and to this exact plugin's slug, so a tampered
+	 * request can't be used to install an arbitrary package.
+	 */
+	private function ajax_rollback_install() {
+		$version = sanitize_text_field( wp_unslash( $_POST['version'] ?? '' ) );
+		$zip_url = esc_url_raw( wp_unslash( $_POST['zip_url'] ?? '' ) );
+
+		if ( ! preg_match( '/^[0-9]+(\.[0-9]+){1,3}$/', $version ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid version.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$expected_prefix = 'https://downloads.wordpress.org/plugin/captain-funnel.';
+		if ( 0 !== strpos( $zip_url, $expected_prefix ) || '.zip' !== substr( $zip_url, -4 ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid package URL.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+		require_once ABSPATH . 'wp-admin/includes/class-plugin-upgrader.php';
+		require_once ABSPATH . 'wp-admin/includes/class-automatic-upgrader-skin.php';
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/misc.php';
+
+		$was_active = is_plugin_active( CAPF_PLUGIN_BASENAME );
+
+		$skin     = new Automatic_Upgrader_Skin();
+		$upgrader = new Plugin_Upgrader( $skin );
+		$result   = $upgrader->install( $zip_url, array( 'overwrite_package' => true ) );
+
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( array( 'message' => $result->get_error_message() ) );
+			return;
+		}
+
+		if ( is_wp_error( $skin->result ) ) {
+			wp_send_json_error( array( 'message' => $skin->result->get_error_message() ) );
+			return;
+		}
+
+		if ( ! $result ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Installation failed. Check that WordPress has direct filesystem write access.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		if ( $was_active ) {
+			$activated = activate_plugin( CAPF_PLUGIN_BASENAME );
+			if ( is_wp_error( $activated ) ) {
+				wp_send_json_error( array( 'message' => esc_html__( 'Version installed, but re-activation failed. Please activate it manually from the Plugins page.', 'captain-funnel' ) ) );
+				return;
+			}
+		}
+
+		wp_send_json_success(
+			array(
+				/* translators: %s: plugin version number. */
+				'message' => sprintf( esc_html__( 'Version %s installed and activated successfully.', 'captain-funnel' ), $version ),
+			)
+		);
+	}
+
+	// =========================================================================
+	// Bulk Broadcasts — campaigns of WhatsApp messages sent to many contacts
+	// at once (e.g. Black Friday sale, start/end-of-month reminders), each
+	// with its own credentials, template, and manual or scheduled sending.
+	// =========================================================================
+
+	private function ajax_get_broadcasts() {
+		global $wpdb;
+		$table = $wpdb->prefix . 'capf_broadcasts';
+
+		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare(
+				'SELECT id, name, credentials_mode, message_type, template_name, schedule_type, scheduled_at, recurrence, status, total_count, sent_count, failed_count, created_at, updated_at FROM %i ORDER BY id DESC',
+				$table
+			)
+		);
+
+		wp_send_json_success( $rows );
+	}
+
+	private function ajax_get_broadcast() {
+		global $wpdb;
+		$id = absint( $_POST['id'] ?? 0 );
+
+		if ( ! $id ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid broadcast.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$b_table   = $wpdb->prefix . 'capf_broadcasts';
+		$c_table   = $wpdb->prefix . 'capf_broadcast_contacts';
+		$broadcast = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $b_table, $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		if ( ! $broadcast ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Broadcast not found.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		// Never send the raw custom token to the browser — mask it, same as Settings.
+		$broadcast->access_token          = $this->mask_token( (string) $broadcast->access_token );
+		$broadcast->access_token_is_set   = ! empty( $broadcast->access_token );
+
+		$contacts = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare( 'SELECT id, phone, name, status, response, sent_at FROM %i WHERE broadcast_id = %d ORDER BY id ASC LIMIT 1000', $c_table, $id )
+		);
+
+		wp_send_json_success(
+			array(
+				'broadcast' => $broadcast,
+				'contacts'  => $contacts,
+			)
+		);
+	}
+
+	private function ajax_save_broadcast() {
+		global $wpdb;
+		$table = $wpdb->prefix . 'capf_broadcasts';
+
+		$raw  = isset( $_POST['broadcast'] ) ? wp_unslash( $_POST['broadcast'] ) : '{}'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$data = json_decode( $raw, true );
+
+		if ( ! is_array( $data ) || empty( $data['name'] ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Broadcast name is required.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$id           = absint( $data['id'] ?? 0 );
+		$creds_mode   = in_array( $data['credentials_mode'] ?? 'global', array( 'global', 'custom' ), true ) ? $data['credentials_mode'] : 'global';
+		$schedule_type= ( 'scheduled' === ( $data['schedule_type'] ?? 'manual' ) ) ? 'scheduled' : 'manual';
+		$recurrence   = in_array( $data['recurrence'] ?? 'none', array( 'none', 'monthly_start', 'monthly_end' ), true ) ? $data['recurrence'] : 'none';
+
+		$fields = array(
+			'name'                  => sanitize_text_field( $data['name'] ),
+			'credentials_mode'      => $creds_mode,
+			'phone_number_id'       => sanitize_text_field( $data['phone_number_id']     ?? '' ),
+			'business_account_id'   => sanitize_text_field( $data['business_account_id'] ?? '' ),
+			'message_type'          => ( 'text' === ( $data['message_type'] ?? 'template' ) ) ? 'text' : 'template',
+			'template_name'         => sanitize_text_field( $data['template_name']     ?? '' ),
+			'template_language'     => sanitize_text_field( $data['template_language'] ?? 'en_US' ),
+			'template_no_variables' => empty( $data['template_no_variables'] ) ? 0 : 1,
+			'message_body'          => sanitize_textarea_field( $data['message_body'] ?? '' ),
+			'schedule_type'         => $schedule_type,
+			'scheduled_at'          => ( 'scheduled' === $schedule_type && ! empty( $data['scheduled_at'] ) )
+				? gmdate( 'Y-m-d H:i:s', strtotime( $data['scheduled_at'] ) )
+				: null,
+			'recurrence'            => $recurrence,
+		);
+
+		// Only overwrite the stored token if the browser actually sent a fresh
+		// one — the "Edit" screen shows a masked value for the existing token,
+		// so a masked string coming back means "unchanged, keep the real one".
+		$incoming_token = isset( $data['access_token'] ) ? sanitize_text_field( $data['access_token'] ) : '';
+		if ( 'custom' === $creds_mode && '' !== $incoming_token && false === strpos( $incoming_token, '*' ) ) {
+			$fields['access_token'] = $incoming_token;
+		}
+
+		if ( $id ) {
+			$wpdb->update( $table, $fields, array( 'id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		} else {
+			$fields['status'] = ( 'scheduled' === $schedule_type ) ? 'scheduled' : 'draft';
+			$wpdb->insert( $table, $fields ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+			$id = $wpdb->insert_id;
+		}
+
+		// Keep status in sync with the schedule toggle for existing, not-yet-sending broadcasts.
+		$current_status = $wpdb->get_var( $wpdb->prepare( 'SELECT status FROM %i WHERE id = %d', $table, $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		if ( 'scheduled' === $schedule_type && in_array( $current_status, array( 'draft', 'completed' ), true ) ) {
+			$wpdb->update( $table, array( 'status' => 'scheduled' ), array( 'id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		} elseif ( 'manual' === $schedule_type && 'scheduled' === $current_status ) {
+			$wpdb->update( $table, array( 'status' => 'draft' ), array( 'id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		}
+
+		wp_send_json_success( array( 'id' => $id ) );
+	}
+
+	private function ajax_delete_broadcast() {
+		global $wpdb;
+		$id = absint( $_POST['id'] ?? 0 );
+
+		if ( ! $id ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid broadcast.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$wpdb->delete( $wpdb->prefix . 'capf_broadcasts', array( 'id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->delete( $wpdb->prefix . 'capf_broadcast_contacts', array( 'broadcast_id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->delete( $wpdb->prefix . 'capf_broadcast_runs', array( 'broadcast_id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		wp_send_json_success();
+	}
+
+	/**
+	 * Bulk-add contacts — one per line, "phone" or "phone, Name" /
+	 * "phone<TAB>Name". Used for both pasted bulk numbers and a simple
+	 * CSV/TXT paste, and for adding a single contact manually (one line).
+	 */
+	private function ajax_add_broadcast_contacts() {
+		global $wpdb;
+		$broadcast_id = absint( $_POST['broadcast_id'] ?? 0 );
+		$raw          = isset( $_POST['contacts'] ) ? wp_unslash( $_POST['contacts'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
+		if ( ! $broadcast_id || '' === trim( $raw ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'No numbers to add.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$c_table = $wpdb->prefix . 'capf_broadcast_contacts';
+		$b_table = $wpdb->prefix . 'capf_broadcasts';
+
+		$existing = $wpdb->get_col( $wpdb->prepare( 'SELECT phone FROM %i WHERE broadcast_id = %d', $c_table, $broadcast_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$existing = array_flip( $existing );
+
+		$lines   = preg_split( '/\r\n|\r|\n/', $raw );
+		$added   = 0;
+		$skipped = 0;
+
+		foreach ( $lines as $line ) {
+			$line = trim( $line );
+			if ( '' === $line ) {
+				continue;
+			}
+
+			$parts     = preg_split( '/[\t,]/', $line, 2 );
+			$phone_raw = trim( $parts[0] ?? '' );
+			$name      = isset( $parts[1] ) ? sanitize_text_field( trim( $parts[1] ) ) : '';
+			$phone     = preg_replace( '/[^0-9]/', '', $phone_raw );
+
+			if ( strlen( $phone ) < 8 || isset( $existing[ $phone ] ) ) {
+				++$skipped;
+				continue;
+			}
+
+			$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+				$c_table,
+				array(
+					'broadcast_id' => $broadcast_id,
+					'phone'        => $phone,
+					'name'         => $name,
+					'status'       => 'pending',
+					'created_at'   => current_time( 'mysql' ),
+				)
+			);
+			$existing[ $phone ] = true;
+			++$added;
+		}
+
+		$total = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE broadcast_id = %d', $c_table, $broadcast_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->update( $b_table, array( 'total_count' => $total ), array( 'id' => $broadcast_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		wp_send_json_success(
+			array(
+				'added'   => $added,
+				'skipped' => $skipped,
+				'total'   => $total,
+			)
+		);
+	}
+
+	private function ajax_remove_broadcast_contact() {
+		global $wpdb;
+		$contact_id   = absint( $_POST['contact_id']   ?? 0 );
+		$broadcast_id = absint( $_POST['broadcast_id'] ?? 0 );
+
+		if ( ! $contact_id || ! $broadcast_id ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid contact.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$c_table = $wpdb->prefix . 'capf_broadcast_contacts';
+		$b_table = $wpdb->prefix . 'capf_broadcasts';
+
+		$wpdb->delete( $c_table, array( 'id' => $contact_id, 'broadcast_id' => $broadcast_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		$total = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE broadcast_id = %d', $c_table, $broadcast_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->update( $b_table, array( 'total_count' => $total ), array( 'id' => $broadcast_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		wp_send_json_success( array( 'total' => $total ) );
+	}
+
+	private function ajax_clear_broadcast_contacts() {
+		global $wpdb;
+		$broadcast_id = absint( $_POST['broadcast_id'] ?? 0 );
+
+		if ( ! $broadcast_id ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid broadcast.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$c_table = $wpdb->prefix . 'capf_broadcast_contacts';
+		$b_table = $wpdb->prefix . 'capf_broadcasts';
+
+		$wpdb->delete( $c_table, array( 'broadcast_id' => $broadcast_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->update( $b_table, array( 'total_count' => 0, 'sent_count' => 0, 'failed_count' => 0 ), array( 'id' => $broadcast_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		wp_send_json_success();
+	}
+
+	/**
+	 * Reset a completed broadcast so it can be sent again — puts every
+	 * contact back to 'pending' and zeroes sent/failed counts, without
+	 * touching the contact list itself. Used by the "Resend to All"
+	 * button once a one-time broadcast has finished sending.
+	 */
+	private function ajax_resend_broadcast() {
+		global $wpdb;
+		$broadcast_id = absint( $_POST['broadcast_id'] ?? 0 );
+
+		if ( ! $broadcast_id ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid broadcast.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$c_table = $wpdb->prefix . 'capf_broadcast_contacts';
+		$b_table = $wpdb->prefix . 'capf_broadcasts';
+
+		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET status = %s, response = %s, sent_at = NULL WHERE broadcast_id = %d', $c_table, 'pending', '', $broadcast_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->update( $b_table, array( 'sent_count' => 0, 'failed_count' => 0 ), array( 'id' => $broadcast_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		$fresh = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $b_table, $broadcast_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		wp_send_json_success( array(
+			'sent'   => 0,
+			'failed' => 0,
+			'total'  => (int) $fresh->total_count,
+			'status' => $fresh->status,
+		) );
+	}
+
+	/**
+	 * Send one batch (CAPF_Broadcast_Runner::BATCH_SIZE contacts) right now.
+	 * The React "Send Now" button calls this repeatedly, showing a progress
+	 * bar, until 'remaining' comes back 0 — this keeps a 100-200 contact
+	 * broadcast from ever needing one single, timeout-prone request.
+	 */
+	private function ajax_send_broadcast_batch() {
+		$broadcast_id = absint( $_POST['broadcast_id'] ?? 0 );
+
+		if ( ! $broadcast_id ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid broadcast.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$result = CAPF_Broadcast_Runner::send_batch( $broadcast_id, CAPF_Broadcast_Runner::BATCH_SIZE, 'manual' );
+
+		if ( empty( $result['success'] ) ) {
+			wp_send_json_error( $result );
+			return;
+		}
+
+		wp_send_json_success( $result );
+	}
+
+	/**
+	 * Run history for a broadcast — "which day/time did this event fire, and
+	 * how many did it send/fail that time" — filterable by day/week/month.
+	 */
+	private function ajax_get_broadcast_runs() {
+		global $wpdb;
+		$broadcast_id = absint( $_POST['broadcast_id'] ?? 0 );
+		$filter       = sanitize_key( wp_unslash( $_POST['filter'] ?? 'all' ) );
+
+		if ( ! $broadcast_id ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid broadcast.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$table = $wpdb->prefix . 'capf_broadcast_runs';
+		$now   = current_time( 'timestamp' ); // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date
+
+		$since = null;
+		if ( 'day' === $filter ) {
+			$since = gmdate( 'Y-m-d 00:00:00', $now );
+		} elseif ( 'week' === $filter ) {
+			$since = gmdate( 'Y-m-d 00:00:00', strtotime( 'monday this week', $now ) );
+		} elseif ( 'month' === $filter ) {
+			$since = gmdate( 'Y-m-01 00:00:00', $now );
+		}
+
+		if ( $since ) {
+			$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->prepare( 'SELECT run_at, trigger_type, sent_count, failed_count FROM %i WHERE broadcast_id = %d AND run_at >= %s ORDER BY run_at DESC LIMIT 200', $table, $broadcast_id, $since )
+			);
+		} else {
+			$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->prepare( 'SELECT run_at, trigger_type, sent_count, failed_count FROM %i WHERE broadcast_id = %d ORDER BY run_at DESC LIMIT 200', $table, $broadcast_id )
+			);
+		}
+
+		wp_send_json_success( $rows );
+	}
+
+	private function ajax_test_broadcast_connection() {
+		global $wpdb;
+		$token           = sanitize_text_field( wp_unslash( $_POST['access_token']    ?? '' ) );
+		$phone_number_id = sanitize_text_field( wp_unslash( $_POST['phone_number_id'] ?? '' ) );
+		$broadcast_id    = absint( $_POST['broadcast_id'] ?? 0 );
+
+		// A masked token means "unchanged" — pull the real, saved one for the test.
+		if ( '' !== $token && false !== strpos( $token, '*' ) && $broadcast_id ) {
+			$token = (string) $wpdb->get_var( $wpdb->prepare( 'SELECT access_token FROM %i WHERE id = %d', $wpdb->prefix . 'capf_broadcasts', $broadcast_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		}
+
+		// Fall back to the plugin's global Settings connection if this broadcast uses it.
+		if ( '' === $token || '' === $phone_number_id ) {
+			$settings        = (array) get_option( 'capf_settings', array() );
+			$token           = $token ?: sanitize_text_field( $settings['access_token']    ?? '' );
+			$phone_number_id = $phone_number_id ?: sanitize_text_field( $settings['phone_number_id'] ?? '' );
+		}
+
+		$result = CAPF_WhatsApp_API::test_connection_with( $token, $phone_number_id );
+
+		if ( $result['success'] ) {
+			wp_send_json_success( array( 'message' => $result['message'] ) );
+		} else {
+			wp_send_json_error( array( 'message' => $result['message'] ) );
+		}
+	}
+}

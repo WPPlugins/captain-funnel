@@ -1,0 +1,88 @@
+<?php
+/**
+ * Plugin loader — wires up all classes, boots Integration Registry.
+ *
+ * @package captain-funnel
+ * @license     GPL-2.0-or-later https://www.gnu.org/licenses/gpl-2.0.html
+ * @copyright   Copyright (C) 2024 devangvachheta
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Class CAPF_Loader
+ */
+class CAPF_Loader {
+
+	/**
+	 * Bootstrap the plugin.
+	 */
+	public function run() {
+		$this->load_core_classes();
+		$this->boot_registry();
+
+		// Fix: the "Require phone at checkout" toggle (Settings → require_phone)
+		// was saved and read but never actually applied to the checkout form.
+		add_filter( 'woocommerce_billing_fields', array( $this, 'maybe_require_phone' ) );
+
+		if ( is_admin() ) {
+			$this->init_admin();
+		}
+	}
+
+	/**
+	 * Require all core class files.
+	 */
+	private function load_core_classes() {
+		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-logger.php';
+		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-whatsapp-api.php';
+		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-funnel-runner.php';
+		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-broadcast-runner.php';
+		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-integration-base.php';
+		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-integration-registry.php';
+	}
+
+	/**
+	 * Boot the integration registry — discovers available plugins,
+	 * registers hooks only for active + enabled integrations.
+	 */
+	private function boot_registry() {
+		$registry = CAPF_Integration_Registry::instance();
+		$registry->init();
+
+		// Boot funnel runner (listens to capf_trigger_fired action).
+		$funnel_runner = new CAPF_Funnel_Runner();
+		$funnel_runner->init();
+
+		// Boot bulk broadcast runner (rides the same hourly cron tick).
+		CAPF_Broadcast_Runner::init();
+	}
+
+	/**
+	 * Init admin panel.
+	 */
+	private function init_admin() {
+		require_once CAPF_PLUGIN_DIR . 'admin/class-capf-admin.php';
+		$admin = new CAPF_Admin();
+		$admin->init();
+	}
+
+	/**
+	 * Make billing phone required at checkout if admin has enabled it.
+	 *
+	 * @param array $fields WooCommerce billing fields.
+	 * @return array
+	 */
+	public function maybe_require_phone( array $fields ): array {
+		$settings = (array) get_option( 'capf_settings', array() );
+		if ( ! empty( $settings['require_phone'] ) ) {
+			$fields['billing_phone']['required']    = true;
+			$fields['billing_phone']['label']       = esc_html__( 'Phone Number', 'captain-funnel' );
+			$fields['billing_phone']['placeholder'] = esc_html__( 'e.g. 919876543210 (with country code)', 'captain-funnel' );
+			$fields['billing_phone']['class'][]     = 'capf-required-phone';
+		}
+		return $fields;
+	}
+}
