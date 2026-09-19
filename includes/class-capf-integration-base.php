@@ -74,6 +74,11 @@ abstract class CAPF_Integration_Base {
 	/**
 	 * Check if the required plugin is active.
 	 *
+	 * get_plugin_file() may return several candidate paths separated by "|"
+	 * for plugins that ship as separate free/pro builds under different
+	 * folder names (e.g. wpforms-lite/wpforms.php vs wpforms/wpforms.php).
+	 * The integration is considered available if any one of them is active.
+	 *
 	 * @return bool
 	 */
 	public function is_available(): bool {
@@ -84,6 +89,24 @@ abstract class CAPF_Integration_Base {
 			return true;
 		}
 
+		$candidates = array_filter( array_map( 'trim', explode( '|', $plugin_file ) ) );
+
+		foreach ( $candidates as $candidate ) {
+			if ( $this->is_single_plugin_active( $candidate ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Check whether one specific plugin file is active.
+	 *
+	 * @param string $plugin_file Relative plugin file, e.g. 'wpforms/wpforms.php'.
+	 * @return bool
+	 */
+	private function is_single_plugin_active( string $plugin_file ): bool {
 		// Primary check: use is_plugin_active() if available (always works in admin).
 		if ( function_exists( 'is_plugin_active' ) ) {
 			return is_plugin_active( $plugin_file );

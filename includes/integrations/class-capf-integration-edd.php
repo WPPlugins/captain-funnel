@@ -17,7 +17,7 @@ class CAPF_Integration_EDD extends CAPF_Integration_Base {
 	public function get_slug(): string     { return 'edd'; }
 	public function get_label(): string    { return 'Easy Digital Downloads'; }
 	public function get_category(): string { return 'E-commerce'; }
-	public function get_plugin_file(): string { return 'easy-digital-downloads/easy-digital-downloads.php'; }
+	public function get_plugin_file(): string { return 'easy-digital-downloads/easy-digital-downloads.php|easy-digital-downloads-pro/easy-digital-downloads.php'; }
 
 	public function get_triggers(): array {
 		$vars = array(

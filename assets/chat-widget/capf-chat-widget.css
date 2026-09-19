@@ -1,0 +1,184 @@
+/**
+ * Captain Funnel — Floating Chat Widget (front-end only)
+ * Colors, size and position come in as CSS variables set inline per-site
+ * by class-capf-chat-widget.php, so this file stays purely structural.
+ *
+ * Every rule below is scoped under .capf-chat-widget (a 2-class-deep chain
+ * at minimum: ".capf-chat-widget .capf-cw-x") and key layout/visual
+ * properties carry !important. Themes routinely style bare element
+ * selectors (button, a, svg, ul li) or reset box-sizing globally, and a
+ * single-class selector like ".capf-cw-button" alone loses that fight on
+ * specificity. Scoping every rule under the root class — and resetting the
+ * properties themes most commonly touch — keeps the widget looking the
+ * same regardless of the active theme.
+ */
+
+/* ── Reset — stop the theme's global styles leaking in ─────────────────── */
+.capf-chat-widget,
+.capf-chat-widget * {
+	box-sizing: border-box !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	text-align: left !important;
+	list-style: none !important;
+	letter-spacing: normal !important;
+	text-transform: none !important;
+	line-height: 1.4 !important;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+.capf-chat-widget {
+	position: fixed !important;
+	bottom: var(--capf-cw-bottom, 20px) !important;
+	z-index: 2147483000 !important; /* stays above virtually anything a theme can throw at it */
+}
+
+.capf-chat-widget.capf-cw-right { right: var(--capf-cw-right, 20px) !important; left: auto !important; }
+.capf-chat-widget.capf-cw-left  { left:  var(--capf-cw-left, 20px)  !important; right: auto !important; }
+
+.capf-chat-widget .capf-cw-button {
+	position: relative !important;
+	width: var(--capf-cw-size, 60px) !important;
+	height: var(--capf-cw-size, 60px) !important;
+	border-radius: var(--capf-cw-radius, 50%) !important;
+	background: var(--capf-cw-bg, #25D366) !important;
+	color: var(--capf-cw-fg, #ffffff) !important;
+	border: none !important;
+	cursor: pointer !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+	transition: transform 0.15s ease !important;
+	appearance: none !important;
+	-webkit-appearance: none !important;
+}
+
+.capf-chat-widget .capf-cw-button:hover { transform: scale(1.05) !important; }
+
+.capf-chat-widget .capf-cw-icon {
+	width: 55% !important;
+	height: 55% !important;
+	object-fit: contain !important;
+	display: block !important;
+}
+
+/* Animations */
+.capf-chat-widget.capf-cw-anim-pulse .capf-cw-button::before {
+	content: "" !important;
+	position: absolute !important;
+	inset: 0 !important;
+	border-radius: inherit !important;
+	background: var(--capf-cw-bg, #25D366) !important;
+	animation: capf-cw-pulse 2s ease-out infinite !important;
+	z-index: -1 !important;
+}
+@keyframes capf-cw-pulse {
+	0%   { opacity: 0.6; transform: scale(1); }
+	100% { opacity: 0;   transform: scale(1.6); }
+}
+
+.capf-chat-widget.capf-cw-anim-bounce .capf-cw-button { animation: capf-cw-bounce 1.8s ease-in-out infinite !important; }
+@keyframes capf-cw-bounce {
+	0%, 100% { transform: translateY(0); }
+	50%      { transform: translateY(-6px); }
+}
+
+/* Popup card */
+.capf-chat-widget .capf-cw-popup {
+	position: absolute !important;
+	bottom: calc(var(--capf-cw-size, 60px) + 16px) !important;
+	width: 300px !important;
+	max-width: calc(100vw - 32px) !important;
+	background: #fff !important;
+	border-radius: 14px !important;
+	box-shadow: 0 10px 34px rgba(0, 0, 0, 0.18) !important;
+	overflow: hidden !important;
+	animation: capf-cw-pop-in 0.18s ease-out !important;
+}
+.capf-chat-widget.capf-cw-right .capf-cw-popup { right: 0 !important; left: auto !important; }
+.capf-chat-widget.capf-cw-left  .capf-cw-popup { left: 0 !important; right: auto !important; }
+
+@keyframes capf-cw-pop-in {
+	from { opacity: 0; transform: translateY(8px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+.capf-chat-widget .capf-cw-popup-header {
+	background: var(--capf-cw-bg, #25D366) !important;
+	color: var(--capf-cw-fg, #ffffff) !important;
+	padding: 16px 40px 16px 16px !important;
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 4px !important;
+	position: relative !important;
+}
+
+/* "plain" popup style — light header instead of the accent color block. */
+.capf-chat-widget .capf-cw-popup-style-plain .capf-cw-popup-header {
+	background: #f7f9fa !important;
+	color: #111827 !important;
+	border-bottom: 1px solid #eceff1 !important;
+}
+.capf-chat-widget .capf-cw-popup-style-plain .capf-cw-popup-close { color: #6b7280 !important; }
+.capf-chat-widget .capf-cw-popup-title    { font-size: 15px !important; font-weight: 700 !important; display: block !important; }
+.capf-chat-widget .capf-cw-popup-subtitle { font-size: 12.5px !important; opacity: 0.9 !important; display: block !important; }
+
+.capf-chat-widget .capf-cw-popup-close {
+	position: absolute !important;
+	top: 8px !important;
+	right: 10px !important;
+	background: transparent !important;
+	border: none !important;
+	color: var(--capf-cw-fg, #ffffff) !important;
+	font-size: 20px !important;
+	line-height: 1 !important;
+	cursor: pointer !important;
+	opacity: 0.85 !important;
+}
+
+.capf-chat-widget .capf-cw-agents {
+	max-height: 260px !important;
+	overflow-y: auto !important;
+	padding: 8px !important;
+}
+
+.capf-chat-widget .capf-cw-agent {
+	display: flex !important;
+	align-items: center !important;
+	gap: 10px !important;
+	padding: 8px !important;
+	border-radius: 10px !important;
+	text-decoration: none !important;
+	color: #1f2937 !important;
+}
+.capf-chat-widget .capf-cw-agent:hover { background: #f3f4f6 !important; }
+
+.capf-chat-widget .capf-cw-agent-photo {
+	width: 40px !important;
+	height: 40px !important;
+	border-radius: 50% !important;
+	object-fit: cover !important;
+	flex-shrink: 0 !important;
+	display: flex !important;
+}
+.capf-chat-widget .capf-cw-agent-photo-fallback {
+	align-items: center !important;
+	justify-content: center !important;
+	background: var(--capf-cw-bg, #25D366) !important;
+	color: var(--capf-cw-fg, #ffffff) !important;
+	font-weight: 600 !important;
+}
+
+.capf-chat-widget .capf-cw-agent-info { display: flex !important; flex-direction: column !important; overflow: hidden !important; }
+.capf-chat-widget .capf-cw-agent-name { font-size: 13.5px !important; font-weight: 600 !important; white-space: nowrap !important; text-overflow: ellipsis !important; overflow: hidden !important; display: block !important; }
+.capf-chat-widget .capf-cw-agent-dept { font-size: 11.5px !important; color: #6b7280 !important; display: block !important; }
+
+/* Device visibility fallback (belt-and-braces alongside the server-side check). */
+@media (max-width: 782px) {
+	.capf-chat-widget.capf-cw-device-desktop { display: none !important; }
+}
+@media (min-width: 783px) {
+	.capf-chat-widget.capf-cw-device-mobile { display: none !important; }
+}

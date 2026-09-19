@@ -22,6 +22,7 @@ class CAPF_Loader {
 	public function run() {
 		$this->load_core_classes();
 		$this->boot_registry();
+		$this->boot_chat_widget();
 
 		// Fix: the "Require phone at checkout" toggle (Settings → require_phone)
 		// was saved and read but never actually applied to the checkout form.
@@ -58,6 +59,17 @@ class CAPF_Loader {
 
 		// Boot bulk broadcast runner (rides the same hourly cron tick).
 		CAPF_Broadcast_Runner::init();
+	}
+
+	/**
+	 * Boot the floating WhatsApp chat widget — the plugin's only front-end
+	 * output. Runs on both admin and front-end requests since the widget
+	 * itself only ever renders on the front-end (its own checks handle that).
+	 */
+	private function boot_chat_widget() {
+		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-chat-widget.php';
+		$chat_widget = new CAPF_Chat_Widget();
+		$chat_widget->init();
 	}
 
 	/**

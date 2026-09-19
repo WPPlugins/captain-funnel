@@ -269,12 +269,16 @@ class CAPF_WhatsApp_API {
 			$parameters = array();
 			foreach ( $raw_parts as $part ) {
 				$part = trim( $part );
-				if ( '' !== $part ) {
-					$parameters[] = array(
-						'type' => 'text',
-						'text' => $part,
-					);
-				}
+				// Keep the position even when a variable resolved empty —
+				// dropping it here shifts every parameter after it out of
+				// place and causes Meta's "(#132000) Number of parameters
+				// does not match the expected number of params" error.
+				// WhatsApp also rejects a literal empty string, so fall
+				// back to a single space rather than omitting the entry.
+				$parameters[] = array(
+					'type' => 'text',
+					'text' => ( '' !== $part ) ? $part : ' ',
+				);
 			}
 			if ( ! empty( $parameters ) ) {
 				$template_payload['components'] = array(
@@ -481,12 +485,14 @@ Update it here:
 			$parameters = array();
 			foreach ( $raw_parts as $part ) {
 				$part = trim( $part );
-				if ( '' !== $part ) {
-					$parameters[] = array(
-						'type' => 'text',
-						'text' => $part,
-					);
-				}
+				// Same fix as send_template_message_with_settings() — keep
+				// the position instead of dropping empty variables, which
+				// otherwise shifts later parameters and triggers Meta's
+				// #132000 "Number of parameters does not match" error.
+				$parameters[] = array(
+					'type' => 'text',
+					'text' => ( '' !== $part ) ? $part : ' ',
+				);
 			}
 			if ( ! empty( $parameters ) ) {
 				$template_payload['components'] = array(

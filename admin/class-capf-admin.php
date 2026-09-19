@@ -140,9 +140,12 @@ class CAPF_Admin {
 			case 'remove_broadcast_contact':  $this->ajax_remove_broadcast_contact();  break;
 			case 'clear_broadcast_contacts':  $this->ajax_clear_broadcast_contacts();  break;
 			case 'resend_broadcast':          $this->ajax_resend_broadcast();          break;
+			case 'resend_failed_broadcast':   $this->ajax_resend_failed_broadcast();   break;
 			case 'send_broadcast_batch':      $this->ajax_send_broadcast_batch();      break;
 			case 'get_broadcast_runs':        $this->ajax_get_broadcast_runs();        break;
 			case 'test_broadcast_connection': $this->ajax_test_broadcast_connection(); break;
+			case 'get_chat_widget_settings':  $this->ajax_get_chat_widget_settings();  break;
+			case 'save_chat_widget_settings': $this->ajax_save_chat_widget_settings(); break;
 			default:
 				wp_send_json_error( array( 'message' => esc_html__( 'Unknown request type.', 'captain-funnel' ) ) );
 		}
@@ -463,6 +466,27 @@ class CAPF_Admin {
 		$query_args = array_merge( array( $table ), $args, array( $per_page, $offset ) );
 		$logs       = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i {$where} ORDER BY created_at DESC LIMIT %d OFFSET %d", $query_args ) );
 		// phpcs:enable
+
+		// Resolve each log's integration_slug/trigger_key into a human label
+		// (e.g. "WooCommerce", "Fluent Forms") so the UI can show which
+		// plugin/source fired the message — useful once multiple triggers
+		// are active and an admin needs to tell them apart at a glance.
+		$registry = CAPF_Integration_Registry::instance();
+		$label_cache = array();
+		foreach ( (array) $logs as $log ) {
+			$slug = $log->integration_slug ?? '';
+			if ( '' === $slug ) {
+				$log->source_label = __( 'Unknown', 'captain-funnel' );
+				continue;
+			}
+			if ( ! isset( $label_cache[ $slug ] ) ) {
+				$integration = $registry->get( $slug );
+				$label_cache[ $slug ] = $integration
+					? $integration->get_label()
+					: ucwords( str_replace( array( '-', '_' ), ' ', $slug ) );
+			}
+			$log->source_label = $label_cache[ $slug ];
+		}
 
 		wp_send_json_success( array(
 			'logs'  => $logs ?: array(),
@@ -1004,6 +1028,39 @@ class CAPF_Admin {
 	}
 
 	/**
+	 * Reset only the FAILED contacts of a broadcast back to 'pending' so
+	 * the next Send Now / cron tick retries just those — successfully
+	 * delivered contacts are left untouched, unlike "Resend to All".
+	 */
+	private function ajax_resend_failed_broadcast() {
+		global $wpdb;
+		$broadcast_id = absint( $_POST['broadcast_id'] ?? 0 );
+
+		if ( ! $broadcast_id ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid broadcast.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$c_table = $wpdb->prefix . 'capf_broadcast_contacts';
+		$b_table = $wpdb->prefix . 'capf_broadcasts';
+
+		$failed_before = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE broadcast_id = %d AND status = %s', $c_table, $broadcast_id, 'failed' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET status = %s, response = %s, sent_at = NULL WHERE broadcast_id = %d AND status = %s', $c_table, 'pending', '', $broadcast_id, 'failed' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET failed_count = 0, status = %s WHERE id = %d', $b_table, 'sending', $broadcast_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		$fresh = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $b_table, $broadcast_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		wp_send_json_success( array(
+			'requeued' => $failed_before,
+			'sent'     => (int) $fresh->sent_count,
+			'failed'   => 0,
+			'total'    => (int) $fresh->total_count,
+			'status'   => $fresh->status,
+		) );
+	}
+
+	/**
 	 * Reset a completed broadcast so it can be sent again — puts every
 	 * contact back to 'pending' and zeroes sent/failed counts, without
 	 * touching the contact list itself. Used by the "Resend to All"
@@ -1086,11 +1143,11 @@ class CAPF_Admin {
 
 		if ( $since ) {
 			$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-				$wpdb->prepare( 'SELECT run_at, trigger_type, sent_count, failed_count FROM %i WHERE broadcast_id = %d AND run_at >= %s ORDER BY run_at DESC LIMIT 200', $table, $broadcast_id, $since )
+				$wpdb->prepare( 'SELECT id, run_at, trigger_type, sent_count, failed_count FROM %i WHERE broadcast_id = %d AND run_at >= %s ORDER BY run_at DESC LIMIT 200', $table, $broadcast_id, $since )
 			);
 		} else {
 			$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-				$wpdb->prepare( 'SELECT run_at, trigger_type, sent_count, failed_count FROM %i WHERE broadcast_id = %d ORDER BY run_at DESC LIMIT 200', $table, $broadcast_id )
+				$wpdb->prepare( 'SELECT id, run_at, trigger_type, sent_count, failed_count FROM %i WHERE broadcast_id = %d ORDER BY run_at DESC LIMIT 200', $table, $broadcast_id )
 			);
 		}
 
@@ -1122,5 +1179,36 @@ class CAPF_Admin {
 		} else {
 			wp_send_json_error( array( 'message' => $result['message'] ) );
 		}
+	}
+
+	// ── Chat Widget ───────────────────────────────────────────────────────────
+
+	private function ajax_get_chat_widget_settings() {
+		$settings = CAPF_Chat_Widget::get_settings();
+
+		// WooCommerce-only visibility scope (specific products/categories) should
+		// only be offered when WooCommerce is actually active.
+		$registry           = CAPF_Integration_Registry::instance();
+		$woocommerce         = $registry->get( 'woocommerce' );
+		$settings['woocommerce_active'] = $woocommerce ? $woocommerce->is_available() : false;
+
+		// Give the React UI a simple page picker to build the include/exclude list from.
+		$pages = get_pages( array( 'sort_column' => 'post_title', 'number' => 200 ) );
+		$settings['available_pages'] = $pages ? wp_list_pluck( $pages, 'post_title', 'ID' ) : array();
+
+		wp_send_json_success( $settings );
+	}
+
+	private function ajax_save_chat_widget_settings() {
+		$raw      = isset( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : '{}'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$incoming = json_decode( $raw, true );
+
+		if ( ! is_array( $incoming ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid settings data.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		update_option( 'capf_chat_widget_settings', CAPF_Chat_Widget::sanitize_settings( $incoming ) );
+		wp_send_json_success( array( 'message' => esc_html__( 'Chat widget settings saved successfully.', 'captain-funnel' ) ) );
 	}
 }

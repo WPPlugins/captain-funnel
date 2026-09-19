@@ -19,7 +19,7 @@ class CAPF_Integration_WPForms extends CAPF_Integration_Base {
 	public function get_slug(): string     { return 'wpforms'; }
 	public function get_label(): string    { return 'WPForms'; }
 	public function get_category(): string { return 'Form Submissions'; }
-	public function get_plugin_file(): string { return 'wpforms-lite/wpforms.php'; }
+	public function get_plugin_file(): string { return 'wpforms-lite/wpforms.php|wpforms/wpforms.php'; }
 
 	public function get_triggers(): array {
 		return array(

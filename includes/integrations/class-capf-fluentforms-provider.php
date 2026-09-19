@@ -36,6 +36,7 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 		);
 
 		$this->description = __( 'Send an automatic WhatsApp message when this form is submitted.', 'captain-funnel' );
+		$this->logo         = CAPF_PLUGIN_URL . 'assets/svg/logo/capf-logo-t.svg';
 		$this->registerAdminHooks();
 	}
 
@@ -143,6 +144,21 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 			),
 			'integration_title' => $this->title,
 		);
+	}
+
+	/**
+	 * Fluent Forms' IntegrationManagerController requires this for providers
+	 * that offer a dynamic list of remote merge/list fields (e.g. a
+	 * Mailchimp list's custom fields). Captain Funnel has no such remote
+	 * list — templates are managed entirely in WA Funnel → Integrations —
+	 * so this is a no-op that returns nothing to merge.
+	 *
+	 * @param array $list   Existing merge fields, if any.
+	 * @param mixed $listId Remote list/resource ID, if applicable.
+	 * @param mixed $formId Fluent Forms form ID.
+	 */
+	public function getMergeFields( $list = array(), $listId = null, $formId = null ) {
+		return array();
 	}
 
 	public function notify( $feed, $formData, $entry, $form ) {

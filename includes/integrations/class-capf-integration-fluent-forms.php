@@ -16,6 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class CAPF_Integration_FluentForms extends CAPF_Integration_Base {
 
+	/** @var mixed Captured Fluent Forms Application container, used when we build the provider on init. */
+	private $ff_app = null;
+
 	public function get_slug(): string     { return 'fluent_forms'; }
 	public function get_label(): string    { return 'Fluent Forms'; }
 	public function get_category(): string { return 'Form Submissions'; }
@@ -46,25 +49,61 @@ class CAPF_Integration_FluentForms extends CAPF_Integration_Base {
 		// own Settings → Integrations tab and pick a template there, instead
 		// of a single site-wide hook firing for every form.
 		//
-		// Bootstrapped on fluentform_loaded (Fluent Forms' own "I'm fully
-		// initialized" hook) rather than here directly, so this never runs
-		// before Fluent Forms' own classes exist regardless of plugin load
-		// order.
-		add_action( 'fluentform_loaded', array( $this, 'bootstrap_provider' ) );
+		// Only ONE hook name is registered — never both. Fluent Forms fires
+		// 'fluentform_loaded' via do_action_deprecated(), which only emits
+		// its "deprecated hook" notice when something is actually listening
+		// on that old name; hooking it unconditionally (even as a "just in
+		// case" fallback) is what was causing that notice. FLUENTFORM_VERSION
+		// is already defined by the time 'plugins_loaded' callbacks run (all
+		// active plugins' main files are included before that action fires),
+		// so this reliably picks the right name for the installed version.
+		$hook = ( defined( 'FLUENTFORM_VERSION' ) && version_compare( FLUENTFORM_VERSION, '4.3.22', '<' ) )
+			? 'fluentform_loaded'
+			: 'fluentform/loaded';
+
+		add_action( $hook, array( $this, 'capture_fluentform_app' ) );
 	}
 
 	/**
-	 * Register our Fluent Forms Integration Feed provider. Runs on
-	 * fluentform_loaded, so Fluent Forms' own classes are guaranteed to
-	 * already exist.
+	 * Fluent Forms fires its "loaded" hook during the plugins_loaded stage —
+	 * before WordPress' own 'init' hook, which is too early to safely call
+	 * translation functions (WP 6.7+ logs a notice for that). So this only
+	 * stashes the Application container; the provider itself — whose
+	 * constructor pulls in __() strings — is built on 'init' instead, once
+	 * translations are actually loaded.
 	 *
 	 * @param mixed $app Fluent Forms' Application container, if passed by the hook.
 	 */
-	public function bootstrap_provider( $app = null ): void {
+	public function capture_fluentform_app( $app = null ): void {
+		if ( ! $app && function_exists( 'wpFluentForm' ) ) {
+			$app = wpFluentForm();
+		}
+		$this->ff_app = $app;
+
+		if ( did_action( 'init' ) ) {
+			// 'init' already fired (Fluent Forms loaded unusually late) — build now.
+			$this->bootstrap_provider();
+		} else {
+			add_action( 'init', array( $this, 'bootstrap_provider' ), 20 );
+		}
+	}
+
+	/**
+	 * Register our Fluent Forms Integration Feed provider. Runs on 'init',
+	 * so both Fluent Forms' own classes and WordPress' translations are
+	 * guaranteed to already be ready.
+	 */
+	public function bootstrap_provider(): void {
+		static $bootstrapped = false;
+		if ( $bootstrapped ) {
+			return;
+		}
+
 		if ( ! class_exists( '\FluentForm\App\Services\Integrations\IntegrationManager' ) ) {
 			return;
 		}
 
+		$app = $this->ff_app;
 		if ( ! $app && function_exists( 'wpFluentForm' ) ) {
 			$app = wpFluentForm();
 		}
@@ -77,6 +116,7 @@ class CAPF_Integration_FluentForms extends CAPF_Integration_Base {
 
 		if ( class_exists( 'CAPF_FluentForms_Provider' ) ) {
 			new CAPF_FluentForms_Provider( $app );
+			$bootstrapped = true;
 		}
 	}
 
