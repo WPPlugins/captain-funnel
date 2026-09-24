@@ -58,7 +58,7 @@ class CAPF_Integration_MemberPress extends CAPF_Integration_Base {
 		);
 
 		if ( empty( $phone ) ) {
-			$this->notify_admin( sprintf( /* translators: 1: membership name, 2: transaction status */ __( 'MemberPress: %1\$s — %2\$s', 'captain-funnel' ), $trigger_key, $user->user_email ) );
+			$this->notify_admin( sprintf( /* translators: 1: membership name, 2: transaction status */ __( 'MemberPress: %1\$s - %2\$s', 'captain-funnel' ), $trigger_key, $user->user_email ) );
 			return;
 		}
 		$this->fire_trigger( $trigger_key, $phone, $vars, $user->ID );

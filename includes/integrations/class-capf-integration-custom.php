@@ -16,7 +16,7 @@ class CAPF_Integration_Custom extends CAPF_Integration_Base {
 	public function get_slug(): string     { return 'custom'; }
 	public function get_label(): string    { return 'Custom Automation'; }
 	public function get_category(): string { return 'Custom Automation'; }
-	public function get_plugin_file(): string { return ''; } // Always active — WordPress core.
+	public function get_plugin_file(): string { return ''; } // Always active - WordPress core.
 
 	public function get_triggers(): array {
 		return array(
@@ -142,7 +142,7 @@ class CAPF_Integration_Custom extends CAPF_Integration_Base {
 		}
 		$this->notify_admin( sprintf(
 			/* translators: %1$s: username, %2$s: old role, %3$s: new role */
-			__( 'User role changed: %1$s — %2$s → %3$s', 'captain-funnel' ),
+			__( 'User role changed: %1$s - %2$s → %3$s', 'captain-funnel' ),
 			$user->display_name,
 			implode( ', ', $old_roles ),
 			$new_role

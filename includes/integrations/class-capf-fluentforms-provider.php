@@ -55,9 +55,9 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 		return array(
 			'logo'             => $this->logo,
 			'menu_title'       => __( 'WhatsApp (Captain Funnel) Settings', 'captain-funnel' ),
-			'menu_description' => __( 'WhatsApp is connected once, site-wide, in WA Funnel → Settings — there is nothing to configure here.', 'captain-funnel' ),
+			'menu_description' => __( 'WhatsApp is connected once, site-wide, in WA Funnel → Settings - there is nothing to configure here.', 'captain-funnel' ),
 			'valid_message'    => __( 'Connected via WA Funnel → Settings.', 'captain-funnel' ),
-			'invalid_message'  => __( 'Not connected yet — go to WA Funnel → Settings first.', 'captain-funnel' ),
+			'invalid_message'  => __( 'Not connected yet - go to WA Funnel → Settings first.', 'captain-funnel' ),
 			'save_button_text' => __( 'Save Settings', 'captain-funnel' ),
 			'fields'           => array(),
 			'hide_on_valid'    => false,

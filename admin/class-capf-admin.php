@@ -150,7 +150,7 @@ class CAPF_Admin {
 				wp_send_json_error( array( 'message' => esc_html__( 'Unknown request type.', 'captain-funnel' ) ) );
 		}
 
-		wp_die(); // Single wp_die() at the end — no duplicates in private methods.
+		wp_die(); // Single wp_die() at the end - no duplicates in private methods.
 	}
 
 	// ── Stats ─────────────────────────────────────────────────────────────────

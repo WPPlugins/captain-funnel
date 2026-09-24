@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, automation, notifications, whatsapp cloud api
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ Captain Funnel is built for store owners, WooCommerce sellers, course creators, 
 
 <strong>This plugin is a free, open source tool. Every feature described on this page is fully available with no paywalls, upsells, or locked functionality.</strong>
 
-[YouTube Tutorials](https://www.youtube.com/@captaininfotech) | [Facebook Community](https://www.facebook.com/people/Captain-InfoTech/61590753579945/) | [Free Support](https://wordpress.org/support/plugin/captain-funnel/)
+[YouTube Tutorials](https://www.youtube.com/@captaininfokit) | [Facebook Community](https://www.facebook.com/captaininfokit/) | [Free Support](https://wordpress.org/support/plugin/captain-funnel/)
 
 <strong>💬 Automated WooCommerce Order Notifications</strong>
 
@@ -42,7 +42,7 @@ Captain Funnel connects with a large range of WordPress plugins across several c
 
 <strong>E‑commerce:</strong> WooCommerce, Easy Digital Downloads
 
-<strong>Form Builders:</strong> Elementor Forms, WPForms, Contact Form 7, Gravity Forms, Fluent Forms
+<strong>Form Builders:</strong> Elementor Forms, WPForms, Contact Form 7, Gravity Forms, Fluent Forms, Ninja Forms, Formidable Forms, Forminator
 
 <strong>Learning Management Systems:</strong> LearnDash, Tutor LMS, LifterLMS
 
@@ -95,10 +95,10 @@ Add a floating WhatsApp chat button to your site's front-end with a guided setup
 * Membership sites using MemberPress, Paid Memberships Pro, or Restrict Content Pro
 * Businesses using Amelia, Bookly, or MotoPress Booking for appointments and bookings
 * Agencies and marketers running WhatsApp broadcast campaigns for clients
-* Any WordPress site collecting leads through Elementor Forms, WPForms, Contact Form 7, Gravity Forms, or Fluent Forms
+* Any WordPress site collecting leads through Elementor Forms, WPForms, Contact Form 7, Gravity Forms, Fluent Forms, Ninja Forms, Formidable Forms, or Forminator
 * Any website wanting a floating WhatsApp chat button so visitors can message the business directly
 
-With automated order notifications, bulk broadcasts, multi step funnels, dynamic message templates, wide integration support, detailed logs, and a fully accessible dark and light mode dashboard, <strong>Captain Funnel</strong> gives you everything you need to run reliable WhatsApp communication for your WordPress or WooCommerce website using Meta's own official API.
+With automated order notifications, bulk broadcasts, multi step funnels, dynamic message templates, wide integration support, a floating WhatsApp chat widget, detailed logs, and a fully accessible dark and light mode dashboard, <strong>Captain Funnel</strong> gives you everything you need to run reliable WhatsApp communication for your WordPress or WooCommerce website using Meta's own official API.
 
 == How It Works ==
 
@@ -114,8 +114,8 @@ With automated order notifications, bulk broadcasts, multi step funnels, dynamic
 * 📢 <strong>Bulk WhatsApp Broadcasts</strong> : Send campaigns to large contact lists immediately, on a schedule, or on a monthly recurrence
 * 🔁 <strong>Funnels</strong> : Multi step WhatsApp automation sequences with per step delay support
 * 📝 <strong>Message Templates</strong> : Write custom WhatsApp messages using dynamic variables
-* 🔌 <strong>17+ Integrations</strong> : WooCommerce, Easy Digital Downloads, Elementor Forms, WPForms, Contact Form 7, Gravity Forms, Fluent Forms, LearnDash, Tutor LMS, LifterLMS, MemberPress, Paid Memberships Pro, Restrict Content Pro, Amelia, Bookly, MotoPress Booking, User Registration, and Custom Automation
-* 🟢 <strong>Floating WhatsApp Chat Widget</strong> : Customizable floating chat button for your site's front-end, with multiple agents, a greeting popup, business hours, and page/device visibility rules
+* 🔌 <strong>20+ Integrations</strong> : WooCommerce, Easy Digital Downloads, Elementor Forms, WPForms, Contact Form 7, Gravity Forms, Fluent Forms, Ninja Forms, Formidable Forms, Forminator, LearnDash, Tutor LMS, LifterLMS, MemberPress, Paid Memberships Pro, Restrict Content Pro, Amelia, Bookly, MotoPress Booking, User Registration, and Custom Automation
+* 🟢 <strong>Floating WhatsApp Chat Widget</strong> : Customizable floating chat button with 4 popup styles (Classic, Minimal Glass, Team Card, Message Card), a live preview setup wizard, multiple agents, a greeting popup, business hours, and page/device visibility rules
 * 📊 <strong>Message Logs</strong> : Track every sent, failed, and skipped WhatsApp message
 * 🌗 <strong>Dark / Light Mode</strong> : Full admin dashboard theming
 * ♿ <strong>Accessibility Focused</strong> : Dedicated accessibility pass across the entire admin interface
@@ -129,17 +129,16 @@ With automated order notifications, bulk broadcasts, multi step funnels, dynamic
 == YouTube Tutorials ==
 
 * [How to Get Your WhatsApp Cloud API Credentials](https://www.youtube.com/watch?v=zpi1CsV61rs) : Step-by-step walkthrough for creating your Meta App and getting the Access Token, Phone Number ID, and Business Account ID needed to connect Captain Funnel.
-* [Fluent Forms to WhatsApp Automation in 3 Minutes](https://youtu.be/PKXrctAwJWg?si=wbXKMqtw0sd1mZiw) : Learn how to connect Fluent Forms to WhatsApp and send automated messages when a form is submitted.
 * [Elementor Form to WhatsApp Automation in 2 Minutes](https://www.youtube.com/watch?v=oKRAqUe_keI) : Learn how to connect Elementor Forms to WhatsApp and send automated messages when a form is submitted.
 * [Contact Form 7 to WhatsApp Automation in 3 Minutes](https://www.youtube.com/watch?v=rh6UHleyRj8) : Learn how to connect Contact Form 7 to WhatsApp and send automated messages when a form is submitted.
 * [Gravity Forms to WhatsApp Automation in 2 Minutes](https://www.youtube.com/watch?v=tV7O60zjdTQ) : Learn how to connect Gravity Forms to WhatsApp and send automated messages when a form is submitted.
-* [WPForms to WhatsApp Automation in 3 Minutes](https://youtu.be/qc1_rD3BXPo) : Learn how to connect WPForms to WhatsApp and send automated messages when a form is submitted.
+* [Fluent Forms to WhatsApp Automation in 3 Minutes](https://youtu.be/PKXrctAwJWg?si=wbXKMqtw0sd1mZiw) : Learn how to connect Fluent Forms to WhatsApp and send automated messages when a form is submitted.
 
 == Supported Integrations ==
 
 <strong>E‑commerce:</strong> WooCommerce, Easy Digital Downloads
 
-<strong>Form Builders:</strong> Elementor Forms, WPForms, Contact Form 7, Gravity Forms, Fluent Forms
+<strong>Form Builders:</strong> Elementor Forms, WPForms, Contact Form 7, Gravity Forms, Fluent Forms, Ninja Forms, Formidable Forms, Forminator
 
 <strong>Learning Management Systems:</strong> LearnDash, Tutor LMS, LifterLMS
 
@@ -185,7 +184,7 @@ Use the built in <strong>Documentation</strong> section inside the plugin admin 
 * <strong>Creating a Meta Business Account</strong> : Learn how to set up a verified Meta Business Account
 * <strong>Getting WhatsApp Cloud API Access</strong> : Learn how to obtain your Phone Number ID, WhatsApp Business Account ID, and access token
 * <strong>Connecting WooCommerce</strong> : Learn how to enable and configure the WooCommerce integration
-* <strong>Connecting Form Plugins</strong> : Learn how to enable and configure Elementor Forms, WPForms, Contact Form 7, Gravity Forms, and Fluent Forms
+* <strong>Connecting Form Plugins</strong> : Learn how to enable and configure Elementor Forms, WPForms, Contact Form 7, Gravity Forms, Fluent Forms, Ninja Forms, Formidable Forms, and Forminator
 
 Prefer a video? Watch [How to Get Your WhatsApp Cloud API Credentials](https://www.youtube.com/watch?v=zpi1CsV61rs) on YouTube for the same steps shown on screen.
 
@@ -213,7 +212,7 @@ Yes. Use <strong>Funnels</strong> to build a multi step automation sequence. Eac
 
 = Which plugins does Captain Funnel integrate with? =
 
-Captain Funnel integrates with WooCommerce, Easy Digital Downloads, Elementor Forms, WPForms, Contact Form 7, Gravity Forms, Fluent Forms, LearnDash, Tutor LMS, LifterLMS, MemberPress, Paid Memberships Pro, Restrict Content Pro, Amelia, Bookly, MotoPress Booking, and User Registration, plus a Custom Automation option for your own events.
+Captain Funnel integrates with WooCommerce, Easy Digital Downloads, Elementor Forms, WPForms, Contact Form 7, Gravity Forms, Fluent Forms, Ninja Forms, Formidable Forms, Forminator, LearnDash, Tutor LMS, LifterLMS, MemberPress, Paid Memberships Pro, Restrict Content Pro, Amelia, Bookly, MotoPress Booking, and User Registration, plus a Custom Automation option for your own events.
 
 = Does this plugin store customer data? =
 
@@ -277,10 +276,25 @@ The full source code, including build tools, is included in the plugin package u
 
 == Changelog ==
 
+= 1.2.1 (24/09/2026) =
+* New: Ninja Forms : Added a new integration, sends a WhatsApp notification when any Ninja Forms form is submitted.
+* New: Formidable Forms : Added a new integration, sends a WhatsApp notification when any Formidable Forms entry is created.
+* New: Forminator : Added a new integration, sends a WhatsApp notification when any Forminator form is submitted.
+* New: WhatsApp Chat Widget : Added a 4th popup style, Message Card, with a large agent photo, chat-bubble greeting, and a bold Chat on WhatsApp button.
+* Improvement: WhatsApp Chat Widget : Setup wizard now auto-saves your progress when you move between steps, not only when you click Save Changes.
+* Improvement: WhatsApp Chat Widget : Redesigned the step navigation with a numbered, sticky progress bar that stays visible while scrolling.
+* Improvement: Dashboard : Added a Broadcasts quick action and a Watch and Learn video tutorials section.
+* Improvement: Documentation : The WhatsApp Cloud API credentials video now plays directly on the page instead of linking out.
+* Improvement: Settings : Clearer messaging when an Access Token is already saved and hidden for security.
+* Fix: WhatsApp Chat Widget : Fixed a front-end display issue with the Message Card style's Chat on WhatsApp button.
+* Fix: Copy : Removed stray em dashes from plugin and documentation text.
+
 = 1.2.0 (16/09/2026) =
 * New: WhatsApp Chat Widget : Added a new Chat Widget section for creating and customizing your WhatsApp chat button.
 * New: WhatsApp Chat Widget : Customizable floating button, greeting popup, multiple agents, business hours, and visibility rules.
 * New: WhatsApp Chat Widget : Added click tracking, Google Analytics events, and a five-step setup wizard with live preview.
+* New: WhatsApp Chat Widget : Added 4 popup style presets, Classic, Minimal Glass, Team Card, and Message Card, each with a live preview in the setup wizard.
+* New: Documentation : Added a video walkthrough for getting your WhatsApp Cloud API credentials, linked from the Documentation page and the Settings screen.
 * New: Documentation : Added a complete Contact Form 7 guide covering the Integration Editor trigger, WhatsApp tab, and phone field naming rules.
 * New: Documentation : Added video walkthroughs for Elementor Forms, Gravity Forms, and Contact Form 7 guides.
 * Improvement: Documentation : Redesigned the Documentation section with guide cards for easier navigation.

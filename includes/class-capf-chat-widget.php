@@ -63,6 +63,7 @@ class CAPF_Chat_Widget {
 			'agents'                 => array(), // [{ name, phone, department, photo }]
 
 			// Appearance.
+			'widget_style'           => 'classic', // classic | minimal-glass | team-card | message-card
 			'position'               => 'right',   // right | left
 			'button_size'            => 'medium',  // small | medium | large
 			'button_color'           => '#25D366',
@@ -144,6 +145,7 @@ class CAPF_Chat_Widget {
 		}
 
 		// Appearance.
+		$out['widget_style'] = in_array( $incoming['widget_style'] ?? '', array( 'classic', 'minimal-glass', 'team-card', 'message-card' ), true ) ? $incoming['widget_style'] : $defaults['widget_style'];
 		$out['position']    = in_array( $incoming['position'] ?? '', array( 'left', 'right' ), true ) ? $incoming['position'] : $defaults['position'];
 		$out['button_size'] = in_array( $incoming['button_size'] ?? '', array( 'small', 'medium', 'large' ), true ) ? $incoming['button_size'] : $defaults['button_size'];
 		$out['button_color'] = self::sanitize_color( $incoming['button_color'] ?? '', $defaults['button_color'] );
@@ -284,7 +286,7 @@ class CAPF_Chat_Widget {
 			$tz  = new DateTimeZone( $settings['timezone'] ?: 'UTC' );
 			$now = new DateTime( 'now', $tz );
 		} catch ( Exception $e ) {
-			return true; // Bad timezone string — fail open rather than hide the widget.
+			return true; // Bad timezone string - fail open rather than hide the widget.
 		}
 
 		$day_key = strtolower( $now->format( 'D' ) ); // mon, tue, ...
@@ -354,7 +356,7 @@ class CAPF_Chat_Widget {
 		}
 
 		if ( empty( $settings['agents'] ) ) {
-			return; // Nothing to link to — no point rendering an empty button.
+			return; // Nothing to link to - no point rendering an empty button.
 		}
 
 		$is_online = $this->is_online( $settings );
@@ -377,7 +379,7 @@ class CAPF_Chat_Widget {
 			absint( $settings['offset_y'] )
 		);
 
-		$classes = array( 'capf-chat-widget', 'capf-cw-' . $side, 'capf-cw-anim-' . $settings['animation'] );
+		$classes = array( 'capf-chat-widget', 'capf-cw-' . $side, 'capf-cw-anim-' . $settings['animation'], 'capf-cw-style-' . $settings['widget_style'] );
 		if ( ! empty( $settings['custom_css_class'] ) ) {
 			$classes[] = $settings['custom_css_class'];
 		}
@@ -391,7 +393,65 @@ class CAPF_Chat_Widget {
 			<?php if ( ! empty( $settings['popup_enabled'] ) ) : ?>
 			<div class="capf-cw-popup capf-cw-popup-style-<?php echo esc_attr( $settings['popup_style'] ); ?>" hidden>
 				<button type="button" class="capf-cw-popup-close" aria-label="<?php esc_attr_e( 'Close', 'captain-funnel' ); ?>">&times;</button>
+
+				<?php if ( 'message-card' === $settings['widget_style'] ) :
+					$primary_agent = $settings['agents'][0] ?? array();
+					$mc_message    = $is_online ? $settings['greeting_message'] : $settings['offline_message'];
+				?>
+					<div class="capf-cw-mc-header">
+						<div class="capf-cw-mc-avatar-wrap">
+							<?php if ( ! empty( $primary_agent['photo'] ) ) : ?>
+								<img src="<?php echo esc_url( $primary_agent['photo'] ); ?>" alt="" class="capf-cw-mc-avatar" />
+							<?php else : ?>
+								<span class="capf-cw-mc-avatar capf-cw-mc-avatar-fallback"><?php echo esc_html( mb_substr( $primary_agent['name'] ?? '?', 0, 1 ) ?: '?' ); ?></span>
+							<?php endif; ?>
+							<span class="capf-cw-mc-status-dot" data-online="<?php echo $is_online ? '1' : '0'; ?>"></span>
+						</div>
+						<div class="capf-cw-mc-header-text">
+							<strong class="capf-cw-mc-name"><?php echo esc_html( $primary_agent['name'] ?: $settings['popup_title'] ); ?></strong>
+							<span class="capf-cw-mc-status-text"><?php echo $is_online ? esc_html__( 'Online', 'captain-funnel' ) : esc_html__( 'Offline', 'captain-funnel' ); ?></span>
+						</div>
+					</div>
+
+					<?php if ( $is_online || 'message' === $settings['offline_behavior'] ) : ?>
+					<div class="capf-cw-mc-body">
+						<span class="capf-cw-mc-time" data-capf-mc-time></span>
+						<?php if ( $mc_message ) : ?>
+						<div class="capf-cw-mc-bubble">
+							<?php echo nl2br( esc_html( $mc_message ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- nl2br() output of an already-escaped string. ?>
+						</div>
+						<?php endif; ?>
+
+						<?php foreach ( $settings['agents'] as $index => $agent ) :
+							$wa_link = sprintf(
+								'https://wa.me/%s?text=%s',
+								rawurlencode( $agent['phone'] ),
+								rawurlencode( $settings['greeting_message'] )
+							);
+							$cta_label = $agent['name'] ? sprintf( /* translators: %s: agent name. */ __( 'Chat with %s', 'captain-funnel' ), $agent['name'] ) : __( 'Chat on WhatsApp', 'captain-funnel' );
+						?>
+							<a href="<?php echo esc_url( $wa_link ); ?>" target="_blank" rel="noopener noreferrer" class="capf-cw-mc-cta" data-agent-index="<?php echo esc_attr( $index ); ?>">
+								<?php echo self::icon_svg( 'whatsapp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed, hardcoded SVG markup, not user input. ?>
+								<span><?php echo esc_html( $cta_label ); ?></span>
+							</a>
+						<?php endforeach; ?>
+					</div>
+					<?php endif; ?>
+
+				<?php else : ?>
+
 				<div class="capf-cw-popup-header">
+					<?php if ( 'team-card' === $settings['widget_style'] && ! empty( $settings['agents'] ) ) : ?>
+					<div class="capf-cw-header-avatars" aria-hidden="true">
+						<?php foreach ( array_slice( $settings['agents'], 0, 3 ) as $agent ) : ?>
+							<?php if ( ! empty( $agent['photo'] ) ) : ?>
+								<img src="<?php echo esc_url( $agent['photo'] ); ?>" alt="" class="capf-cw-header-avatar" />
+							<?php else : ?>
+								<span class="capf-cw-header-avatar capf-cw-header-avatar-fallback"><?php echo esc_html( mb_substr( $agent['name'] ?: '?', 0, 1 ) ); ?></span>
+							<?php endif; ?>
+						<?php endforeach; ?>
+					</div>
+					<?php endif; ?>
 					<strong class="capf-cw-popup-title"><?php echo esc_html( $settings['popup_title'] ); ?></strong>
 					<span class="capf-cw-popup-subtitle"><?php echo esc_html( $is_online ? $settings['popup_subtitle'] : $settings['offline_message'] ); ?></span>
 				</div>
@@ -421,6 +481,8 @@ class CAPF_Chat_Widget {
 					<?php endforeach; ?>
 				</div>
 				<?php endif; ?>
+
+				<?php endif; // widget_style === 'message-card' ?>
 			</div>
 			<?php endif; ?>
 

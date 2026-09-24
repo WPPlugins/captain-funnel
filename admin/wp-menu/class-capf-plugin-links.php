@@ -68,13 +68,13 @@ class CAPF_Plugin_Links {
 
 		$links['capf-video-tutorials'] = sprintf(
 			'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
-			esc_url( 'https://www.youtube.com/@captaininfotech' ),
+			esc_url( 'https://www.youtube.com/@captaininfokit' ),
 			esc_html__( 'Video Tutorials', 'captain-funnel' )
 		);
 
 		$links['capf-join-community'] = sprintf(
 			'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
-			esc_url( 'https://www.facebook.com/people/Captain-InfoTech/61590753579945/' ),
+			esc_url( 'https://www.facebook.com/captaininfokit/' ),
 			esc_html__( 'Join Community', 'captain-funnel' )
 		);
 

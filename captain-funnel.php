@@ -3,7 +3,7 @@
  * Plugin Name:       Captain Funnel
  * Plugin URI:        https://wordpress.org/plugins/captain-funnel
  * Description:       Send automated WhatsApp messages to customers for WooCommerce orders and form submissions via the official Meta WhatsApp Cloud API.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            devangvachheta
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'CAPF_VERSION', '1.2.0' );
+define( 'CAPF_VERSION', '1.2.1' );
 define( 'CAPF_PLUGIN_FILE', __FILE__ );
 define( 'CAPF_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CAPF_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -101,13 +101,7 @@ function capf_upgrade_notices_admin_notice() {
 		return;
 	}
 
-	$notices = array(
-		'elementor_v110' => array(
-			'title' => __( 'Captain Funnel — Elementor Forms changed in 1.1.0', 'captain-funnel' ),
-			'body'  => __( 'Elementor Forms now connects per form instead of site-wide. Your forms will stop sending WhatsApp messages until you add the new "WhatsApp (Captain Funnel)" action to each form you want connected — from that form\'s "Actions After Submit" panel in the Elementor editor.', 'captain-funnel' ),
-			'link'  => admin_url( 'admin.php?page=capf-dashboard#/docs/forms?step=elementor' ),
-		),
-	);
+	$notices = array();
 
 	foreach ( $notices as $key => $notice ) {
 		// Handle a dismiss click for this specific notice.
@@ -149,15 +143,11 @@ function capf_upgrade_notices_admin_notice() {
  * @param string $old_version The site's previous capf_db_version.
  */
 function capf_flag_upgrade_notices( string $old_version ): void {
-	// Elementor Forms went from a site-wide hook to a native per-form
-	// action in 1.1.0 — only relevant to sites that had it enabled.
-	if ( version_compare( $old_version, '1.1.0', '<' ) && version_compare( CAPF_VERSION, '1.1.0', '>=' ) ) {
-		$settings = (array) get_option( 'capf_settings', array() );
-		$enabled  = (array) ( $settings['enabled_integrations'] ?? array() );
-		if ( in_array( 'elementor_forms', $enabled, true ) ) {
-			update_option( 'capf_notice_show_elementor_v110', 1 );
-		}
-	}
+	// No one-time upgrade notices are currently flagged. Add a
+	// version_compare() block here (matching a new entry in the $notices
+	// array in capf_upgrade_notices_admin_notice() above) when a future
+	// version needs to warn upgrading sites about a behavior change.
+	unset( $old_version );
 }
 
 /**

@@ -25,7 +25,7 @@ class CAPF_Integration_Elementor extends CAPF_Integration_Base {
 		return array(
 			'elementor_form_submitted' => array(
 				'label'       => __( 'Form Submitted', 'captain-funnel' ),
-				'description' => __( 'Fires when a form that has the "WhatsApp (Captain Funnel)" action added is submitted. Add this action from that form\'s "Actions After Submit" panel in the Elementor editor — only forms with the action added will trigger this. To be picked up correctly: set your Phone field\'s Elementor field type to "Tel" (preferred), or name its Field ID / Label one of: phone, whatsapp, mobile, tel, phone_number. Name field ID/Label should be one of: name, full_name, your_name, fname. Forms with no detected phone number will only notify the admin, not the visitor.', 'captain-funnel' ),
+				'description' => __( 'Fires when a form that has the "WhatsApp (Captain Funnel)" action added is submitted. Add this action from that form\'s "Actions After Submit" panel in the Elementor editor - only forms with the action added will trigger this. To be picked up correctly: set your Phone field\'s Elementor field type to "Tel" (preferred), or name its Field ID / Label one of: phone, whatsapp, mobile, tel, phone_number. Name field ID/Label should be one of: name, full_name, your_name, fname. Forms with no detected phone number will only notify the admin, not the visitor.', 'captain-funnel' ),
 				'variables'   => array(
 					'{form_name}'    => __( 'Form name (set in Elementor form widget)', 'captain-funnel' ),
 					'{form_id}'      => __( 'Elementor form widget ID', 'captain-funnel' ),

@@ -362,7 +362,7 @@ class CAPF_WhatsApp_API {
 
 			// Retryable error (rate limit / server error)
 			if ( in_array( $code, self::RETRYABLE_CODES, true ) ) {
-				$last_err = "HTTP {$code} — retrying";
+				$last_err = "HTTP {$code} - retrying";
 				$attempt++;
 				continue;
 			}
@@ -400,7 +400,7 @@ class CAPF_WhatsApp_API {
 		$site = get_bloginfo( 'name' );
 		wp_mail(
 			get_option( 'admin_email' ),
-			sprintf( '[%s] WhatsApp Token Expired — Action Required', $site ),
+			sprintf( '[%s] WhatsApp Token Expired - Action Required', $site ),
 			sprintf(
 				"Hello,
 
@@ -604,15 +604,15 @@ Update it here:
 				$token_type = $token_info['type'];
 
 				if ( $diff <= 0 ) {
-					$token_status = '🔴 ' . __( 'Token: EXPIRED — please generate a new token!', 'captain-funnel' );
+					$token_status = '🔴 ' . __( 'Token: EXPIRED - please generate a new token!', 'captain-funnel' );
 				} elseif ( $diff < 3600 ) {
 					// Less than 1 hour
 					$mins         = round( $diff / 60 );
-					$token_status = '🔴 ' . sprintf( /* translators: %d: number of minutes */ __( 'Token expires in %d minutes — update soon!', 'captain-funnel' ), $mins );
+					$token_status = '🔴 ' . sprintf( /* translators: %d: number of minutes */ __( 'Token expires in %d minutes - update soon!', 'captain-funnel' ), $mins );
 				} elseif ( $diff < 86400 ) {
 					// Less than 24 hours
 					$hours        = round( $diff / 3600 );
-					$token_status = '🟡 ' . sprintf( /* translators: %d: number of hours */ __( 'Token expires in %d hours — update soon!', 'captain-funnel' ), $hours );
+					$token_status = '🟡 ' . sprintf( /* translators: %d: number of hours */ __( 'Token expires in %d hours - update soon!', 'captain-funnel' ), $hours );
 				} elseif ( $diff < 604800 ) {
 					// Less than 7 days
 					$days         = round( $diff / 86400 );

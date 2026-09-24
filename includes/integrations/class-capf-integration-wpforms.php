@@ -85,7 +85,7 @@ class CAPF_Integration_WPForms extends CAPF_Integration_Base {
 			$form_data,
 			__( 'Send WhatsApp notification', 'captain-funnel' ),
 			array(
-				'default' => 1, // Unset (existing forms before this update) still behaves as enabled — no regression.
+				'default' => 1, // Unset (existing forms before this update) still behaves as enabled - no regression.
 				'tooltip' => __( 'Enabled for this form', 'captain-funnel' ),
 			)
 		);

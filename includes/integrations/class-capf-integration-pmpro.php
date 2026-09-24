@@ -57,7 +57,7 @@ class CAPF_Integration_PMPro extends CAPF_Integration_Base {
 		if ( ! empty( $phone ) ) {
 			$this->fire_trigger( $trigger_key, $phone, $vars, $user_id );
 		} else {
-			$this->notify_admin( sprintf( /* translators: 1: membership level, 2: status */ __( 'PMPro: %1\$s — %2\$s', 'captain-funnel' ), $trigger_key, $user->user_email ) );
+			$this->notify_admin( sprintf( /* translators: 1: membership level, 2: status */ __( 'PMPro: %1\$s - %2\$s', 'captain-funnel' ), $trigger_key, $user->user_email ) );
 		}
 	}
 }

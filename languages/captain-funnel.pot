@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Captain Funnel 1.2.0\n"
+"Project-Id-Version: Captain Funnel 1.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/captain-funnel\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-16T07:25:30+00:00\n"
+"POT-Creation-Date: 2026-09-24T10:05:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: captain-funnel\n"
@@ -283,49 +283,59 @@ msgstr ""
 msgid "<strong>Captain Funnel</strong>: <strong>%1$s</strong> is enabled in your integrations but the plugin is not installed or activated. <a href=\"%2$s\">Disable it in Integrations</a> or install the plugin."
 msgstr ""
 
-#: captain-funnel.php:106
-msgid "Captain Funnel — Elementor Forms changed in 1.1.0"
-msgstr ""
-
-#: captain-funnel.php:107
-msgid "Elementor Forms now connects per form instead of site-wide. Your forms will stop sending WhatsApp messages until you add the new \"WhatsApp (Captain Funnel)\" action to each form you want connected — from that form's \"Actions After Submit\" panel in the Elementor editor."
-msgstr ""
-
-#: captain-funnel.php:135
+#: captain-funnel.php:129
 msgid "See how"
 msgstr ""
 
-#: captain-funnel.php:136
+#: captain-funnel.php:130
 msgid "Got it, dismiss"
-msgstr ""
-
-#: includes/class-capf-chat-widget.php:80
-#: build/chat-widget.js:1
-msgid "Chat with us"
 msgstr ""
 
 #: includes/class-capf-chat-widget.php:81
 #: build/chat-widget.js:1
-msgid "We typically reply within a few minutes"
+msgid "Chat with us"
 msgstr ""
 
 #: includes/class-capf-chat-widget.php:82
 #: build/chat-widget.js:1
+msgid "We typically reply within a few minutes"
+msgstr ""
+
+#: includes/class-capf-chat-widget.php:83
+#: build/chat-widget.js:1
 msgid "Hi! I'd like to know more."
 msgstr ""
 
-#: includes/class-capf-chat-widget.php:91
+#: includes/class-capf-chat-widget.php:92
 msgid "We're offline right now. Leave us a message and we'll reply as soon as we're back."
 msgstr ""
 
-#: includes/class-capf-chat-widget.php:393
+#: includes/class-capf-chat-widget.php:395
 #: build/funnels.js:1
 #: build/logs.js:1
 msgid "Close"
 msgstr ""
 
-#: includes/class-capf-chat-widget.php:415
-#: includes/class-capf-chat-widget.php:427
+#: includes/class-capf-chat-widget.php:412
+#: build/chat-widget.js:1
+msgid "Online"
+msgstr ""
+
+#: includes/class-capf-chat-widget.php:412
+#: build/chat-widget.js:1
+msgid "Offline"
+msgstr ""
+
+#. translators: %s: agent name.
+#: includes/class-capf-chat-widget.php:431
+#, php-format
+msgid "Chat with %s"
+msgstr ""
+
+#. translators: %s: agent name.
+#: includes/class-capf-chat-widget.php:431
+#: includes/class-capf-chat-widget.php:475
+#: includes/class-capf-chat-widget.php:489
 #: build/chat-widget.js:1
 msgid "Chat on WhatsApp"
 msgstr ""
@@ -371,19 +381,19 @@ msgid "Token: Never expires (Permanent)"
 msgstr ""
 
 #: includes/class-capf-whatsapp-api.php:607
-msgid "Token: EXPIRED — please generate a new token!"
+msgid "Token: EXPIRED - please generate a new token!"
 msgstr ""
 
 #. translators: %d: number of minutes
 #: includes/class-capf-whatsapp-api.php:611
 #, php-format
-msgid "Token expires in %d minutes — update soon!"
+msgid "Token expires in %d minutes - update soon!"
 msgstr ""
 
 #. translators: %d: number of hours
 #: includes/class-capf-whatsapp-api.php:615
 #, php-format
-msgid "Token expires in %d hours — update soon!"
+msgid "Token expires in %d hours - update soon!"
 msgstr ""
 
 #. translators: %d: number of days
@@ -456,7 +466,7 @@ msgid "WhatsApp (Captain Funnel) Settings"
 msgstr ""
 
 #: includes/integrations/class-capf-fluentforms-provider.php:58
-msgid "WhatsApp is connected once, site-wide, in WA Funnel → Settings — there is nothing to configure here."
+msgid "WhatsApp is connected once, site-wide, in WA Funnel → Settings - there is nothing to configure here."
 msgstr ""
 
 #: includes/integrations/class-capf-fluentforms-provider.php:59
@@ -464,7 +474,7 @@ msgid "Connected via WA Funnel → Settings."
 msgstr ""
 
 #: includes/integrations/class-capf-fluentforms-provider.php:60
-msgid "Not connected yet — go to WA Funnel → Settings first."
+msgid "Not connected yet - go to WA Funnel → Settings first."
 msgstr ""
 
 #: includes/integrations/class-capf-fluentforms-provider.php:61
@@ -564,11 +574,14 @@ msgstr ""
 #: includes/integrations/class-capf-integration-edd.php:30
 #: includes/integrations/class-capf-integration-elementor.php:37
 #: includes/integrations/class-capf-integration-fluent-forms.php:39
+#: includes/integrations/class-capf-integration-formidable.php:42
+#: includes/integrations/class-capf-integration-forminator.php:42
 #: includes/integrations/class-capf-integration-gravity-forms.php:36
 #: includes/integrations/class-capf-integration-learndash.php:32
 #: includes/integrations/class-capf-integration-lifterlms.php:30
 #: includes/integrations/class-capf-integration-memberpress.php:74
 #: includes/integrations/class-capf-integration-motopress.php:30
+#: includes/integrations/class-capf-integration-ninja-forms.php:43
 #: includes/integrations/class-capf-integration-pmpro.php:27
 #: includes/integrations/class-capf-integration-restrict-content.php:28
 #: includes/integrations/class-capf-integration-tutor-lms.php:31
@@ -657,6 +670,7 @@ msgstr ""
 #: includes/integrations/class-capf-integration-cf7.php:26
 #: includes/integrations/class-capf-integration-fluent-forms.php:33
 #: includes/integrations/class-capf-integration-gravity-forms.php:30
+#: includes/integrations/class-capf-integration-ninja-forms.php:37
 #: includes/integrations/class-capf-integration-wpforms.php:170
 #: build/docs.js:1
 msgid "Form title"
@@ -838,7 +852,7 @@ msgstr ""
 #. translators: %1$s: username, %2$s: old role, %3$s: new role
 #: includes/integrations/class-capf-integration-custom.php:145
 #, php-format
-msgid "User role changed: %1$s — %2$s → %3$s"
+msgid "User role changed: %1$s - %2$s → %3$s"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-edd.php:26
@@ -883,13 +897,16 @@ msgstr ""
 
 #: includes/integrations/class-capf-integration-elementor.php:27
 #: includes/integrations/class-capf-integration-fluent-forms.php:30
+#: includes/integrations/class-capf-integration-formidable.php:33
+#: includes/integrations/class-capf-integration-forminator.php:33
 #: includes/integrations/class-capf-integration-gravity-forms.php:27
+#: includes/integrations/class-capf-integration-ninja-forms.php:34
 #: includes/integrations/class-capf-integration-wpforms.php:27
 msgid "Form Submitted"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-elementor.php:28
-msgid "Fires when a form that has the \"WhatsApp (Captain Funnel)\" action added is submitted. Add this action from that form's \"Actions After Submit\" panel in the Elementor editor — only forms with the action added will trigger this. To be picked up correctly: set your Phone field's Elementor field type to \"Tel\" (preferred), or name its Field ID / Label one of: phone, whatsapp, mobile, tel, phone_number. Name field ID/Label should be one of: name, full_name, your_name, fname. Forms with no detected phone number will only notify the admin, not the visitor."
+msgid "Fires when a form that has the \"WhatsApp (Captain Funnel)\" action added is submitted. Add this action from that form's \"Actions After Submit\" panel in the Elementor editor - only forms with the action added will trigger this. To be picked up correctly: set your Phone field's Elementor field type to \"Tel\" (preferred), or name its Field ID / Label one of: phone, whatsapp, mobile, tel, phone_number. Name field ID/Label should be one of: name, full_name, your_name, fname. Forms with no detected phone number will only notify the admin, not the visitor."
 msgstr ""
 
 #: includes/integrations/class-capf-integration-elementor.php:30
@@ -933,12 +950,17 @@ msgid "Fires when a form with a \"WhatsApp (Captain Funnel)\" feed added is subm
 msgstr ""
 
 #: includes/integrations/class-capf-integration-fluent-forms.php:34
+#: includes/integrations/class-capf-integration-formidable.php:37
+#: includes/integrations/class-capf-integration-forminator.php:37
 #: includes/integrations/class-capf-integration-gravity-forms.php:31
+#: includes/integrations/class-capf-integration-ninja-forms.php:38
 #: includes/integrations/class-capf-integration-wpforms.php:171
 msgid "Form ID"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-fluent-forms.php:35
+#: includes/integrations/class-capf-integration-formidable.php:38
+#: includes/integrations/class-capf-integration-forminator.php:38
 #: includes/integrations/class-capf-integration-gravity-forms.php:32
 #: build/docs.js:1
 msgid "Entry ID"
@@ -962,20 +984,65 @@ msgstr ""
 msgid "New Fluent Forms submission on \"%s\"."
 msgstr ""
 
+#: includes/integrations/class-capf-integration-formidable.php:34
+msgid "Fires when any Formidable Forms entry is created. Add a Phone-type field so it is detected; name/email are matched from Name/Email-type fields."
+msgstr ""
+
+#: includes/integrations/class-capf-integration-formidable.php:36
+#: includes/integrations/class-capf-integration-forminator.php:36
+msgid "Form name"
+msgstr ""
+
+#: includes/integrations/class-capf-integration-formidable.php:39
+msgid "Submitter name. Requires a Name-type field."
+msgstr ""
+
+#: includes/integrations/class-capf-integration-formidable.php:40
+#: includes/integrations/class-capf-integration-gravity-forms.php:34
+#: includes/integrations/class-capf-integration-ninja-forms.php:41
+msgid "Submitter email. Requires an Email-type field."
+msgstr ""
+
+#: includes/integrations/class-capf-integration-formidable.php:41
+#: includes/integrations/class-capf-integration-gravity-forms.php:35
+#: includes/integrations/class-capf-integration-ninja-forms.php:42
+msgid "Submitter phone. Requires a Phone-type field."
+msgstr ""
+
+#. translators: %s: form name
+#: includes/integrations/class-capf-integration-formidable.php:101
+#, php-format
+msgid "New Formidable Forms submission on \"%s\"."
+msgstr ""
+
+#: includes/integrations/class-capf-integration-forminator.php:34
+msgid "Fires when any Forminator form is submitted. Add a Phone field so it is detected (matched by field ID prefix \"phone\"); name/email matched from field ID prefixes \"name\"/\"email\"."
+msgstr ""
+
+#: includes/integrations/class-capf-integration-forminator.php:39
+msgid "Submitter name. Matched from a field ID starting with \"name\"."
+msgstr ""
+
+#: includes/integrations/class-capf-integration-forminator.php:40
+msgid "Submitter email. Matched from a field ID starting with \"email\"."
+msgstr ""
+
+#: includes/integrations/class-capf-integration-forminator.php:41
+msgid "Submitter phone. Matched from a field ID starting with \"phone\"."
+msgstr ""
+
+#. translators: %s: form name
+#: includes/integrations/class-capf-integration-forminator.php:97
+#, php-format
+msgid "New Forminator submission on \"%s\"."
+msgstr ""
+
 #: includes/integrations/class-capf-integration-gravity-forms.php:28
 msgid "Fires after Gravity Forms submission. Detection is by field TYPE, not label: add a Phone field (not a plain Single Line Text field) or the phone will not be picked up and only the admin gets notified."
 msgstr ""
 
 #: includes/integrations/class-capf-integration-gravity-forms.php:33
 msgid "Submitter name. Requires a Name-type field (uses its First + Last inputs)."
-msgstr ""
-
-#: includes/integrations/class-capf-integration-gravity-forms.php:34
-msgid "Submitter email. Requires an Email-type field."
-msgstr ""
-
-#: includes/integrations/class-capf-integration-gravity-forms.php:35
-msgid "Submitter phone. Requires a Phone-type field."
 msgstr ""
 
 #: includes/integrations/class-capf-integration-gravity-forms.php:88
@@ -1129,7 +1196,7 @@ msgstr ""
 
 #. translators: 1: membership name, 2: transaction status
 #: includes/integrations/class-capf-integration-memberpress.php:61
-msgid "MemberPress: %1\\$s — %2\\$s"
+msgid "MemberPress: %1\\$s - %2\\$s"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-memberpress.php:69
@@ -1199,6 +1266,24 @@ msgstr ""
 msgid "Fires when MotoPress booking is cancelled."
 msgstr ""
 
+#: includes/integrations/class-capf-integration-ninja-forms.php:35
+msgid "Fires when any Ninja Forms form is submitted. Add a Phone field (field type \"phone\") so it is detected; name is matched from a \"name\"/\"firstname\" field, email from an \"email\" field."
+msgstr ""
+
+#: includes/integrations/class-capf-integration-ninja-forms.php:39
+msgid "Submission ID"
+msgstr ""
+
+#: includes/integrations/class-capf-integration-ninja-forms.php:40
+msgid "Submitter name. Requires a Name/First Name-type field."
+msgstr ""
+
+#. translators: %s: form name
+#: includes/integrations/class-capf-integration-ninja-forms.php:101
+#, php-format
+msgid "New Ninja Forms submission on \"%s\"."
+msgstr ""
+
 #: includes/integrations/class-capf-integration-pmpro.php:31
 #: includes/integrations/class-capf-integration-restrict-content.php:32
 msgid "Membership Activated"
@@ -1218,7 +1303,7 @@ msgstr ""
 
 #. translators: 1: membership level, 2: status
 #: includes/integrations/class-capf-integration-pmpro.php:60
-msgid "PMPro: %1\\$s — %2\\$s"
+msgid "PMPro: %1\\$s - %2\\$s"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-restrict-content.php:25
@@ -1243,7 +1328,7 @@ msgstr ""
 
 #. translators: 1: membership name, 2: status
 #: includes/integrations/class-capf-integration-restrict-content.php:68
-msgid "RCP: %1\\$s — %2\\$s"
+msgid "RCP: %1\\$s - %2\\$s"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-tutor-lms.php:35
@@ -1885,6 +1970,7 @@ msgid "Actions"
 msgstr ""
 
 #: build/broadcast-detail.js:1
+#: build/chat-widget.js:1
 msgid "Select"
 msgstr ""
 
@@ -2283,6 +2369,26 @@ msgid "Loading…"
 msgstr ""
 
 #: build/capf-react-app.js:2
+msgid "How to Get Your WhatsApp Cloud API Credentials"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Elementor Form to WhatsApp Automation in 2 Minutes"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Contact Form 7 to WhatsApp Automation in 3 Minutes"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Gravity Forms to WhatsApp Automation in 2 Minutes"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Fluent Forms to WhatsApp Automation in 3 Minutes"
+msgstr ""
+
+#: build/capf-react-app.js:2
 #: build/dashboard.js:1
 msgid "Connect WhatsApp API"
 msgstr ""
@@ -2321,6 +2427,10 @@ msgstr ""
 #: build/capf-react-app.js:2
 #: build/dashboard.js:1
 msgid "Create and edit automation sequences."
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Send a bulk WhatsApp campaign."
 msgstr ""
 
 #: build/capf-react-app.js:2
@@ -2365,8 +2475,7 @@ msgid "Connect Now"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Quick Connect — WhatsApp Cloud API"
+msgid "Quick Connect - WhatsApp Cloud API"
 msgstr ""
 
 #: build/capf-react-app.js:2
@@ -2412,8 +2521,7 @@ msgid "Cancel"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "This saves the same settings used on the WhatsApp Settings page — order status rules, admin notifications, etc. can be fine-tuned there anytime."
+msgid "This saves the same settings used on the WhatsApp Settings page - order status rules, admin notifications, etc. can be fine-tuned there anytime."
 msgstr ""
 
 #: build/capf-react-app.js:2
@@ -2510,6 +2618,14 @@ msgstr ""
 #: build/capf-react-app.js:2
 #: build/dashboard.js:1
 msgid "View Documentation"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "Watch & Learn"
+msgstr ""
+
+#: build/capf-react-app.js:2
+msgid "All Tutorials"
 msgstr ""
 
 #: build/capf-react-app.js:2
@@ -2728,15 +2844,47 @@ msgid "Sunday"
 msgstr ""
 
 #: build/chat-widget.js:1
+msgid "Classic"
+msgstr ""
+
+#: build/chat-widget.js:1
+msgid "The original card popup with a solid accent-color header."
+msgstr ""
+
+#: build/chat-widget.js:1
+msgid "Minimal Glass"
+msgstr ""
+
+#: build/chat-widget.js:1
+msgid "Frosted-glass popup with a translucent, blurred background."
+msgstr ""
+
+#: build/chat-widget.js:1
+msgid "Team Card"
+msgstr ""
+
+#: build/chat-widget.js:1
+msgid "Stacked agent avatars and an online indicator in the header."
+msgstr ""
+
+#: build/chat-widget.js:1
+msgid "Message Card"
+msgstr ""
+
+#: build/chat-widget.js:1
+msgid "Large agent photo, a chat-bubble greeting, and a bold Chat on WhatsApp button."
+msgstr ""
+
+#: build/chat-widget.js:1
+msgid "Widget Style"
+msgstr ""
+
+#: build/chat-widget.js:1
 msgid "Appearance"
 msgstr ""
 
 #: build/chat-widget.js:1
 msgid "Welcome Popup"
-msgstr ""
-
-#: build/chat-widget.js:1
-msgid "Offline"
 msgstr ""
 
 #: build/chat-widget.js:1
@@ -2832,6 +2980,18 @@ msgstr ""
 
 #: build/chat-widget.js:1
 msgid "Enable Widget"
+msgstr ""
+
+#: build/chat-widget.js:1
+msgid "Choose a popup style"
+msgstr ""
+
+#: build/chat-widget.js:1
+msgid "This controls the look of the greeting popup. You can still customize colors, icon and layout in the next step."
+msgstr ""
+
+#: build/chat-widget.js:1
+msgid "✓ Selected"
 msgstr ""
 
 #: build/chat-widget.js:1
@@ -3117,11 +3277,11 @@ msgid "Show on mobile?"
 msgstr ""
 
 #: build/chat-widget.js:1
-msgid "Yes — desktop & mobile"
+msgid "Yes - desktop & mobile"
 msgstr ""
 
 #: build/chat-widget.js:1
-msgid "No — desktop only"
+msgid "No - desktop only"
 msgstr ""
 
 #: build/chat-widget.js:1
@@ -3197,12 +3357,20 @@ msgstr ""
 msgid "Rough visual preview. Save and view your live site for the exact result."
 msgstr ""
 
+#: build/dashboard.js:1
+msgid "Quick Connect — WhatsApp Cloud API"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "This saves the same settings used on the WhatsApp Settings page — order status rules, admin notifications, etc. can be fine-tuned there anytime."
+msgstr ""
+
 #: build/docs.js:1
 msgid "WhatsApp Cloud API"
 msgstr ""
 
 #: build/docs.js:1
-msgid "WhatsApp Cloud API — Setup Guide"
+msgid "WhatsApp Cloud API - Setup Guide"
 msgstr ""
 
 #: build/docs.js:1
@@ -3218,7 +3386,11 @@ msgid "Captain Funnel uses the official WhatsApp Cloud API by Meta to send messa
 msgstr ""
 
 #: build/docs.js:1
-msgid "Authenticates your API calls — created via System User"
+msgid "How to Get Your WhatsApp Cloud API Credentials - video walkthrough"
+msgstr ""
+
+#: build/docs.js:1
+msgid "Authenticates your API calls - created via System User"
 msgstr ""
 
 #: build/docs.js:1
@@ -3246,7 +3418,7 @@ msgid "A Facebook account (personal account is fine)"
 msgstr ""
 
 #: build/docs.js:1
-msgid "A Meta Business Account (free — business.facebook.com)"
+msgid "A Meta Business Account (free - business.facebook.com)"
 msgstr ""
 
 #: build/docs.js:1
@@ -3254,7 +3426,7 @@ msgid "A phone number NOT already registered on WhatsApp personal or business ap
 msgstr ""
 
 #: build/docs.js:1
-msgid "Business details ready — name, address, website (for verification later)"
+msgid "Business details ready - name, address, website (for verification later)"
 msgstr ""
 
 #: build/docs.js:1
@@ -3262,7 +3434,7 @@ msgid "The phone number used for WhatsApp Business API must NOT be active on any
 msgstr ""
 
 #: build/docs.js:1
-msgid "Step 1 — Create a Meta Business Account"
+msgid "Step 1: Create a Meta Business Account"
 msgstr ""
 
 #: build/docs.js:1
@@ -3290,7 +3462,7 @@ msgid "Go to Business Settings → Business Info. Your Business Account ID is sh
 msgstr ""
 
 #: build/docs.js:1
-msgid "Step 2 — Create a Meta Developer App"
+msgid "Step 2: Create a Meta Developer App"
 msgstr ""
 
 #: build/docs.js:1
@@ -3346,7 +3518,7 @@ msgid "Select the Meta Business Account from Step 1. Click \"Create App\"."
 msgstr ""
 
 #: build/docs.js:1
-msgid "Step 3 — Add WhatsApp to Your App"
+msgid "Step 3: Add WhatsApp to Your App"
 msgstr ""
 
 #: build/docs.js:1
@@ -3366,7 +3538,7 @@ msgid "Select \"Create new WhatsApp Business Account\" or connect an existing on
 msgstr ""
 
 #: build/docs.js:1
-msgid "WABA (WhatsApp Business Account) is specifically for WhatsApp messaging — it is different from your Meta Business Account."
+msgid "WABA (WhatsApp Business Account) is specifically for WhatsApp messaging - it is different from your Meta Business Account."
 msgstr ""
 
 #: build/docs.js:1
@@ -3378,7 +3550,7 @@ msgid "You'll land on the WhatsApp Quickstart page with a free Meta test number.
 msgstr ""
 
 #: build/docs.js:1
-msgid "Step 4 — Get Your Credentials"
+msgid "Step 4: Get Your Credentials"
 msgstr ""
 
 #: build/docs.js:1
@@ -3386,7 +3558,7 @@ msgid "On the WhatsApp API Setup page (App Dashboard → WhatsApp → API Setup)
 msgstr ""
 
 #: build/docs.js:1
-msgid "Testing only — expires in 24 hours. Create permanent token in Step 6."
+msgid "Testing only - expires in 24 hours. Create permanent token in Step 6."
 msgstr ""
 
 #: build/docs.js:1
@@ -3402,7 +3574,7 @@ msgid "Phone Number ID and WABA ID are numeric only (no letters). Access Token s
 msgstr ""
 
 #: build/docs.js:1
-msgid "Step 5 — Add Your Business Phone Number"
+msgid "Step 5: Add Your Business Phone Number"
 msgstr ""
 
 #: build/docs.js:1
@@ -3458,7 +3630,7 @@ msgid "Go to WhatsApp → API Setup → select your new number from \"From\" dro
 msgstr ""
 
 #: build/docs.js:1
-msgid "Step 6 — Create a Permanent Access Token"
+msgid "Step 6: Create a Permanent Access Token"
 msgstr ""
 
 #: build/docs.js:1
@@ -3466,7 +3638,7 @@ msgid "The temporary token from the Quickstart page expires every 24 hours. You 
 msgstr ""
 
 #: build/docs.js:1
-msgid "Permanent tokens are created in Meta Business Suite via a System User — NOT from the App Dashboard. This is where most people get confused."
+msgid "Permanent tokens are created in Meta Business Suite via a System User - NOT from the App Dashboard. This is where most people get confused."
 msgstr ""
 
 #: build/docs.js:1
@@ -3550,7 +3722,7 @@ msgid "Select \"Never\""
 msgstr ""
 
 #: build/docs.js:1
-msgid " — If you choose any other option, the token will expire and your plugin will stop sending messages."
+msgid " - If you choose any other option, the token will expire and your plugin will stop sending messages."
 msgstr ""
 
 #: build/docs.js:1
@@ -3578,7 +3750,7 @@ msgid "Click \"Generate Token\"."
 msgstr ""
 
 #: build/docs.js:1
-msgid "Copy Your Token — Shown Only Once!"
+msgid "Copy Your Token - Shown Only Once!"
 msgstr ""
 
 #: build/docs.js:1
@@ -3602,7 +3774,7 @@ msgid "This token is shown ONLY ONCE. Meta will never show it again. If lost, yo
 msgstr ""
 
 #: build/docs.js:1
-msgid "Step 7 — Enter Credentials in the Plugin"
+msgid "Step 7: Enter Credentials in the Plugin"
 msgstr ""
 
 #: build/docs.js:1
@@ -3638,7 +3810,7 @@ msgid "Click the green \"Save Settings\" button. Your credentials are now stored
 msgstr ""
 
 #: build/docs.js:1
-msgid "Step 8 — Test the Connection"
+msgid "Step 8: Test the Connection"
 msgstr ""
 
 #: build/docs.js:1
@@ -3682,7 +3854,7 @@ msgid "Get Display Name Approved"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Your WhatsApp business display name needs Meta review — usually 1–3 business days."
+msgid "Your WhatsApp business display name needs Meta review - usually 1–3 business days."
 msgstr ""
 
 #: build/docs.js:1
@@ -3702,7 +3874,7 @@ msgid "After approval, toggle your app from Development to Live in the App Dashb
 msgstr ""
 
 #: build/docs.js:1
-msgid "In Development mode you can add up to 5 test recipient numbers for free — useful for testing before going live."
+msgid "In Development mode you can add up to 5 test recipient numbers for free - useful for testing before going live."
 msgstr ""
 
 #: build/docs.js:1
@@ -3738,7 +3910,7 @@ msgid "In Development mode, add recipient in Meta Developers → WhatsApp → AP
 msgstr ""
 
 #: build/docs.js:1
-msgid "Phone must be E.164 format — country code + number, no +, no spaces (e.g. 919876543210)"
+msgid "Phone must be E.164 format - country code + number, no +, no spaces (e.g. 919876543210)"
 msgstr ""
 
 #: build/docs.js:1
@@ -3750,11 +3922,11 @@ msgid "Token expired / stopped working"
 msgstr ""
 
 #: build/docs.js:1
-msgid "You used the temporary token — create a permanent one via System User (Step 6)"
+msgid "You used the temporary token - create a permanent one via System User (Step 6)"
 msgstr ""
 
 #: build/docs.js:1
-msgid "When generating token, set expiry to \"Never\" — other options cause expiry"
+msgid "When generating token, set expiry to \"Never\" - other options cause expiry"
 msgstr ""
 
 #: build/docs.js:1
@@ -3762,7 +3934,7 @@ msgid "Error: \"Recipient phone number not in allowed list\""
 msgstr ""
 
 #: build/docs.js:1
-msgid "App is in Development mode — add test recipients in API Setup, or complete business verification and go Live"
+msgid "App is in Development mode - add test recipients in API Setup, or complete business verification and go Live"
 msgstr ""
 
 #: build/docs.js:1
@@ -3782,7 +3954,7 @@ msgid "Customer order must have a billing phone number"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Check Logs page — if status is \"failed\", the response shows the exact error"
+msgid "Check Logs page - if status is \"failed\", the response shows the exact error"
 msgstr ""
 
 #: build/docs.js:1
@@ -3795,7 +3967,7 @@ msgid "Is WhatsApp Cloud API free?"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Meta offers 1,000 free service conversations per month. After that, pricing is per conversation by country — typically $0.005–$0.09. Marketing messages cost more than utility messages."
+msgid "Meta offers 1,000 free service conversations per month. After that, pricing is per conversation by country - typically $0.005–$0.09. Marketing messages cost more than utility messages."
 msgstr ""
 
 #: build/docs.js:1
@@ -3819,7 +3991,7 @@ msgid "What phone number format is needed?"
 msgstr ""
 
 #: build/docs.js:1
-msgid "E.164 format — country code + number, digits only, no +, no spaces. Example: 919876543210 for India (+91 98765 43210). The plugin strips non-numeric characters automatically."
+msgid "E.164 format - country code + number, digits only, no +, no spaces. Example: 919876543210 for India (+91 98765 43210). The plugin strips non-numeric characters automatically."
 msgstr ""
 
 #: build/docs.js:1
@@ -3827,7 +3999,7 @@ msgid "Why is my display name \"Pending\"?"
 msgstr ""
 
 #: build/docs.js:1
-msgid "WhatsApp display names require Meta review (1–3 business days). Messages still send during this time — the phone number shows instead of the business name until approved."
+msgid "WhatsApp display names require Meta review (1–3 business days). Messages still send during this time - the phone number shows instead of the business name until approved."
 msgstr ""
 
 #: build/docs.js:1
@@ -3835,11 +4007,15 @@ msgid "Can one Meta App serve multiple stores?"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Yes — add multiple phone numbers to one WABA. Each store uses a different Phone Number ID but can share the same Access Token and WABA ID."
+msgid "Yes - add multiple phone numbers to one WABA. Each store uses a different Phone Number ID but can share the same Access Token and WABA ID."
 msgstr ""
 
 #: build/docs.js:1
 msgid "Official Links"
+msgstr ""
+
+#: build/docs.js:1
+msgid "Video Tutorial"
 msgstr ""
 
 #: build/docs.js:1
@@ -3855,7 +4031,7 @@ msgid "How enabling an integration works, and how to use the Integration Editor.
 msgstr ""
 
 #: build/docs.js:1
-msgid "Each card on the Integrations page represents a plugin or event source — WooCommerce, Elementor Forms, Contact Form 7, WPForms, LearnDash, and more. Turn a card ON to start listening for that plugin's native event (e.g. \"form submitted\", \"order placed\") and automatically send a WhatsApp message."
+msgid "Each card on the Integrations page represents a plugin or event source - WooCommerce, Elementor Forms, Contact Form 7, WPForms, LearnDash, and more. Turn a card ON to start listening for that plugin's native event (e.g. \"form submitted\", \"order placed\") and automatically send a WhatsApp message."
 msgstr ""
 
 #: build/docs.js:1
@@ -3871,7 +4047,7 @@ msgid "The toggle at the top of the Integration Editor picks how the message is 
 msgstr ""
 
 #: build/docs.js:1
-msgid "Sends a pre-approved WhatsApp Template from Meta Business Manager. Not limited to a 24-hour window — recommended for reliability."
+msgid "Sends a pre-approved WhatsApp Template from Meta Business Manager. Not limited to a 24-hour window - recommended for reliability."
 msgstr ""
 
 #: build/docs.js:1
@@ -3883,19 +4059,19 @@ msgid "In Template mode you also fill in:"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Template Name — must exactly match the approved template name in Meta Business Manager (e.g. hello_world)"
+msgid "Template Name - must exactly match the approved template name in Meta Business Manager (e.g. hello_world)"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Template Language — e.g. en_US, hi, en"
+msgid "Template Language - e.g. en_US, hi, en"
 msgstr ""
 
 #: build/docs.js:1
-msgid "No Variables toggle — turn ON only if the approved template has zero {{1}} {{2}}... placeholders"
+msgid "No Variables toggle - turn ON only if the approved template has zero {{1}} {{2}}... placeholders"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Text mode does not support variables at all — switch to Template mode if you need dynamic data like the customer's name."
+msgid "Text mode does not support variables at all - switch to Template mode if you need dynamic data like the customer's name."
 msgstr ""
 
 #: build/docs.js:1
@@ -3903,7 +4079,7 @@ msgid "Triggers & Message Templates"
 msgstr ""
 
 #: build/docs.js:1
-msgid "The left sidebar lists every trigger (event) this integration can fire on. Select one, write the message body on the right, and use the variable chips above the textarea to insert dynamic data at your cursor. \"Save Changes\" saves the Template/Text settings and the message body for the currently selected trigger together — switch triggers and save again for each one you use."
+msgid "The left sidebar lists every trigger (event) this integration can fire on. Select one, write the message body on the right, and use the variable chips above the textarea to insert dynamic data at your cursor. \"Save Changes\" saves the Template/Text settings and the message body for the currently selected trigger together - switch triggers and save again for each one you use."
 msgstr ""
 
 #: build/docs.js:1
@@ -3920,7 +4096,7 @@ msgid "Forms Integrations"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Forms Integrations — Elementor, CF7, WPForms & More"
+msgid "Forms Integrations - Elementor, CF7, WPForms & More"
 msgstr ""
 
 #: build/docs.js:1
@@ -3932,11 +4108,11 @@ msgid "Elementor Forms"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Elementor Forms — video walkthrough"
+msgid "Elementor Forms - video walkthrough"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Elementor connects per-form, not site-wide. Open the form you want connected in the Elementor editor, go to Content → Actions After Submit → Add Action, and choose \"WhatsApp (Captain Funnel)\". Only forms with this action added will send WhatsApp messages — every other form on the site is left alone."
+msgid "Elementor connects per-form, not site-wide. Open the form you want connected in the Elementor editor, go to Content → Actions After Submit → Add Action, and choose \"WhatsApp (Captain Funnel)\". Only forms with this action added will send WhatsApp messages - every other form on the site is left alone."
 msgstr ""
 
 #: build/docs.js:1
@@ -3964,7 +4140,7 @@ msgid "Field type \"Textarea\", else ID/Label: message, comments"
 msgstr ""
 
 #: build/docs.js:1
-msgid "If no phone number is detected on a submission, only the site admin is notified — the visitor does not receive a WhatsApp message."
+msgid "If no phone number is detected on a submission, only the site admin is notified - the visitor does not receive a WhatsApp message."
 msgstr ""
 
 #: build/docs.js:1
@@ -3972,11 +4148,11 @@ msgid "Gravity Forms"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Gravity Forms — video walkthrough"
+msgid "Gravity Forms - video walkthrough"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Gravity Forms has no per-field \"Add Action\" step like Elementor — instead, the WhatsApp option lives on each form's own Settings page. Setup has two parts:"
+msgid "Gravity Forms has no per-field \"Add Action\" step like Elementor - instead, the WhatsApp option lives on each form's own Settings page. Setup has two parts:"
 msgstr ""
 
 #: build/docs.js:1
@@ -4000,11 +4176,11 @@ msgid "Field detection works the same \"by TYPE\" rule as Elementor:"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Must be a Phone-type field (Standard or International format) — a plain Single Line Text field will not be detected"
+msgid "Must be a Phone-type field (Standard or International format) - a plain Single Line Text field will not be detected"
 msgstr ""
 
 #: build/docs.js:1
-msgid "A Name-type field — uses its First + Last inputs"
+msgid "A Name-type field - uses its First + Last inputs"
 msgstr ""
 
 #: build/docs.js:1
@@ -4012,7 +4188,7 @@ msgid "An Email-type field"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Both Phone field formats work automatically — Standard, and International (the one with a country flag dropdown). The country code is captured correctly either way, no extra setup needed."
+msgid "Both Phone field formats work automatically - Standard, and International (the one with a country flag dropdown). The country code is captured correctly either way, no extra setup needed."
 msgstr ""
 
 #: build/docs.js:1
@@ -4044,11 +4220,11 @@ msgid "WPForms"
 msgstr ""
 
 #: build/docs.js:1
-msgid "WPForms — video walkthrough"
+msgid "WPForms - video walkthrough"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Same two-part pattern as Gravity Forms — WPForms also has no per-field \"Add Action\" step, so the WhatsApp option lives on the form's own Settings panel instead."
+msgid "Same two-part pattern as Gravity Forms - WPForms also has no per-field \"Add Action\" step, so the WhatsApp option lives on the form's own Settings panel instead."
 msgstr ""
 
 #: build/docs.js:1
@@ -4092,11 +4268,11 @@ msgid "Fluent Forms"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Fluent Forms — video walkthrough"
+msgid "Fluent Forms - video walkthrough"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Fluent Forms has its own native \"Integration Feed\" system — the same mechanism its Mailchimp and CRM add-ons use. Connect per form from inside that form's own builder, no separate Captain Funnel settings tab needed."
+msgid "Fluent Forms has its own native \"Integration Feed\" system - the same mechanism its Mailchimp and CRM add-ons use. Connect per form from inside that form's own builder, no separate Captain Funnel settings tab needed."
 msgstr ""
 
 #: build/docs.js:1
@@ -4136,7 +4312,7 @@ msgid "Contact Form 7"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Contact Form 7 — video walkthrough"
+msgid "Contact Form 7 - video walkthrough"
 msgstr ""
 
 #: build/docs.js:1
@@ -4156,7 +4332,7 @@ msgid "2. Turn it on for a specific form (Contact Form 7's own editor → WhatsA
 msgstr ""
 
 #: build/docs.js:1
-msgid "Open the form in Contact Form 7's own editor — a new \"WhatsApp\" tab appears next to Form, Mail, Messages, and Additional Settings. Tick \"Send WhatsApp notification\" and choose which template it should send. The same template also covers the Mail Failed case, so there's nothing extra to set up there."
+msgid "Open the form in Contact Form 7's own editor - a new \"WhatsApp\" tab appears next to Form, Mail, Messages, and Additional Settings. Tick \"Send WhatsApp notification\" and choose which template it should send. The same template also covers the Mail Failed case, so there's nothing extra to set up there."
 msgstr ""
 
 #: build/docs.js:1
@@ -4168,7 +4344,7 @@ msgid "Name the field: your-phone, phone, tel, mobile, whatsapp, or phone-number
 msgstr ""
 
 #: build/docs.js:1
-msgid "If the field name doesn't match, Captain Funnel can't find the number — only the site admin is notified, the visitor does not receive a WhatsApp message."
+msgid "If the field name doesn't match, Captain Funnel can't find the number - only the site admin is notified, the visitor does not receive a WhatsApp message."
 msgstr ""
 
 #: build/docs.js:1
@@ -4176,7 +4352,7 @@ msgid "⚠ Country Code Requirement"
 msgstr ""
 
 #: build/docs.js:1
-msgid "WhatsApp Cloud API requires the full international number — country code first, no leading 0, no +, no spaces. The plugin only strips non-numeric characters from whatever the visitor typed; it does NOT add a country code for you."
+msgid "WhatsApp Cloud API requires the full international number - country code first, no leading 0, no +, no spaces. The plugin only strips non-numeric characters from whatever the visitor typed; it does NOT add a country code for you."
 msgstr ""
 
 #: build/docs.js:1
@@ -4192,15 +4368,15 @@ msgid "Wrong"
 msgstr ""
 
 #: build/docs.js:1
-msgid "No country code — message will not deliver"
+msgid "No country code - message will not deliver"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Leading 0 — message will not deliver"
+msgid "Leading 0 - message will not deliver"
 msgstr ""
 
 #: build/docs.js:1
-msgid "This applies to every country, not just India — always the country calling code + local number, digits only."
+msgid "This applies to every country, not just India - always the country calling code + local number, digits only."
 msgstr ""
 
 #: build/docs.js:1
@@ -4208,7 +4384,7 @@ msgid "How to make sure it's captured correctly:"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Best: set the phone field's type to \"Tel\" — most form builders show visitors a country picker and prefix the code automatically."
+msgid "Best: set the phone field's type to \"Tel\" - most form builders show visitors a country picker and prefix the code automatically."
 msgstr ""
 
 #: build/docs.js:1
@@ -4256,7 +4432,7 @@ msgid "Only the admin gets notified, not the visitor"
 msgstr ""
 
 #: build/docs.js:1
-msgid "This means no phone number was detected on that submission — recheck the field type/name."
+msgid "This means no phone number was detected on that submission - recheck the field type/name."
 msgstr ""
 
 #: build/docs.js:1
@@ -4264,7 +4440,7 @@ msgid "Message sends but variables show literally as {sender_name}"
 msgstr ""
 
 #: build/docs.js:1
-msgid "You are in Template mode with \"No Variables\" turned ON but your template body still has placeholders — turn the toggle off, or switch to Text mode"
+msgid "You are in Template mode with \"No Variables\" turned ON but your template body still has placeholders - turn the toggle off, or switch to Text mode"
 msgstr ""
 
 #: build/docs.js:1
@@ -4316,7 +4492,7 @@ msgid "Payment failed or declined"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Works with classic checkout, block/Store API checkout, and HPOS (High-Performance Order Storage) — no extra setup needed."
+msgid "Works with classic checkout, block/Store API checkout, and HPOS (High-Performance Order Storage) - no extra setup needed."
 msgstr ""
 
 #: build/docs.js:1
@@ -4324,7 +4500,7 @@ msgid "⚠ Where the Phone Number Comes From"
 msgstr ""
 
 #: build/docs.js:1
-msgid "The message is sent to the customer's WooCommerce billing phone field — whatever they typed at checkout, with non-numeric characters stripped. Same rule as every other integration: the plugin does NOT add a country code for you."
+msgid "The message is sent to the customer's WooCommerce billing phone field - whatever they typed at checkout, with non-numeric characters stripped. Same rule as every other integration: the plugin does NOT add a country code for you."
 msgstr ""
 
 #: build/docs.js:1
@@ -4376,7 +4552,7 @@ msgid "Order notifications not firing at all"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Integrations page — WooCommerce card must be enabled"
+msgid "Integrations page - WooCommerce card must be enabled"
 msgstr ""
 
 #: build/docs.js:1
@@ -4388,7 +4564,7 @@ msgid "Customer doesn't get the message but logs show it sent"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Billing phone is missing the country code — see the section above"
+msgid "Billing phone is missing the country code - see the section above"
 msgstr ""
 
 #: build/docs.js:1
@@ -4400,7 +4576,7 @@ msgid "{tracking_number} or {delivery_date} is always empty"
 msgstr ""
 
 #: build/docs.js:1
-msgid "These read from post meta set by a separate shipping/delivery-date plugin — if you don't use one, these variables stay blank."
+msgid "These read from post meta set by a separate shipping/delivery-date plugin - if you don't use one, these variables stay blank."
 msgstr ""
 
 #: build/docs.js:1
@@ -4412,7 +4588,7 @@ msgid "All Guides"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Download this category as a .txt file — share with ChatGPT or Claude for help"
+msgid "Download this category as a .txt file - share with ChatGPT or Claude for help"
 msgstr ""
 
 #: build/docs.js:1
@@ -4436,7 +4612,7 @@ msgid "or"
 msgstr ""
 
 #: build/docs.js:1
-msgid " — they can walk you through it in your language."
+msgid " - they can walk you through it in your language."
 msgstr ""
 
 #: build/docs.js:1
@@ -4798,7 +4974,7 @@ msgid "Follow on X"
 msgstr ""
 
 #: build/help.js:1
-msgid "CAPTAIN INFOTECH"
+msgid "CAPTAIN INFOKIT"
 msgstr ""
 
 #: build/help.js:1
@@ -4806,7 +4982,7 @@ msgid "Facebook Page"
 msgstr ""
 
 #: build/help.js:1
-msgid "Follow Captain InfoTech on Facebook for announcements, news, and community discussions."
+msgid "Follow Captain InfoKit on Facebook for announcements, news, and community discussions."
 msgstr ""
 
 #: build/help.js:1
@@ -4863,7 +5039,7 @@ msgid "Has templates"
 msgstr ""
 
 #: build/integration-detail.js:1
-msgid "Templates for this trigger — pick one per form in that form's own settings:"
+msgid "Templates for this trigger - pick one per form in that form's own settings:"
 msgstr ""
 
 #: build/integration-detail.js:1
@@ -5297,6 +5473,18 @@ msgstr ""
 
 #: build/settings.js:1
 msgid "Configure your WhatsApp Cloud API credentials."
+msgstr ""
+
+#: build/settings.js:1
+msgid "Watch Setup Video"
+msgstr ""
+
+#: build/settings.js:1
+msgid "Saved token is hidden for security. Type a new one to change it."
+msgstr ""
+
+#: build/settings.js:1
+msgid "A token is already saved and hidden for security. Type a new one here to replace it."
 msgstr ""
 
 #: build/settings.js:1

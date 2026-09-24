@@ -45,7 +45,16 @@
 		var button  = widget.querySelector( '.capf-cw-button' );
 		var popup   = widget.querySelector( '.capf-cw-popup' );
 		var closeBt = widget.querySelector( '.capf-cw-popup-close' );
-		var agents  = widget.querySelectorAll( '.capf-cw-agent' );
+		var agents  = widget.querySelectorAll( '.capf-cw-agent, .capf-cw-mc-cta' );
+		var timeEl  = widget.querySelector( '[data-capf-mc-time]' );
+
+		if ( timeEl ) {
+			try {
+				timeEl.textContent = new Date().toLocaleTimeString( [], { hour: 'numeric', minute: '2-digit' } );
+			} catch ( e ) {
+				// Intl not available — leave the placeholder empty rather than error.
+			}
+		}
 
 		function openPopup() {
 			if ( popup ) {

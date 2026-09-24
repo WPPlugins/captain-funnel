@@ -19,7 +19,7 @@ class CAPF_Integration_UserRegistration extends CAPF_Integration_Base {
 	public function get_slug(): string     { return 'user_registration'; }
 	public function get_label(): string    { return 'User Registration'; }
 	public function get_category(): string { return 'User Registration'; }
-	public function get_plugin_file(): string { return ''; } // WordPress core — always active.
+	public function get_plugin_file(): string { return ''; } // WordPress core - always active.
 
 	public function get_triggers(): array {
 		$base_vars = array(
