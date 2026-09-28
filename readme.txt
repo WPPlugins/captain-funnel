@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, automation, notifications, whatsapp cloud api
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -275,6 +275,15 @@ No data is collected, stored, or shared by the plugin author. All API credential
 The full source code, including build tools, is included in the plugin package under the `src/` directory. Build instructions are provided in `package.json`.
 
 == Changelog ==
+
+= 1.2.2 (28/09/2026) =
+* Improvement: Integrations : The Integration Editor page now shows the integration's own name and icon in its header, so it is clear which integration you are configuring.
+* Improvement: Dark mode : Fixed several places where colors did not adapt correctly in dark mode, including the Integrations page's Installed status, the per-integration YouTube tutorial button, and the Quick Support panel's Free badge and tool icons.
+* Improvement: Rebranded plugin credit, documentation links, and social links to Captain InfoKit.
+* Fix: Dashboard : Fixed a layout issue where the Getting Started panel could overlap the page on narrower browser windows.
+* Fix: Message Logs : The table can now be scrolled horizontally on narrower screens instead of cutting off columns.
+* Fix: Quick Support : The panel now always shows the currently installed plugin version instead of a fixed number.
+* Removed: Removed a one-time notice about the Elementor Forms 1.1.0 change, no longer needed for current installs.
 
 = 1.2.1 (24/09/2026) =
 * New: Ninja Forms : Added a new integration, sends a WhatsApp notification when any Ninja Forms form is submitted.
