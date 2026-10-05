@@ -3,7 +3,7 @@
  * Fluent Forms native "Integration Feed" provider for Captain Funnel.
  *
  * This is what makes a "WhatsApp (Captain Funnel)" option appear under a
- * Fluent Forms form's own Settings → Integrations → Add New Integration —
+ * Fluent Forms form's own Settings → Integrations → Add New Integration -
  * the same mechanism Fluent Forms' own Mailchimp/CRM/Slack add-ons use.
  * Only loaded when Fluent Forms itself is active (guarded by the caller).
  *
@@ -42,7 +42,7 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 
 	/**
 	 * Whether Captain Funnel's WhatsApp API is connected. Credentials live
-	 * in WA Funnel → Settings (shared across every integration) — there is
+	 * in Captain Funnel → Settings (shared across every integration) - there is
 	 * nothing separate to "connect" here, so this just reflects that
 	 * connection instead of asking for a duplicate API key.
 	 */
@@ -55,9 +55,9 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 		return array(
 			'logo'             => $this->logo,
 			'menu_title'       => __( 'WhatsApp (Captain Funnel) Settings', 'captain-funnel' ),
-			'menu_description' => __( 'WhatsApp is connected once, site-wide, in WA Funnel → Settings - there is nothing to configure here.', 'captain-funnel' ),
-			'valid_message'    => __( 'Connected via WA Funnel → Settings.', 'captain-funnel' ),
-			'invalid_message'  => __( 'Not connected yet - go to WA Funnel → Settings first.', 'captain-funnel' ),
+			'menu_description' => __( 'WhatsApp is connected once, site-wide, in Captain Funnel → Settings - there is nothing to configure here.', 'captain-funnel' ),
+			'valid_message'    => __( 'Connected via Captain Funnel → Settings.', 'captain-funnel' ),
+			'invalid_message'  => __( 'Not connected yet - go to Captain Funnel → Settings first.', 'captain-funnel' ),
 			'save_button_text' => __( 'Save Settings', 'captain-funnel' ),
 			'fields'           => array(),
 			'hide_on_valid'    => false,
@@ -77,7 +77,7 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 	public function saveGlobalSettings( $settings ) {
 		wp_send_json_success(
 			array(
-				'message' => __( 'WhatsApp (Captain Funnel) is managed from WA Funnel → Settings.', 'captain-funnel' ),
+				'message' => __( 'WhatsApp (Captain Funnel) is managed from Captain Funnel → Settings.', 'captain-funnel' ),
 				'status'  => $this->is_capf_connected(),
 			),
 			200
@@ -95,7 +95,7 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 			'is_active'             => $this->isConfigured(),
 			'configure_title'       => __( 'WhatsApp not connected yet', 'captain-funnel' ),
 			'global_configure_url'  => admin_url( 'admin.php?page=capf-dashboard#/settings' ),
-			'configure_message'     => __( 'Connect your WhatsApp API credentials in WA Funnel → Settings first.', 'captain-funnel' ),
+			'configure_message'     => __( 'Connect your WhatsApp API credentials in Captain Funnel → Settings first.', 'captain-funnel' ),
 			'configure_button_text' => __( 'Go to Settings', 'captain-funnel' ),
 		);
 		return $integrations;
@@ -132,7 +132,7 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 					'label'    => __( 'Template', 'captain-funnel' ),
 					'required' => true,
 					'options'  => $options,
-					'tips'     => __( 'Manage templates in WA Funnel → Integrations → Fluent Forms.', 'captain-funnel' ),
+					'tips'     => __( 'Manage templates in Captain Funnel → Integrations → Fluent Forms.', 'captain-funnel' ),
 					'component'=> 'select',
 				),
 				array(
@@ -150,7 +150,7 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 	 * Fluent Forms' IntegrationManagerController requires this for providers
 	 * that offer a dynamic list of remote merge/list fields (e.g. a
 	 * Mailchimp list's custom fields). Captain Funnel has no such remote
-	 * list — templates are managed entirely in WA Funnel → Integrations —
+	 * list - templates are managed entirely in Captain Funnel → Integrations -
 	 * so this is a no-op that returns nothing to merge.
 	 *
 	 * @param array $list   Existing merge fields, if any.

@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin menu — registers Captain Funnel's top-level and submenu pages.
+ * Admin menu - registers Captain Funnel's top-level and submenu pages.
  *
  * Split out of admin/class-capf-admin.php into its own file so the menu
  * registration (and the plugins-list links in class-capf-plugin-links.php,
@@ -35,7 +35,7 @@ class CAPF_Menu {
 	 *
 	 * The menu icon itself is set here as a background-image (rather than
 	 * being passed to add_menu_page()) so WP core doesn't recolor it via its
-	 * CSS filter for the active admin colour scheme — our logo ships with
+	 * CSS filter for the active admin colour scheme - our logo ships with
 	 * its own fixed colours.
 	 */
 	public function print_menu_icon_css() {
@@ -63,7 +63,7 @@ class CAPF_Menu {
 			'manage_options',
 			'capf-dashboard',
 			array( $this, 'render_app_page' ),
-			// Fix: pass 'none' here — WP core recolors base64/SVG icon_url
+			// Fix: pass 'none' here - WP core recolors base64/SVG icon_url
 			// menu icons via CSS filter to match the active admin colour
 			// scheme. The real icon is set via background-image CSS in
 			// print_menu_icon_css() instead, so our logo keeps its own colours.
@@ -79,7 +79,7 @@ class CAPF_Menu {
 		add_submenu_page( 'capf-dashboard', esc_html__( 'Broadcasts', 'captain-funnel' ),  esc_html__( 'Broadcasts', 'captain-funnel' ),     'manage_options', 'capf-broadcasts',    array( $this, 'render_app_page' ) );
 		add_submenu_page( 'capf-dashboard', esc_html__( 'Message Logs', 'captain-funnel' ), esc_html__( 'Logs', 'captain-funnel' ),           'manage_options', 'capf-logs',          array( $this, 'render_app_page' ) );
 
-		// Extra Options — Help, Roll Back, Our Products (rendered inside the React app; not shown as their own WP submenu rows).
+		// Extra Options - Help, Roll Back, Our Products (rendered inside the React app; not shown as their own WP submenu rows).
 		add_submenu_page( '', esc_html__( 'Help', 'captain-funnel' ),         esc_html__( 'Help', 'captain-funnel' ),         'manage_options', 'capf-help',          array( $this, 'render_app_page' ) );
 		add_submenu_page( '', esc_html__( 'Roll Back', 'captain-funnel' ),    esc_html__( 'Roll Back', 'captain-funnel' ),    'manage_options', 'capf-rollback',      array( $this, 'render_app_page' ) );
 		add_submenu_page( '', esc_html__( 'Our Products', 'captain-funnel' ), esc_html__( 'Our Products', 'captain-funnel' ), 'manage_options', 'capf-our-products',  array( $this, 'render_app_page' ) );

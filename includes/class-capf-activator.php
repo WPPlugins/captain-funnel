@@ -20,6 +20,11 @@ class CAPF_Activator {
 	 * Run on activation.
 	 */
 	public static function activate() {
+		// The templates migration has to run before the table definitions are
+		// applied. If the new columns are added first, the migration would see
+		// them, stop early, and never backfill the old rows or replace the old
+		// unique key. It does nothing on a fresh install (no table yet).
+		self::maybe_upgrade_templates_table();
 		self::create_tables();
 		self::maybe_upgrade_tables();
 		self::schedule_cron();
@@ -47,7 +52,8 @@ class CAPF_Activator {
 			PRIMARY KEY (id),
 			KEY order_id (order_id),
 			KEY status (status),
-			KEY integration_slug (integration_slug)
+			KEY integration_slug (integration_slug),
+			KEY created_at (created_at)
 		) {$charset_collate};";
 
 		// ── wp_capf_funnels ───────────────────────────────────────────────────
@@ -77,7 +83,7 @@ class CAPF_Activator {
 			KEY funnel_id (funnel_id)
 		) {$charset_collate};";
 
-		// ── wp_capf_templates — unified template store ─────────────────────────
+		// ── wp_capf_templates - unified template store ─────────────────────────
 		// Each row is one NAMED template (e.g. "Welcome", "Follow-up") for a
 		// given integration + trigger. A form/action picks a template by its
 		// template_label; each named template owns its own full message
@@ -101,7 +107,7 @@ class CAPF_Activator {
 			UNIQUE KEY integration_trigger_label (integration_slug, trigger_key, template_label)
 		) {$charset_collate};";
 
-		// ── wp_capf_broadcasts — Bulk WhatsApp broadcast campaigns ─────────────
+		// ── wp_capf_broadcasts - Bulk WhatsApp broadcast campaigns ─────────────
 		// (e.g. "Black Friday Sale", "Monthly Newsletter") with their own
 		// optional WhatsApp Cloud API credentials, template, and schedule.
 		$table_broadcasts = $wpdb->prefix . 'capf_broadcasts';
@@ -130,7 +136,7 @@ class CAPF_Activator {
 			KEY status (status)
 		) {$charset_collate};";
 
-		// ── wp_capf_broadcast_contacts — recipients for a broadcast ────────────
+		// ── wp_capf_broadcast_contacts - recipients for a broadcast ────────────
 		$table_bcontacts = $wpdb->prefix . 'capf_broadcast_contacts';
 		$sql_bcontacts   = "CREATE TABLE IF NOT EXISTS {$table_bcontacts} (
 			id            BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -146,7 +152,7 @@ class CAPF_Activator {
 			KEY status (status)
 		) {$charset_collate};";
 
-		// ── wp_capf_broadcast_runs — history of every batch send "call" for a
+		// ── wp_capf_broadcast_runs - history of every batch send "call" for a
 		// broadcast (manual click or automatic/cron tick), with when + counts,
 		// so users can see exactly which day/time an event fired and filter it.
 		$table_bruns = $wpdb->prefix . 'capf_broadcast_runs';
@@ -212,6 +218,16 @@ class CAPF_Activator {
 			);
 		}
 
+		// Index used by the log retention cleanup and by date sorting.
+		$logs_table = $wpdb->prefix . 'capf_logs';
+		$has_index  = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare( "SHOW INDEX FROM %i WHERE Key_name = 'created_at'", $logs_table )
+		);
+		if ( empty( $has_index ) ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+			$wpdb->query( $wpdb->prepare( 'ALTER TABLE %i ADD INDEX created_at (created_at)', $logs_table ) );
+		}
+
 		self::maybe_upgrade_templates_table();
 	}
 
@@ -224,46 +240,76 @@ class CAPF_Activator {
 	 * every pre-existing row as its integration's "default" template using
 	 * whatever message settings that integration had saved under the old
 	 * capf_integration_settings option (so nobody's existing single template
-	 * silently stops working after the update), then widens the unique key
-	 * to (integration_slug, trigger_key, template_label).
+	 * silently stops working after the update), then replaces the old unique
+	 * key with (integration_slug, trigger_key, template_label).
+	 *
+	 * The migration is safe to repeat. It is needed when the old unique key
+	 * `integration_trigger` still exists, which also covers sites where the
+	 * new columns were already added without the backfill and key change.
 	 */
 	private static function maybe_upgrade_templates_table() {
 		global $wpdb;
 		$table = $wpdb->prefix . 'capf_templates';
 
-		$col = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-			$wpdb->prepare( "SHOW COLUMNS FROM %i LIKE 'template_label'", $table )
-		);
-
-		if ( ! empty( $col ) ) {
-			return; // Already migrated.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) );
+		if ( empty( $exists ) ) {
+			return; // Fresh install - the table is created with the final schema.
 		}
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
-		$wpdb->query(
-			$wpdb->prepare(
-				"ALTER TABLE %i
-					ADD COLUMN `template_label` VARCHAR(100) NOT NULL DEFAULT %s AFTER `trigger_key`,
-					ADD COLUMN `message_type` VARCHAR(10) NOT NULL DEFAULT %s AFTER `template_body`,
-					ADD COLUMN `template_name` VARCHAR(200) NOT NULL DEFAULT %s AFTER `message_type`,
-					ADD COLUMN `template_language` VARCHAR(20) NOT NULL DEFAULT %s AFTER `template_name`,
-					ADD COLUMN `template_no_variables` TINYINT(1) NOT NULL DEFAULT 0 AFTER `template_language`",
-				$table,
-				'default',
-				'text',
-				'',
-				'en_US'
+		$has_label = ! empty(
+			$wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->prepare( "SHOW COLUMNS FROM %i LIKE 'template_label'", $table )
+			)
+		);
+		$has_old_key = ! empty(
+			$wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->prepare( "SHOW INDEX FROM %i WHERE Key_name = 'integration_trigger'", $table )
 			)
 		);
 
+		if ( $has_label && ! $has_old_key ) {
+			return; // Already migrated.
+		}
+
+		if ( ! $has_label ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+			$wpdb->query(
+				$wpdb->prepare(
+					"ALTER TABLE %i
+						ADD COLUMN `template_label` VARCHAR(100) NOT NULL DEFAULT %s AFTER `trigger_key`,
+						ADD COLUMN `message_type` VARCHAR(10) NOT NULL DEFAULT %s AFTER `template_body`,
+						ADD COLUMN `template_name` VARCHAR(200) NOT NULL DEFAULT %s AFTER `message_type`,
+						ADD COLUMN `template_language` VARCHAR(20) NOT NULL DEFAULT %s AFTER `template_name`,
+						ADD COLUMN `template_no_variables` TINYINT(1) NOT NULL DEFAULT 0 AFTER `template_language`",
+					$table,
+					'default',
+					'text',
+					'',
+					'en_US'
+				)
+			);
+		}
+
 		// Backfill each pre-existing row's message settings from the old
 		// per-integration option, so it keeps working exactly as before.
+		// When the columns were added just now, every row is a pre-existing
+		// one. When they were already there (added without a backfill), only
+		// rows still holding the column defaults are filled in, so message
+		// settings saved from the Integrations screen are not overwritten.
 		$old_settings = (array) get_option( 'capf_integration_settings', array() );
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, integration_slug FROM %i', $table ) );
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, integration_slug, message_type, template_name, template_no_variables FROM %i', $table ) );
 
-		foreach ( $rows as $row ) {
+		foreach ( (array) $rows as $row ) {
+			if ( $has_label ) {
+				$still_default = ( 'text' === $row->message_type && '' === (string) $row->template_name && empty( $row->template_no_variables ) );
+				if ( ! $still_default ) {
+					continue;
+				}
+			}
+
 			$cfg = (array) ( $old_settings[ $row->integration_slug ] ?? array() );
 			$wpdb->update(
 				$table,
@@ -279,12 +325,21 @@ class CAPF_Activator {
 			);
 		}
 
-		// Old unique key was (integration_slug, trigger_key) — widen it to
-		// include template_label so multiple named templates can coexist.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
-		$wpdb->query( $wpdb->prepare( 'ALTER TABLE %i DROP INDEX integration_trigger', $table ) );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
-		$wpdb->query( $wpdb->prepare( 'ALTER TABLE %i ADD UNIQUE KEY integration_trigger_label (integration_slug, trigger_key, template_label)', $table ) );
+		// Add the wider unique key first, then drop the old one, so the table
+		// is never left without a unique constraint.
+		$has_new_key = ! empty(
+			$wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->prepare( "SHOW INDEX FROM %i WHERE Key_name = 'integration_trigger_label'", $table )
+			)
+		);
+		if ( ! $has_new_key ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+			$wpdb->query( $wpdb->prepare( 'ALTER TABLE %i ADD UNIQUE KEY integration_trigger_label (integration_slug, trigger_key, template_label)', $table ) );
+		}
+		if ( $has_old_key ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+			$wpdb->query( $wpdb->prepare( 'ALTER TABLE %i DROP INDEX integration_trigger', $table ) );
+		}
 	}
 
 	/**

@@ -3,7 +3,7 @@
  * Plugin Name:       Captain Funnel
  * Plugin URI:        https://wordpress.org/plugins/captain-funnel
  * Description:       Send automated WhatsApp messages to customers for WooCommerce orders and form submissions via the official Meta WhatsApp Cloud API.
- * Version:           1.2.2
+ * Version:           1.2.3
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            devangvachheta
@@ -26,23 +26,57 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'CAPF_VERSION', '1.2.2' );
+define( 'CAPF_VERSION', '1.2.3' );
 define( 'CAPF_PLUGIN_FILE', __FILE__ );
 define( 'CAPF_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CAPF_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'CAPF_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 
 /**
+ * Declare compatibility with WooCommerce High-Performance Order Storage.
+ * Order data is read through the WC_Order API, not through post meta.
+ */
+add_action(
+	'before_woocommerce_init',
+	function () {
+		if ( class_exists( '\\Automattic\\WooCommerce\\Utilities\\FeaturesUtil' ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', CAPF_PLUGIN_FILE, true );
+		}
+	}
+);
+
+/**
+ * Warn on the plugin's own screens when WP-Cron is switched off.
+ * Messages are sent through WP-Cron, so without a server cron job calling
+ * wp-cron.php they stay in the pending state.
+ */
+function capf_wp_cron_disabled_notice() {
+	if ( ! defined( 'DISABLE_WP_CRON' ) || ! DISABLE_WP_CRON || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || false === strpos( (string) $screen->id, 'capf' ) ) {
+		return;
+	}
+	?>
+	<div class="notice notice-warning is-dismissible">
+		<p><?php esc_html_e( 'WP-Cron is disabled on this site (DISABLE_WP_CRON). Captain Funnel sends WhatsApp messages through WP-Cron, so messages stay pending unless a server cron job calls wp-cron.php regularly.', 'captain-funnel' ); ?></p>
+	</div>
+	<?php
+}
+
+/**
  * Show admin notice for any enabled integration whose plugin is missing.
  * Only fires if the user has actually enabled that integration in settings.
- * WooCommerce (and every other integration) follows this same pattern —
+ * WooCommerce (and every other integration) follows this same pattern -
  * no more hard-coded global WooCommerce notice.
  *
  * Fix: this used to keep its own hardcoded slug => [label, plugin_file] map,
  * separate from the real integration registry. That copy had drifted out of
- * sync — e.g. its key 'contact_form_7' didn't match CAPF_Integration_CF7's
+ * sync - e.g. its key 'contact_form_7' didn't match CAPF_Integration_CF7's
  * actual slug 'cf7' (same mismatch for 'easy_digital' vs the real 'edd'),
- * and it was missing 'motopress' and 'user_registration' entirely — so
+ * and it was missing 'motopress' and 'user_registration' entirely - so
  * notices could show, stay stuck, or silently never fire regardless of
  * whether the plugin was actually active. Reading straight from
  * CAPF_Integration_Registry::get_all_for_api() means this always reflects
@@ -88,7 +122,7 @@ function capf_missing_plugin_notices() {
 
 /**
  * One-time admin notices for version boundaries that change existing
- * behavior — shown only to sites that actually upgrade THROUGH that
+ * behavior - shown only to sites that actually upgrade THROUGH that
  * boundary (never to fresh installs, which start directly on the latest
  * version and have nothing to be warned about). Dismissible; once
  * dismissed, stays gone for good.
@@ -151,21 +185,22 @@ function capf_flag_upgrade_notices( string $old_version ): void {
 }
 
 /**
- * Main plugin init — runs after plugins loaded.
+ * Main plugin init - runs after plugins loaded.
  *
  * Fix #1: Only the Loader is required here; it handles all other includes
  * via load_core_classes(). Previously logger, api, funnel-runner etc. were
- * required here AND inside the loader — redundant double-loading removed.
+ * required here AND inside the loader - redundant double-loading removed.
  */
 function capf_init_plugin() {
 	require_once CAPF_PLUGIN_DIR . 'includes/class-capf-loader.php';
 
-	// Show per-integration missing-plugin notices — only for enabled integrations.
+	// Show per-integration missing-plugin notices - only for enabled integrations.
 	add_action( 'admin_notices', 'capf_missing_plugin_notices' );
 	add_action( 'admin_notices', 'capf_upgrade_notices_admin_notice' );
+	add_action( 'admin_notices', 'capf_wp_cron_disabled_notice' );
 
 	// Re-run the activator (dbDelta is safe to repeat) when the plugin has
-	// been updated in-place without a deactivate/reactivate cycle — e.g. new
+	// been updated in-place without a deactivate/reactivate cycle - e.g. new
 	// tables like wp_capf_broadcasts added in a later version wouldn't
 	// otherwise get created for sites already active on an older version.
 	$capf_old_db_version = get_option( 'capf_db_version' );
@@ -174,7 +209,7 @@ function capf_init_plugin() {
 		CAPF_Activator::activate();
 
 		// Only for actual upgrades (an existing site with a real previous
-		// version) — never for a brand-new install, which starts directly
+		// version) - never for a brand-new install, which starts directly
 		// on the current version and has no prior behavior to warn about.
 		if ( $capf_old_db_version ) {
 			capf_flag_upgrade_notices( (string) $capf_old_db_version );
@@ -183,6 +218,12 @@ function capf_init_plugin() {
 
 	$loader = new CAPF_Loader();
 	$loader->run();
+
+	// Re-create the recurring event if it went missing (for example after a
+	// cron option reset or a migration). Without it nothing is dispatched.
+	if ( ! wp_next_scheduled( 'capf_process_scheduled_messages' ) ) {
+		wp_schedule_event( time() + MINUTE_IN_SECONDS, 'hourly', 'capf_process_scheduled_messages' );
+	}
 }
 add_action( 'plugins_loaded', 'capf_init_plugin' );
 

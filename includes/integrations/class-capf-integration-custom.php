@@ -1,6 +1,6 @@
 <?php
 /**
- * Custom Automation integration — WordPress core events + webhook trigger.
+ * Custom Automation integration - WordPress core events + webhook trigger.
  *
  * @package captain-funnel
  * @license     GPL-2.0-or-later https://www.gnu.org/licenses/gpl-2.0.html
@@ -70,7 +70,8 @@ class CAPF_Integration_Custom extends CAPF_Integration_Base {
 
 	public function register_hooks(): void {
 		add_action( 'transition_post_status', array( $this, 'on_post_published' ), 10, 3 );
-		add_action( 'comment_approved_',      array( $this, 'on_comment_approved' ), 10, 2 );
+		add_action( 'transition_comment_status', array( $this, 'on_comment_transition' ), 10, 3 );
+		add_action( 'comment_post',           array( $this, 'on_comment_posted' ), 10, 2 );
 		add_action( 'set_user_role',          array( $this, 'on_role_changed' ), 10, 3 );
 		add_action( 'capf_webhook_trigger',    array( $this, 'on_webhook' ), 10, 2 );
 
@@ -83,8 +84,16 @@ class CAPF_Integration_Custom extends CAPF_Integration_Base {
 		if ( 'publish' !== $new_status || 'publish' === $old_status ) {
 			return;
 		}
-		// Skip revisions and auto-drafts.
-		if ( in_array( $post->post_type, array( 'revision', 'auto-draft', 'nav_menu_item' ), true ) ) {
+		// Skip content created by an importer.
+		if ( defined( 'WP_IMPORTING' ) && WP_IMPORTING ) {
+			return;
+		}
+
+		// Only public post types (posts, pages and public custom post types).
+		// This leaves out revisions, menu items, templates, patterns and
+		// other internal content that is also saved with the publish status.
+		$post_type_object = get_post_type_object( $post->post_type );
+		if ( ! $post_type_object || empty( $post_type_object->public ) || 'attachment' === $post->post_type ) {
 			return;
 		}
 
@@ -99,14 +108,60 @@ class CAPF_Integration_Custom extends CAPF_Integration_Base {
 		);
 
 		// Admin-only notification (no customer phone here).
-		$this->notify_admin( $this->parse_variables( $this->get_template( 'custom_post_published' ) ?: "New post published: {post_title}\n{post_url}", $vars ) );
+		$template = $this->get_template( 'custom_post_published' );
+		$body     = ! empty( $template['template_body'] ) ? $template['template_body'] : "New post published: {post_title}\n{post_url}";
+
+		$this->notify_admin( $this->parse_variables( $body, $vars ) );
 	}
 
 	// ── Comment Approved ─────────────────────────────────────────────────────
-	public function on_comment_approved( WP_Comment $comment, string $approved ): void {
-		if ( '1' !== (string) $approved && 'approve' !== $approved ) {
+
+	/**
+	 * A comment moved to the approved status (for example a moderator
+	 * approved it from the Comments screen).
+	 *
+	 * @param string     $new_status New comment status.
+	 * @param string     $old_status Previous comment status.
+	 * @param WP_Comment $comment    Comment object.
+	 */
+	public function on_comment_transition( $new_status, $old_status, $comment ): void {
+		if ( 'approved' !== $new_status || 'approved' === $old_status || ! ( $comment instanceof WP_Comment ) ) {
 			return;
 		}
+
+		$this->notify_comment_approved( $comment );
+	}
+
+	/**
+	 * A new comment was saved. Covers comments that are approved on submit,
+	 * which do not go through a status transition.
+	 *
+	 * @param int            $comment_id Comment ID.
+	 * @param int|string     $approved   1, 0 or 'spam'.
+	 */
+	public function on_comment_posted( $comment_id, $approved ): void {
+		if ( 1 !== (int) $approved || 'spam' === $approved ) {
+			return;
+		}
+
+		$comment = get_comment( (int) $comment_id );
+		if ( $comment instanceof WP_Comment ) {
+			$this->notify_comment_approved( $comment );
+		}
+	}
+
+	/**
+	 * Send the admin notification for an approved comment, once per comment.
+	 *
+	 * @param WP_Comment $comment Comment object.
+	 */
+	private function notify_comment_approved( WP_Comment $comment ): void {
+		static $notified = array();
+
+		if ( isset( $notified[ $comment->comment_ID ] ) ) {
+			return;
+		}
+		$notified[ $comment->comment_ID ] = true;
 
 		$post = get_post( $comment->comment_post_ID );
 		$vars = array(
@@ -117,18 +172,24 @@ class CAPF_Integration_Custom extends CAPF_Integration_Base {
 			'{comment_content}' => mb_substr( wp_strip_all_tags( $comment->comment_content ), 0, 100 ),
 		);
 
-		$this->notify_admin( $this->parse_variables(
-			$this->get_template( 'custom_comment_approved' ) ?: "New comment by {commenter_name} on \"{post_title}\".",
-			$vars
-		) );
+		$template = $this->get_template( 'custom_comment_approved' );
+		$body     = ! empty( $template['template_body'] ) ? $template['template_body'] : 'New comment by {commenter_name} on "{post_title}".';
+
+		$this->notify_admin( $this->parse_variables( $body, $vars ) );
 	}
 
 	// ── User Role Changed ─────────────────────────────────────────────────────
 	public function on_role_changed( int $user_id, string $new_role, array $old_roles ): void {
+		// A new user gets a role through the same hook with no previous role.
+		// That is a registration, not a role change.
+		if ( empty( $old_roles ) ) {
+			return;
+		}
+
 		$user  = get_user_by( 'id', $user_id );
 		if ( ! $user ) { return; }
 
-		$phone = preg_replace( '/[^0-9]/', '', get_user_meta( $user_id, 'billing_phone', true ) );
+		$phone = CAPF_WhatsApp_API::normalize_phone( (string) get_user_meta( $user_id, 'billing_phone', true ) );
 		$vars  = array(
 			'{user_name}'  => $user->display_name,
 			'{user_email}' => $user->user_email,
@@ -151,7 +212,7 @@ class CAPF_Integration_Custom extends CAPF_Integration_Base {
 
 	// ── Webhook ───────────────────────────────────────────────────────────────
 	public function on_webhook( string $phone, array $vars ): void {
-		$phone = preg_replace( '/[^0-9]/', '', $phone );
+		$phone = CAPF_WhatsApp_API::normalize_phone( $phone );
 		if ( ! empty( $phone ) ) {
 			$this->fire_trigger( 'custom_webhook', $phone, $vars );
 		}
@@ -182,8 +243,19 @@ class CAPF_Integration_Custom extends CAPF_Integration_Base {
 	}
 
 	public function rest_trigger_callback( WP_REST_Request $request ): WP_REST_Response {
-		$phone   = sanitize_text_field( $request->get_param( 'phone' ) );
+		$phone   = CAPF_WhatsApp_API::normalize_phone( sanitize_text_field( $request->get_param( 'phone' ) ) );
 		$message = sanitize_textarea_field( $request->get_param( 'message' ) );
+
+		if ( strlen( $phone ) < 7 || strlen( $phone ) > 15 ) {
+			return new WP_REST_Response(
+				array(
+					'success' => false,
+					'message' => __( 'Invalid phone number.', 'captain-funnel' ),
+				),
+				400
+			);
+		}
+
 		do_action( 'capf_webhook_trigger', $phone, array( '{message}' => $message ) );
 		return new WP_REST_Response( array( 'success' => true ), 200 );
 	}

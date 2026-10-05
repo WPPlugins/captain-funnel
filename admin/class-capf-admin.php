@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin — registers menu pages, enqueues React app, handles unified AJAX.
+ * Admin - registers menu pages, enqueues React app, handles unified AJAX.
  *
  * @package captain-funnel
  * @license     GPL-2.0-or-later https://www.gnu.org/licenses/gpl-2.0.html
@@ -20,15 +20,15 @@ class CAPF_Admin {
 	 * Register all admin hooks.
 	 */
 	public function init() {
-		// Menu registration now lives in its own class — see
-		// admin/wp-menu/class-capf-menu.php — instantiated from the loader
+		// Menu registration now lives in its own class - see
+		// admin/wp-menu/class-capf-menu.php - instantiated from the loader
 		// alongside this one.
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_action( 'wp_ajax_capf_react_ajax', array( $this, 'handle_react_ajax' ) );
 	}
 
 	/**
-	 * Enqueue React app assets — only on plugin pages.
+	 * Enqueue React app assets - only on plugin pages.
 	 * FIX: Correct WP submenu hook format: {parent_slug}_page_{submenu_slug}
 	 * FIX: Use wp-element (not react/react-dom) so WP 6.x React globals are available.
 	 *
@@ -43,7 +43,7 @@ class CAPF_Admin {
 			'capf-dashboard_page_capf-funnels',
 			'capf-dashboard_page_capf-broadcasts',
 			'capf-dashboard_page_capf-logs',
-			// Extra Options pages — hidden (no parent menu), so WP hooks these as admin_page_*.
+			// Extra Options pages - hidden (no parent menu), so WP hooks these as admin_page_*.
 			'admin_page_capf-help',
 			'admin_page_capf-rollback',
 			'admin_page_capf-our-products',
@@ -54,7 +54,7 @@ class CAPF_Admin {
 		}
 
 		// Cache-bust against the actual file's last-modified time, not just
-		// CAPF_VERSION — otherwise rebuilding the JS/CSS without bumping the
+		// CAPF_VERSION - otherwise rebuilding the JS/CSS without bumping the
 		// plugin version (e.g. patch fixes between releases) means browsers
 		// keep serving an old cached copy of the same ?ver=X.Y.Z URL.
 		$capf_css_path = CAPF_PLUGIN_DIR . 'build/capf-react-app.css';
@@ -66,7 +66,7 @@ class CAPF_Admin {
 		wp_enqueue_style( 'capf-react-app-css' );
 
 		// The compiled bundle (capf-react-app.js) ships with React 18 bundled inside.
-		// DO NOT list wp-element here — that would load a second React instance from
+		// DO NOT list wp-element here - that would load a second React instance from
 		// WordPress core (potentially React 19 in WP 7.x), causing the fatal
 		// "recentlyCreatedOwnerStacks" conflict. wp-i18n is safe as it has no React dep.
 		wp_register_script( 'capf-react-app-js', CAPF_PLUGIN_URL . 'build/capf-react-app.js', array( 'wp-i18n' ), $capf_js_ver, true );
@@ -83,6 +83,7 @@ class CAPF_Admin {
 				'version'    => CAPF_VERSION,
 				'home_url'   => home_url(),
 				'wp_version' => get_bloginfo( 'version' ),
+				'site_timezone' => wp_timezone_string(),
 				'page'       => sanitize_key( $_GET['page'] ?? 'capf-dashboard' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			)
 		);
@@ -91,8 +92,8 @@ class CAPF_Admin {
 	}
 
 	// =========================================================================
-	// Unified AJAX — single endpoint, routed by 'type' field.
-	// FIX: wp_die() only once at the end — removed duplicate calls inside methods.
+	// Unified AJAX - single endpoint, routed by 'type' field.
+	// FIX: wp_die() only once at the end - removed duplicate calls inside methods.
 	// =========================================================================
 
 	/**
@@ -144,6 +145,8 @@ class CAPF_Admin {
 			case 'send_broadcast_batch':      $this->ajax_send_broadcast_batch();      break;
 			case 'get_broadcast_runs':        $this->ajax_get_broadcast_runs();        break;
 			case 'test_broadcast_connection': $this->ajax_test_broadcast_connection(); break;
+			case 'get_webhook_info':          $this->ajax_get_webhook_info();          break;
+			case 'regenerate_webhook_key':    $this->ajax_regenerate_webhook_key();    break;
 			case 'get_chat_widget_settings':  $this->ajax_get_chat_widget_settings();  break;
 			case 'save_chat_widget_settings': $this->ajax_save_chat_widget_settings(); break;
 			default:
@@ -166,7 +169,7 @@ class CAPF_Admin {
 	// ── Settings ──────────────────────────────────────────────────────────────
 
 	/**
-	 * Mask a sensitive token for display — shows only last 4 chars.
+	 * Mask a sensitive token for display - shows only last 4 chars.
 	 *
 	 * @param string $token Raw token value.
 	 * @return string
@@ -190,17 +193,22 @@ class CAPF_Admin {
 		$woocommerce_active  = $woocommerce ? $woocommerce->is_available() : false;
 
 		wp_send_json_success( array(
-			// Fix #4: Never send the raw token to the browser — send a masked version.
+			// Fix #4: Never send the raw token to the browser - send a masked version.
 			// The React UI shows this for UX confirmation; actual token stays server-side.
 			'access_token'        => $this->mask_token( $token ),
 			'access_token_is_set' => ! empty( $token ),
 			'phone_number_id'     => sanitize_text_field( $settings['phone_number_id']     ?? '' ),
 			'business_account_id' => sanitize_text_field( $settings['business_account_id'] ?? '' ),
 			'admin_phone'         => sanitize_text_field( $settings['admin_phone']         ?? '' ),
-			'enabled_statuses'    => (array) ( $settings['enabled_statuses'] ?? array() ),
+			// Until the settings are saved for the first time every status is active,
+			// so show every status as selected. A saved empty list means none.
+			'enabled_statuses'    => array_key_exists( 'enabled_statuses', $settings )
+				? (array) $settings['enabled_statuses']
+				: array( 'pending', 'processing', 'on-hold', 'completed', 'cancelled', 'refunded', 'failed' ),
+			'default_country_code' => sanitize_text_field( $settings['default_country_code'] ?? '' ),
 			'require_phone'       => ! empty( $settings['require_phone'] ),
 			'woocommerce_active'  => $woocommerce_active,
-			// Fix: Message Type toggle — 'text' (free-form, requires 24h customer
+			// Fix: Message Type toggle - 'text' (free-form, requires 24h customer
 			// service window) or 'template' (pre-approved, deliverable anytime).
 			'message_type'           => ( 'template' === ( $settings['message_type'] ?? 'text' ) ) ? 'template' : 'text',
 			'template_name'          => sanitize_text_field( $settings['template_name']        ?? '' ),
@@ -222,7 +230,7 @@ class CAPF_Admin {
 		$incoming_token = sanitize_text_field( $incoming['access_token'] ?? '' );
 
 		// Fix #4: If the React UI sends back the masked placeholder (starts with '***'),
-		// the user did not change the token — preserve the existing stored value.
+		// the user did not change the token - preserve the existing stored value.
 		if ( ! empty( $incoming_token ) && strpos( $incoming_token, '***' ) !== 0 ) {
 			$settings['access_token'] = $incoming_token;
 		}
@@ -233,7 +241,10 @@ class CAPF_Admin {
 		$settings['enabled_statuses']    = array_map( 'sanitize_key', (array) ( $incoming['enabled_statuses'] ?? array() ) );
 		$settings['require_phone']       = ! empty( $incoming['require_phone'] );
 
-		// Fix: Message Type toggle — 'text' or 'template'.
+		// Calling code added to local phone numbers (digits only, e.g. 91 or 1).
+		$settings['default_country_code'] = substr( preg_replace( '/[^0-9]/', '', (string) ( $incoming['default_country_code'] ?? '' ) ), 0, 4 );
+
+		// Fix: Message Type toggle - 'text' or 'template'.
 		$incoming_type             = sanitize_text_field( $incoming['message_type'] ?? 'text' );
 		$settings['message_type']  = ( 'template' === $incoming_type ) ? 'template' : 'text';
 		$settings['template_name']         = sanitize_text_field( $incoming['template_name']        ?? '' );
@@ -250,7 +261,7 @@ class CAPF_Admin {
 	private function ajax_send_test_message(): void {
 		$settings    = (array) get_option( 'capf_settings', array() );
 		$phone_raw   = sanitize_text_field( wp_unslash( $_POST['phone'] ?? '' ) );
-		$phone       = preg_replace( '/[^0-9]/', '', $phone_raw );
+		$phone       = CAPF_WhatsApp_API::normalize_phone( $phone_raw );
 
 		if ( empty( $phone ) ) {
 			wp_send_json_error( array( 'message' => esc_html__( 'Please enter an Admin WhatsApp Number in Settings first.', 'captain-funnel' ) ) );
@@ -260,14 +271,14 @@ class CAPF_Admin {
 		/* translators: %s: site name */
 		$message = sprintf(
 			/* translators: %s: site name */
-		esc_html__( '👋 Hello from %s! Your WhatsApp notifications are working correctly. This is a test message from Captain Funnel.', 'captain-funnel' ),
+		esc_html__( 'Hello from %s. Your WhatsApp notifications are working correctly. This is a test message from Captain Funnel.', 'captain-funnel' ),
 			get_bloginfo( 'name' )
 		);
 
 		$result = CAPF_WhatsApp_API::send_message( $phone, $message, 'test' );
 
 		if ( $result['success'] ) {
-			wp_send_json_success( array( 'message' => esc_html__( 'Test message sent successfully!', 'captain-funnel' ) ) );
+			wp_send_json_success( array( 'message' => esc_html__( 'Test message sent successfully.', 'captain-funnel' ) ) );
 		} else {
 			wp_send_json_error( array( 'message' => esc_html( $result['response'] ?? __( 'Failed to send test message.', 'captain-funnel' ) ) ) );
 		}
@@ -277,7 +288,7 @@ class CAPF_Admin {
 	 * Test API connection.
 	 *
 	 * React sends back the masked token (***...XXXX) when the user hasn't typed
-	 * a new one — in that case we must use the token stored in the DB, not the
+	 * a new one - in that case we must use the token stored in the DB, not the
 	 * masked display value which would fail authentication.
 	 */
 	private function ajax_test_connection() {
@@ -385,7 +396,7 @@ class CAPF_Admin {
 		}
 
 		// ── Save funnel steps ────────────────────────────────────────────────────
-		// Fix: this is a JSON-encoded string, not plain text — sanitize_text_field()
+		// Fix: this is a JSON-encoded string, not plain text - sanitize_text_field()
 		// would strip tags from the raw JSON before it's decoded, corrupting any
 		// step message containing '<' or '>'. Unslash only; each field is already
 		// sanitized individually below after json_decode().
@@ -395,24 +406,49 @@ class CAPF_Admin {
 		if ( is_array( $steps ) ) {
 			$table_steps = $wpdb->prefix . 'capf_funnel_steps';
 
-			// Delete old steps for this funnel before re-inserting
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-			$wpdb->delete( $table_steps, array( 'funnel_id' => $funnel_id ), array( '%d' ) );
+			// Update steps in place, matched by position, instead of deleting and
+			// re-inserting them. Queued follow-ups refer to a step by its ID, so
+			// new IDs would make every pending message of an edited funnel do
+			// nothing. Extra old steps are removed, extra new steps are added.
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+			$existing_ids = array_map(
+				'intval',
+				(array) $wpdb->get_col(
+					$wpdb->prepare( 'SELECT id FROM %i WHERE funnel_id = %d ORDER BY sort_order ASC, id ASC', $table_steps, $funnel_id )
+				)
+			);
 
-			foreach ( $steps as $sort_order => $step ) {
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-				$wpdb->insert(
-					$table_steps,
-					array(
-						'funnel_id'        => $funnel_id,
-						'delay_value'      => absint( $step['delay_value'] ?? 0 ),
-						'delay_unit'       => sanitize_key( $step['delay_unit']  ?? 'minutes' ),
-						'message_template' => sanitize_textarea_field( wp_unslash( $step['message_template'] ?? '' ) ),
-						'sort_order'       => absint( $sort_order ),
-						'status'           => 'active',
-					),
-					array( '%d', '%d', '%s', '%s', '%d', '%s' )
+			$position = 0;
+			foreach ( $steps as $step ) {
+				if ( ! is_array( $step ) ) {
+					continue;
+				}
+
+				// The browser sends JSON that was unslashed once above, so the
+				// message is only sanitized here. A second wp_unslash() would
+				// remove real backslashes from the text.
+				$row = array(
+					'delay_value'      => absint( $step['delay_value'] ?? 0 ),
+					'delay_unit'       => sanitize_key( $step['delay_unit'] ?? 'minutes' ),
+					'message_template' => sanitize_textarea_field( (string) ( $step['message_template'] ?? '' ) ),
+					'sort_order'       => $position,
+					'status'           => 'active',
 				);
+
+				if ( isset( $existing_ids[ $position ] ) ) {
+					// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+					$wpdb->update( $table_steps, $row, array( 'id' => $existing_ids[ $position ] ), array( '%d', '%s', '%s', '%d', '%s' ), array( '%d' ) );
+				} else {
+					// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+					$wpdb->insert( $table_steps, array_merge( array( 'funnel_id' => $funnel_id ), $row ), array( '%d', '%d', '%s', '%s', '%d', '%s' ) );
+				}
+
+				++$position;
+			}
+
+			foreach ( array_slice( $existing_ids, $position ) as $old_id ) {
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+				$wpdb->delete( $table_steps, array( 'id' => $old_id ), array( '%d' ) );
 			}
 		}
 
@@ -469,7 +505,7 @@ class CAPF_Admin {
 
 		// Resolve each log's integration_slug/trigger_key into a human label
 		// (e.g. "WooCommerce", "Fluent Forms") so the UI can show which
-		// plugin/source fired the message — useful once multiple triggers
+		// plugin/source fired the message - useful once multiple triggers
 		// are active and an admin needs to tell them apart at a glance.
 		$registry = CAPF_Integration_Registry::instance();
 		$label_cache = array();
@@ -495,7 +531,7 @@ class CAPF_Admin {
 	}
 
 	/**
-	 * Clear logs — either all logs, or only logs older than N days.
+	 * Clear logs - either all logs, or only logs older than N days.
 	 *
 	 * POST params:
 	 *   mode = 'all' | 'older_than'  (default 'all')
@@ -560,7 +596,7 @@ class CAPF_Admin {
 		$incoming = json_decode( $raw, true );
 
 		if ( ! is_array( $incoming ) ) {
-			wp_send_json_error( array( 'message' => 'Invalid data.' ) );
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid data.', 'captain-funnel' ) ) );
 			return;
 		}
 
@@ -577,7 +613,7 @@ class CAPF_Admin {
 		}
 
 		update_option( 'capf_integration_settings', $sanitized );
-		wp_send_json_success( array( 'message' => 'Integration message settings saved.' ) );
+		wp_send_json_success( array( 'message' => esc_html__( 'Integration message settings saved.', 'captain-funnel' ) ) );
 	}
 
 	private function ajax_get_available_triggers() {
@@ -635,7 +671,7 @@ class CAPF_Admin {
 	}
 
 	/**
-	 * Create or update a single NAMED template row — its label, body, and its
+	 * Create or update a single NAMED template row - its label, body, and its
 	 * own message settings (message_type/template_name/template_language/
 	 * template_no_variables), independent of every other named template on
 	 * the same integration + trigger.
@@ -671,7 +707,7 @@ class CAPF_Admin {
 			return;
 		}
 
-		// A different row already using this exact label on this integration+trigger? Block it —
+		// A different row already using this exact label on this integration+trigger? Block it -
 		// labels must stay unique per trigger so the per-form dropdown isn't ambiguous.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 		$clash = $wpdb->get_var(
@@ -727,24 +763,34 @@ class CAPF_Admin {
 	 * Install a specific past version of this plugin from the WordPress.org
 	 * SVN repository, then re-activate it if it was active before.
 	 *
-	 * The zip URL is not trusted as-is from the client — it must resolve to
+	 * The zip URL is not trusted as-is from the client - it must resolve to
 	 * downloads.wordpress.org and to this exact plugin's slug, so a tampered
 	 * request can't be used to install an arbitrary package.
 	 */
 	private function ajax_rollback_install() {
+		// This installs a package, so manage_options is not enough. The user
+		// must be allowed to install and update plugins, and file changes must
+		// not be disabled for the site.
+		if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'update_plugins' ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'You are not allowed to install plugins.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		if ( defined( 'DISALLOW_FILE_MODS' ) && DISALLOW_FILE_MODS ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'File modifications are disabled on this site (DISALLOW_FILE_MODS).', 'captain-funnel' ) ) );
+			return;
+		}
+
 		$version = sanitize_text_field( wp_unslash( $_POST['version'] ?? '' ) );
-		$zip_url = esc_url_raw( wp_unslash( $_POST['zip_url'] ?? '' ) );
 
 		if ( ! preg_match( '/^[0-9]+(\.[0-9]+){1,3}$/', $version ) ) {
 			wp_send_json_error( array( 'message' => esc_html__( 'Invalid version.', 'captain-funnel' ) ) );
 			return;
 		}
 
-		$expected_prefix = 'https://downloads.wordpress.org/plugin/captain-funnel.';
-		if ( 0 !== strpos( $zip_url, $expected_prefix ) || '.zip' !== substr( $zip_url, -4 ) ) {
-			wp_send_json_error( array( 'message' => esc_html__( 'Invalid package URL.', 'captain-funnel' ) ) );
-			return;
-		}
+		// The package URL is built here from the validated version. A URL sent by
+		// the browser is ignored, so the request cannot point at another package.
+		$zip_url = 'https://downloads.wordpress.org/plugin/captain-funnel.' . $version . '.zip';
 
 		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 		require_once ABSPATH . 'wp-admin/includes/class-plugin-upgrader.php';
@@ -791,7 +837,7 @@ class CAPF_Admin {
 	}
 
 	// =========================================================================
-	// Bulk Broadcasts — campaigns of WhatsApp messages sent to many contacts
+	// Bulk Broadcasts - campaigns of WhatsApp messages sent to many contacts
 	// at once (e.g. Black Friday sale, start/end-of-month reminders), each
 	// with its own credentials, template, and manual or scheduled sending.
 	// =========================================================================
@@ -828,7 +874,7 @@ class CAPF_Admin {
 			return;
 		}
 
-		// Never send the raw custom token to the browser — mask it, same as Settings.
+		// Never send the raw custom token to the browser - mask it, same as Settings.
 		$broadcast->access_token          = $this->mask_token( (string) $broadcast->access_token );
 		$broadcast->access_token_is_set   = ! empty( $broadcast->access_token );
 
@@ -861,6 +907,18 @@ class CAPF_Admin {
 		$schedule_type= ( 'scheduled' === ( $data['schedule_type'] ?? 'manual' ) ) ? 'scheduled' : 'manual';
 		$recurrence   = in_array( $data['recurrence'] ?? 'none', array( 'none', 'monthly_start', 'monthly_end' ), true ) ? $data['recurrence'] : 'none';
 
+		// The schedule is entered in the site's time zone (Settings → General) and
+		// stored as typed, which is how the cron tick compares it. A value that
+		// cannot be read would become 1970 and make the broadcast due at once.
+		$scheduled_ts = false;
+		if ( 'scheduled' === $schedule_type ) {
+			$scheduled_ts = ! empty( $data['scheduled_at'] ) ? strtotime( (string) $data['scheduled_at'] ) : false;
+			if ( false === $scheduled_ts || $scheduled_ts < strtotime( '2000-01-01' ) ) {
+				wp_send_json_error( array( 'message' => esc_html__( 'Please enter a valid date and time for the schedule.', 'captain-funnel' ) ) );
+				return;
+			}
+		}
+
 		$fields = array(
 			'name'                  => sanitize_text_field( $data['name'] ),
 			'credentials_mode'      => $creds_mode,
@@ -872,14 +930,12 @@ class CAPF_Admin {
 			'template_no_variables' => empty( $data['template_no_variables'] ) ? 0 : 1,
 			'message_body'          => sanitize_textarea_field( $data['message_body'] ?? '' ),
 			'schedule_type'         => $schedule_type,
-			'scheduled_at'          => ( 'scheduled' === $schedule_type && ! empty( $data['scheduled_at'] ) )
-				? gmdate( 'Y-m-d H:i:s', strtotime( $data['scheduled_at'] ) )
-				: null,
+			'scheduled_at'          => ( false !== $scheduled_ts ) ? gmdate( 'Y-m-d H:i:s', $scheduled_ts ) : null,
 			'recurrence'            => $recurrence,
 		);
 
 		// Only overwrite the stored token if the browser actually sent a fresh
-		// one — the "Edit" screen shows a masked value for the existing token,
+		// one - the "Edit" screen shows a masked value for the existing token,
 		// so a masked string coming back means "unchanged, keep the real one".
 		$incoming_token = isset( $data['access_token'] ) ? sanitize_text_field( $data['access_token'] ) : '';
 		if ( 'custom' === $creds_mode && '' !== $incoming_token && false === strpos( $incoming_token, '*' ) ) {
@@ -922,7 +978,7 @@ class CAPF_Admin {
 	}
 
 	/**
-	 * Bulk-add contacts — one per line, "phone" or "phone, Name" /
+	 * Bulk-add contacts - one per line, "phone" or "phone, Name" /
 	 * "phone<TAB>Name". Used for both pasted bulk numbers and a simple
 	 * CSV/TXT paste, and for adding a single contact manually (one line).
 	 */
@@ -1029,7 +1085,7 @@ class CAPF_Admin {
 
 	/**
 	 * Reset only the FAILED contacts of a broadcast back to 'pending' so
-	 * the next Send Now / cron tick retries just those — successfully
+	 * the next Send Now / cron tick retries just those - successfully
 	 * delivered contacts are left untouched, unlike "Resend to All".
 	 */
 	private function ajax_resend_failed_broadcast() {
@@ -1061,7 +1117,7 @@ class CAPF_Admin {
 	}
 
 	/**
-	 * Reset a completed broadcast so it can be sent again — puts every
+	 * Reset a completed broadcast so it can be sent again - puts every
 	 * contact back to 'pending' and zeroes sent/failed counts, without
 	 * touching the contact list itself. Used by the "Resend to All"
 	 * button once a one-time broadcast has finished sending.
@@ -1094,7 +1150,7 @@ class CAPF_Admin {
 	/**
 	 * Send one batch (CAPF_Broadcast_Runner::BATCH_SIZE contacts) right now.
 	 * The React "Send Now" button calls this repeatedly, showing a progress
-	 * bar, until 'remaining' comes back 0 — this keeps a 100-200 contact
+	 * bar, until 'remaining' comes back 0 - this keeps a 100-200 contact
 	 * broadcast from ever needing one single, timeout-prone request.
 	 */
 	private function ajax_send_broadcast_batch() {
@@ -1116,8 +1172,8 @@ class CAPF_Admin {
 	}
 
 	/**
-	 * Run history for a broadcast — "which day/time did this event fire, and
-	 * how many did it send/fail that time" — filterable by day/week/month.
+	 * Run history for a broadcast - "which day/time did this event fire, and
+	 * how many did it send/fail that time" - filterable by day/week/month.
 	 */
 	private function ajax_get_broadcast_runs() {
 		global $wpdb;
@@ -1160,7 +1216,7 @@ class CAPF_Admin {
 		$phone_number_id = sanitize_text_field( wp_unslash( $_POST['phone_number_id'] ?? '' ) );
 		$broadcast_id    = absint( $_POST['broadcast_id'] ?? 0 );
 
-		// A masked token means "unchanged" — pull the real, saved one for the test.
+		// A masked token means "unchanged" - pull the real, saved one for the test.
 		if ( '' !== $token && false !== strpos( $token, '*' ) && $broadcast_id ) {
 			$token = (string) $wpdb->get_var( $wpdb->prepare( 'SELECT access_token FROM %i WHERE id = %d', $wpdb->prefix . 'capf_broadcasts', $broadcast_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 		}
@@ -1182,6 +1238,36 @@ class CAPF_Admin {
 	}
 
 	// ── Chat Widget ───────────────────────────────────────────────────────────
+
+	/**
+	 * Webhook endpoint details for the Custom Automation integration.
+	 * The key itself is never returned here, only whether one is set.
+	 */
+	private function ajax_get_webhook_info() {
+		$settings = (array) get_option( 'capf_settings', array() );
+
+		wp_send_json_success(
+			array(
+				'endpoint' => rest_url( 'capf/v1/trigger' ),
+				'header'   => 'X-CAPF-API-Key',
+				'key_set'  => ! empty( $settings['webhook_api_key'] ),
+			)
+		);
+	}
+
+	/**
+	 * Create a new webhook API key. The full key is returned once, in this
+	 * response, and is not shown again.
+	 */
+	private function ajax_regenerate_webhook_key() {
+		$settings                    = (array) get_option( 'capf_settings', array() );
+		$key                         = wp_generate_password( 40, false, false );
+		$settings['webhook_api_key'] = $key;
+
+		update_option( 'capf_settings', $settings );
+
+		wp_send_json_success( array( 'key' => $key ) );
+	}
 
 	private function ajax_get_chat_widget_settings() {
 		$settings = CAPF_Chat_Widget::get_settings();

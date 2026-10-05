@@ -42,7 +42,7 @@ class CAPF_Integration_GravityForms extends CAPF_Integration_Base {
 	public function register_hooks(): void {
 		add_action( 'gform_after_submission', array( $this, 'on_submit' ), 10, 2 );
 
-		// Per-form "WhatsApp" settings tab — Gravity Forms has no per-field
+		// Per-form "WhatsApp" settings tab - Gravity Forms has no per-field
 		// "Add Action" step like Elementor Pro, so the equivalent place for a
 		// "which named template should this form use" picker is the form's
 		// own Settings page. Selection is stored on the form object itself
@@ -70,7 +70,7 @@ class CAPF_Integration_GravityForms extends CAPF_Integration_Base {
 
 	/**
 	 * Render the "WhatsApp" form-settings tab: enable/disable this form, and
-	 * pick which named template (from WA Funnel → Integrations → Gravity
+	 * pick which named template (from Captain Funnel → Integrations → Gravity
 	 * Forms) it sends.
 	 */
 	public function render_settings_page(): void {
@@ -110,7 +110,7 @@ class CAPF_Integration_GravityForms extends CAPF_Integration_Base {
 						<?php if ( empty( $labels ) ) : ?>
 							<p>
 								<?php esc_html_e( 'No active templates yet.', 'captain-funnel' ); ?>
-								<a href="<?php echo esc_url( admin_url( 'admin.php?page=capf-dashboard#/integrations/gravity_forms' ) ); ?>"><?php esc_html_e( 'Create one in WA Funnel → Integrations.', 'captain-funnel' ); ?></a>
+								<a href="<?php echo esc_url( admin_url( 'admin.php?page=capf-dashboard#/integrations/gravity_forms' ) ); ?>"><?php esc_html_e( 'Create one in Captain Funnel → Integrations.', 'captain-funnel' ); ?></a>
 							</p>
 						<?php else : ?>
 							<select name="capf_whatsapp_template">
@@ -118,7 +118,7 @@ class CAPF_Integration_GravityForms extends CAPF_Integration_Base {
 									<option value="<?php echo esc_attr( $label ); ?>" <?php selected( $selected, $label ); ?>><?php echo esc_html( ucwords( str_replace( array( '-', '_' ), ' ', $label ) ) ); ?></option>
 								<?php endforeach; ?>
 							</select>
-							<p class="description"><?php esc_html_e( 'Manage templates in WA Funnel → Integrations → Gravity Forms.', 'captain-funnel' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Manage templates in Captain Funnel → Integrations → Gravity Forms.', 'captain-funnel' ); ?></p>
 						<?php endif; ?>
 					</td>
 				</tr>
@@ -136,7 +136,7 @@ class CAPF_Integration_GravityForms extends CAPF_Integration_Base {
 		}
 
 		// Guard against gform_after_submission firing more than once for the
-		// same entry — a known Gravity Forms/browser quirk (double-click
+		// same entry - a known Gravity Forms/browser quirk (double-click
 		// submit, some Ajax + confirmation-redirect combinations) that would
 		// otherwise send the same WhatsApp message twice for one real
 		// submission. Uses a transient (not a static in-memory flag) so the
@@ -167,7 +167,7 @@ class CAPF_Integration_GravityForms extends CAPF_Integration_Base {
 				// GF's "International (formatted)" Phone field (GF 2.9+/3.0)
 				// stores its value as JSON: {"country":"IN","national":"...",
 				// "formatted":"...","e164":"+91..."}. The "e164" key is
-				// already the fully combined, dial-code-included number —
+				// already the fully combined, dial-code-included number -
 				// use it directly instead of the plain national-only digits,
 				// which is what a blind strip-non-digits on the raw JSON
 				// (or on the "national"/"formatted" values) would give us.

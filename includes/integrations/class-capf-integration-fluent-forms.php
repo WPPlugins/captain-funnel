@@ -45,11 +45,11 @@ class CAPF_Integration_FluentForms extends CAPF_Integration_Base {
 	public function register_hooks(): void {
 		// Fluent Forms' native per-form extension point is its "Integration
 		// Feed" system (the same mechanism its Mailchimp/CRM/Slack add-ons
-		// use) — a form can add a "WhatsApp (Captain Funnel)" feed under its
+		// use) - a form can add a "WhatsApp (Captain Funnel)" feed under its
 		// own Settings → Integrations tab and pick a template there, instead
 		// of a single site-wide hook firing for every form.
 		//
-		// Only ONE hook name is registered — never both. Fluent Forms fires
+		// Only ONE hook name is registered - never both. Fluent Forms fires
 		// 'fluentform_loaded' via do_action_deprecated(), which only emits
 		// its "deprecated hook" notice when something is actually listening
 		// on that old name; hooking it unconditionally (even as a "just in
@@ -65,11 +65,11 @@ class CAPF_Integration_FluentForms extends CAPF_Integration_Base {
 	}
 
 	/**
-	 * Fluent Forms fires its "loaded" hook during the plugins_loaded stage —
+	 * Fluent Forms fires its "loaded" hook during the plugins_loaded stage -
 	 * before WordPress' own 'init' hook, which is too early to safely call
 	 * translation functions (WP 6.7+ logs a notice for that). So this only
-	 * stashes the Application container; the provider itself — whose
-	 * constructor pulls in __() strings — is built on 'init' instead, once
+	 * stashes the Application container; the provider itself - whose
+	 * constructor pulls in __() strings - is built on 'init' instead, once
 	 * translations are actually loaded.
 	 *
 	 * @param mixed $app Fluent Forms' Application container, if passed by the hook.
@@ -81,7 +81,7 @@ class CAPF_Integration_FluentForms extends CAPF_Integration_Base {
 		$this->ff_app = $app;
 
 		if ( did_action( 'init' ) ) {
-			// 'init' already fired (Fluent Forms loaded unusually late) — build now.
+			// 'init' already fired (Fluent Forms loaded unusually late) - build now.
 			$this->bootstrap_provider();
 		} else {
 			add_action( 'init', array( $this, 'bootstrap_provider' ), 20 );
@@ -154,7 +154,7 @@ class CAPF_Integration_FluentForms extends CAPF_Integration_Base {
 			return;
 		}
 
-		// Guard against notify() firing more than once for the same entry —
+		// Guard against notify() firing more than once for the same entry -
 		// same defensive guard used for Gravity Forms and WPForms.
 		if ( $entry_id ) {
 			$guard_key = 'capf_ff_sent_' . $entry_id;

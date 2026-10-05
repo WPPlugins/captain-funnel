@@ -1,6 +1,6 @@
 /**
- * Captain Funnel — Floating Chat Widget (front-end only)
- * Vanilla JS, no dependencies — kept deliberately small since this loads
+ * Captain Funnel - Floating Chat Widget (front-end only)
+ * Vanilla JS, no dependencies - kept deliberately small since this loads
  * on every front-end page view, not just inside wp-admin.
  */
 ( function () {
@@ -21,9 +21,8 @@
 		}
 		var body = new FormData();
 		body.append( 'action', 'capf_track_chat_widget_click' );
-		body.append( 'nonce', cfg.nonce );
 
-		// Fire-and-forget — never block the WhatsApp redirect on this.
+		// Fire-and-forget - never block the WhatsApp redirect on this.
 		if ( navigator.sendBeacon ) {
 			navigator.sendBeacon( cfg.ajax_url, body );
 		} else {
@@ -52,7 +51,7 @@
 			try {
 				timeEl.textContent = new Date().toLocaleTimeString( [], { hour: 'numeric', minute: '2-digit' } );
 			} catch ( e ) {
-				// Intl not available — leave the placeholder empty rather than error.
+				// Intl not available - leave the placeholder empty rather than error.
 			}
 		}
 
@@ -72,7 +71,7 @@
 				var directLink = button.getAttribute( 'data-direct-link' );
 
 				if ( directLink ) {
-					// No popup configured (or only one agent, popup off) — go straight to WhatsApp.
+					// No popup configured (or only one agent, popup off) - go straight to WhatsApp.
 					trackClick();
 					window.open( directLink, '_blank', 'noopener' );
 					return;
@@ -111,7 +110,7 @@
 					}, Math.max( 0, ( cfg.popupDelay || 5 ) * 1000 ) );
 				}
 			} catch ( e ) {
-				// sessionStorage unavailable (privacy mode etc) — just skip the auto-open.
+				// sessionStorage unavailable (privacy mode etc) - just skip the auto-open.
 			}
 		}
 	} );

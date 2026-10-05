@@ -1,13 +1,13 @@
 <?php
 /**
- * Plugins list screen — action link & row meta.
+ * Plugins list screen - action link & row meta.
  *
  * Adds:
  *   - Action link (next to Deactivate): "Settings" → the plugin's own dashboard.
  *   - Row meta (next to Version | By ... | View details): "Video
  *     Tutorials", "Join Community", "Request Feature".
  *
- * No "Upgrade to Pro" action link here — unlike the other Captain
+ * No "Upgrade to Pro" action link here - unlike the other Captain
  * plugins, Captain Funnel has no separate Pro add-on yet.
  *
  * @package captain-funnel
@@ -34,7 +34,7 @@ class CAPF_Plugin_Links {
 
 	/**
 	 * Add "Settings" to the plugin's action links (the row under the
-	 * plugin name: Deactivate | Settings | ...) — takes the user straight
+	 * plugin name: Deactivate | Settings | ...) - takes the user straight
 	 * to the plugin's own dashboard.
 	 *
 	 * @param array $links Existing action links.

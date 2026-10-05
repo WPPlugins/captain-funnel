@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin loader — wires up all classes, boots Integration Registry.
+ * Plugin loader - wires up all classes, boots Integration Registry.
  *
  * @package captain-funnel
  * @license     GPL-2.0-or-later https://www.gnu.org/licenses/gpl-2.0.html
@@ -24,6 +24,13 @@ class CAPF_Loader {
 		$this->boot_registry();
 		$this->boot_chat_widget();
 
+		// Privacy policy text, personal data export and erase tools.
+		$privacy = new CAPF_Privacy();
+		$privacy->init();
+
+		// Delete log entries past the retention period (checked once a day).
+		add_action( 'capf_process_scheduled_messages', array( 'CAPF_Logger', 'purge_expired' ) );
+
 		// Fix: the "Require phone at checkout" toggle (Settings → require_phone)
 		// was saved and read but never actually applied to the checkout form.
 		add_filter( 'woocommerce_billing_fields', array( $this, 'maybe_require_phone' ) );
@@ -43,10 +50,11 @@ class CAPF_Loader {
 		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-broadcast-runner.php';
 		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-integration-base.php';
 		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-integration-registry.php';
+		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-privacy.php';
 	}
 
 	/**
-	 * Boot the integration registry — discovers available plugins,
+	 * Boot the integration registry - discovers available plugins,
 	 * registers hooks only for active + enabled integrations.
 	 */
 	private function boot_registry() {
@@ -62,7 +70,7 @@ class CAPF_Loader {
 	}
 
 	/**
-	 * Boot the floating WhatsApp chat widget — the plugin's only front-end
+	 * Boot the floating WhatsApp chat widget - the plugin's only front-end
 	 * output. Runs on both admin and front-end requests since the widget
 	 * itself only ever renders on the front-end (its own checks handle that).
 	 */

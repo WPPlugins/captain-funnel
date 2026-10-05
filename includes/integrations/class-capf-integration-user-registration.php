@@ -48,6 +48,16 @@ class CAPF_Integration_UserRegistration extends CAPF_Integration_Base {
 		);
 	}
 
+	/**
+	 * The reset link lets whoever holds it set a new password, so it is kept
+	 * out of the message log (the message is still sent in full).
+	 *
+	 * @return string[]
+	 */
+	protected function get_sensitive_variables(): array {
+		return array( '{reset_link}' );
+	}
+
 	public function register_hooks(): void {
 		add_action( 'user_register',    array( $this, 'on_register' ) );
 		add_action( 'retrieve_password_message', array( $this, 'capture_reset_link' ), 10, 4 );
@@ -59,7 +69,7 @@ class CAPF_Integration_UserRegistration extends CAPF_Integration_Base {
 			return;
 		}
 
-		$phone = preg_replace( '/[^0-9]/', '', get_user_meta( $user_id, 'billing_phone', true ) );
+		$phone = CAPF_WhatsApp_API::normalize_phone( (string) get_user_meta( $user_id, 'billing_phone', true ) );
 
 		$vars = array(
 			'{user_name}'     => $user->display_name,
@@ -95,10 +105,19 @@ class CAPF_Integration_UserRegistration extends CAPF_Integration_Base {
 	 * @return string
 	 */
 	public function capture_reset_link( string $message, string $key, string $user_login, WP_User $user_data ): string {
-		$phone = preg_replace( '/[^0-9]/', '', get_user_meta( $user_data->ID, 'billing_phone', true ) );
+		$phone = CAPF_WhatsApp_API::normalize_phone( (string) get_user_meta( $user_data->ID, 'billing_phone', true ) );
 		if ( empty( $phone ) ) {
 			return $message;
 		}
+
+		// One reset message per account every five minutes. The reset form is
+		// public, so without a limit anyone could request resets for an account
+		// again and again and fill that user's WhatsApp with messages.
+		$throttle_key = 'capf_reset_' . (int) $user_data->ID;
+		if ( false !== get_transient( $throttle_key ) ) {
+			return $message;
+		}
+		set_transient( $throttle_key, 1, 5 * MINUTE_IN_SECONDS );
 
 		$reset_link = network_site_url( "wp-login.php?action=rp&key={$key}&login=" . rawurlencode( $user_login ), 'login' );
 

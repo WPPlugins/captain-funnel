@@ -46,7 +46,7 @@ class CAPF_Integration_Forminator extends CAPF_Integration_Base {
 	}
 
 	public function register_hooks(): void {
-		// Fires just before Forminator writes the entry to the DB —
+		// Fires just before Forminator writes the entry to the DB -
 		// documented in Forminator's own source (front-action.php).
 		add_action( 'forminator_custom_form_submit_before_set_fields', array( $this, 'on_submit' ), 20, 3 );
 	}

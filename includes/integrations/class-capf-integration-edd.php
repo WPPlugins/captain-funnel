@@ -39,7 +39,34 @@ class CAPF_Integration_EDD extends CAPF_Integration_Base {
 
 	public function register_hooks(): void {
 		add_action( 'edd_complete_purchase',   array( $this, 'on_purchase_complete' ) );
-		add_action( 'edd_update_payment_status', array( $this, 'on_status_update' ), 10, 3 );
+
+		if ( defined( 'EDD_VERSION' ) && version_compare( EDD_VERSION, '3.0', '>=' ) ) {
+			// EDD 3 stores orders in custom tables. edd_update_payment_status is
+			// deprecated there, the order status transition is the current hook.
+			add_action( 'edd_transition_order_status', array( $this, 'on_order_transition' ), 10, 3 );
+		} else {
+			add_action( 'edd_update_payment_status', array( $this, 'on_status_update' ), 10, 3 );
+		}
+	}
+
+	/**
+	 * EDD 3: order status changed.
+	 *
+	 * @param string $old_status Previous status.
+	 * @param string $new_status New status.
+	 * @param int    $order_id   Order ID.
+	 */
+	public function on_order_transition( $old_status, $new_status, $order_id ): void {
+		$this->on_status_update( (int) $order_id, (string) $new_status, (string) $old_status );
+	}
+
+	/**
+	 * License keys are secrets, keep them out of the message log.
+	 *
+	 * @return string[]
+	 */
+	protected function get_sensitive_variables(): array {
+		return array( '{license_keys}' );
 	}
 
 	public function on_purchase_complete( int $payment_id ): void {
@@ -66,7 +93,7 @@ class CAPF_Integration_EDD extends CAPF_Integration_Base {
 
 	private function get_customer_phone( int $payment_id ): string {
 		$phone = edd_get_payment_user_info( $payment_id )['phone'] ?? '';
-		return preg_replace( '/[^0-9]/', '', $phone );
+		return CAPF_WhatsApp_API::normalize_phone( (string) $phone );
 	}
 
 	private function build_variables( int $payment_id ): array {
@@ -79,9 +106,18 @@ class CAPF_Integration_EDD extends CAPF_Integration_Base {
 		if ( is_array( $downloads ) ) {
 			foreach ( $downloads as $dl ) {
 				$download_names[] = get_the_title( $dl['id'] ?? 0 );
-				$license = get_post_meta( $dl['id'] ?? 0, '_edd_sl_license_key', true );
-				if ( $license ) {
-					$license_keys[] = $license;
+			}
+		}
+
+		// Keys of the licenses issued for this purchase (EDD Software Licensing).
+		if ( function_exists( 'edd_software_licensing' ) ) {
+			$licensing = edd_software_licensing();
+			if ( is_object( $licensing ) && method_exists( $licensing, 'get_licenses_of_purchase' ) ) {
+				foreach ( (array) $licensing->get_licenses_of_purchase( $payment_id ) as $license ) {
+					$key = is_object( $license ) ? (string) ( $license->key ?? '' ) : '';
+					if ( '' !== $key ) {
+						$license_keys[] = $key;
+					}
 				}
 			}
 		}

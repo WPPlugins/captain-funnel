@@ -35,7 +35,7 @@ class CAPF_Integration_WPForms extends CAPF_Integration_Base {
 		add_action( 'wpforms_process_complete', array( $this, 'on_submit' ), 10, 4 );
 
 		// Add a "WhatsApp" section to WPForms' own Settings panel in the form
-		// builder — the documented way to extend that panel (the same
+		// builder - the documented way to extend that panel (the same
 		// mechanism WPForms' own Notifications/Confirmations tabs use).
 		// Fields render with wpforms_panel_field() below and are saved
 		// automatically into $form_data['settings'][...] whenever the form
@@ -57,111 +57,30 @@ class CAPF_Integration_WPForms extends CAPF_Integration_Base {
 	}
 
 	/**
-	 * Render the "WhatsApp" tab's content: enable/disable this form, and pick
-	 * which named template (from WA Funnel → Integrations → WPForms) it sends.
+	 * Find a submitted value by field type first, then by field label.
 	 *
-	 * @param \WPForms_Builder_Panel_Settings $instance Builder Settings panel instance.
+	 * The label ("name" in the WPForms field array) is whatever the form
+	 * builder typed, so it is only a fallback for forms that use a generic
+	 * field with a matching label.
+	 *
+	 * @param array    $fields Submitted fields.
+	 * @param string[] $types  WPForms field types to look for, e.g. 'name', 'email'.
+	 * @param string[] $labels Lower case labels to fall back to.
+	 * @return string
 	 */
-	public function render_settings_section( $instance ): void {
-		if ( ! function_exists( 'wpforms_panel_field' ) ) {
-			return;
-		}
-
-		$form_data = $instance->form_data;
-		$labels    = CAPF_Integration_Registry::instance()->get_active_template_labels( 'wpforms', 'wpforms_submitted' );
-
-		$options = array();
-		foreach ( $labels as $label ) {
-			$options[ $label ] = ucwords( str_replace( array( '-', '_' ), ' ', $label ) );
-		}
-
-		echo '<div class="wpforms-panel-content-section wpforms-panel-content-section-capf_whatsapp">';
-		echo '<div class="wpforms-panel-content-section-title">' . esc_html__( 'WhatsApp (Captain Funnel)', 'captain-funnel' ) . '</div>';
-
-		wpforms_panel_field(
-			'checkbox',
-			'settings',
-			'capf_whatsapp_enabled',
-			$form_data,
-			__( 'Send WhatsApp notification', 'captain-funnel' ),
-			array(
-				'default' => 1, // Unset (existing forms before this update) still behaves as enabled - no regression.
-				'tooltip' => __( 'Enabled for this form', 'captain-funnel' ),
-			)
-		);
-
-		if ( empty( $options ) ) {
-			echo '<p>' . esc_html__( 'No active templates yet. Create one in WA Funnel → Integrations → WPForms.', 'captain-funnel' ) . '</p>';
-		} else {
-			wpforms_panel_field(
-				'select',
-				'settings',
-				'capf_whatsapp_template',
-				$form_data,
-				__( 'Template', 'captain-funnel' ),
-				array(
-					'options' => $options,
-					'default' => 'default',
-				)
-			);
-		}
-
-		echo '</div>';
-	}
-
-	public function on_submit( array $fields, array $entry, array $form_data, int $entry_id ): void {
-		// A form owner can turn this off per-form from Settings → WhatsApp.
-		$settings = (array) ( $form_data['settings'] ?? array() );
-		if ( isset( $settings['capf_whatsapp_enabled'] ) && ! $settings['capf_whatsapp_enabled'] ) {
-			return;
-		}
-
-		// Guard against wpforms_process_complete firing more than once for the
-		// same entry — same defensive guard used for Gravity Forms.
-		if ( $entry_id ) {
-			$guard_key = 'capf_wpf_sent_' . $entry_id;
-			if ( get_transient( $guard_key ) ) {
-				return;
-			}
-			set_transient( $guard_key, 1, MINUTE_IN_SECONDS );
-		}
-
-		$phone = $this->extract_phone_from_fields( $fields );
-		$vars  = array(
-			'{form_name}'  => sanitize_text_field( $form_data['settings']['form_title'] ?? '' ),
-			'{form_id}'    => (string) ( $form_data['id'] ?? '' ),
-			'{entry_id}'   => (string) $entry_id,
-			'{sender_name}'  => sanitize_text_field( $this->find_field( $fields, array( 'name', 'first-name', 'full-name' ) ) ),
-			'{sender_email}' => sanitize_email( $this->find_field( $fields, array( 'email' ) ) ),
-			'{sender_phone}' => sanitize_text_field( $phone ),
-		);
-
-		if ( empty( $phone ) ) {
-			$this->notify_admin( sprintf( /* translators: %s: form name */ __( 'New WPForms submission on "%s".', 'captain-funnel' ), $vars['{form_name}'] ) );
-			return;
-		}
-
-		$template_label = sanitize_key( $settings['capf_whatsapp_template'] ?? 'default' ) ?: 'default';
-
-		$this->fire_trigger( 'wpforms_submitted', $phone, $vars, $entry_id, $template_label );
-	}
-
-	private function extract_phone_from_fields( array $fields ): string {
-		$phone_types = array( 'phone', 'tel' );
+	private function find_field( array $fields, array $types, array $labels ): string {
 		foreach ( $fields as $field ) {
-			if ( in_array( $field['type'] ?? '', $phone_types, true ) && ! empty( $field['value'] ) ) {
-				return preg_replace( '/[^0-9]/', '', $field['value'] );
+			if ( in_array( $field['type'] ?? '', $types, true ) && isset( $field['value'] ) && is_scalar( $field['value'] ) && '' !== trim( (string) $field['value'] ) ) {
+				return (string) $field['value'];
 			}
 		}
-		return '';
-	}
 
-	private function find_field( array $fields, array $slugs ): string {
 		foreach ( $fields as $field ) {
-			if ( in_array( strtolower( $field['name'] ?? '' ), $slugs, true ) ) {
-				return $field['value'] ?? '';
+			if ( in_array( strtolower( trim( (string) ( $field['name'] ?? '' ) ) ), $labels, true ) && isset( $field['value'] ) && is_scalar( $field['value'] ) ) {
+				return (string) $field['value'];
 			}
 		}
+
 		return '';
 	}
 
@@ -170,8 +89,8 @@ class CAPF_Integration_WPForms extends CAPF_Integration_Base {
 			'{form_name}'    => __( 'Form title', 'captain-funnel' ),
 			'{form_id}'      => __( 'Form ID', 'captain-funnel' ),
 			'{entry_id}'     => __( 'Submission entry ID', 'captain-funnel' ),
-			'{sender_name}'  => __( 'Submitter name. Matched by field name: name, first-name, or full-name.', 'captain-funnel' ),
-			'{sender_email}' => __( 'Submitter email. Matched by field name: email.', 'captain-funnel' ),
+			'{sender_name}'  => __( 'Submitter name. Taken from the Name field, or a field labelled name, first-name or full-name.', 'captain-funnel' ),
+			'{sender_email}' => __( 'Submitter email. Taken from the Email field, or a field labelled email.', 'captain-funnel' ),
 			'{sender_phone}' => __( 'Submitter phone. Requires a Phone-type field in the form.', 'captain-funnel' ),
 			'{site_name}'    => __( 'Website name', 'captain-funnel' ),
 		);

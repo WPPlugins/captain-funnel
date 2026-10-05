@@ -14,11 +14,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class CAPF_Integration_NinjaForms
  *
- * First cut, site-wide (not per-form) — same starting point Gravity Forms,
+ * First cut, site-wide (not per-form) - same starting point Gravity Forms,
  * WPForms, and CF7 had before their per-form "WhatsApp" tab was added.
  * Ninja Forms' per-form equivalent is its native Actions system (a custom
  * NF_Abstracts_Action registered per form, next to Email/Webhook/Slack
- * actions) — not built here yet since it needs a live Ninja Forms site to
+ * actions) - not built here yet since it needs a live Ninja Forms site to
  * verify the field-data shape and Actions registration against.
  */
 class CAPF_Integration_NinjaForms extends CAPF_Integration_Base {

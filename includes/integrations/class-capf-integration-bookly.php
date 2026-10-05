@@ -55,16 +55,18 @@ class CAPF_Integration_Bookly extends CAPF_Integration_Base {
 			return;
 		}
 
-		$phone = preg_replace( '/[^0-9]/', '', $appointment->getPhone() ?? '' );
+		// Bookly's entity classes differ between versions, so each getter is
+		// only called when it exists.
+		$phone = CAPF_WhatsApp_API::normalize_phone( (string) $this->safe_call( $appointment, 'getPhone' ) );
 		$vars  = array(
-			'{customer_name}'  => sanitize_text_field( $appointment->getCustomerFullName() ?? '' ),
+			'{customer_name}'  => sanitize_text_field( (string) $this->safe_call( $appointment, 'getCustomerFullName' ) ),
 			'{customer_phone}' => $phone,
-			'{customer_email}' => sanitize_email( $appointment->getCustomerEmail() ?? '' ),
-			'{service_name}'   => sanitize_text_field( $appointment->getServiceTitle() ?? '' ),
-			'{staff_name}'     => sanitize_text_field( $appointment->getStaffFullName() ?? '' ),
-			'{booking_date}'   => sanitize_text_field( $appointment->getStartDate() ?? '' ),
-			'{booking_time}'   => sanitize_text_field( $appointment->getStartTime() ?? '' ),
-			'{booking_status}' => sanitize_text_field( $appointment->getStatus() ?? '' ),
+			'{customer_email}' => sanitize_email( (string) $this->safe_call( $appointment, 'getCustomerEmail' ) ),
+			'{service_name}'   => sanitize_text_field( (string) $this->safe_call( $appointment, 'getServiceTitle' ) ),
+			'{staff_name}'     => sanitize_text_field( (string) $this->safe_call( $appointment, 'getStaffFullName' ) ),
+			'{booking_date}'   => sanitize_text_field( (string) $this->safe_call( $appointment, 'getStartDate' ) ),
+			'{booking_time}'   => sanitize_text_field( (string) $this->safe_call( $appointment, 'getStartTime' ) ),
+			'{booking_status}' => sanitize_text_field( (string) $this->safe_call( $appointment, 'getStatus' ) ),
 		);
 
 		if ( empty( $phone ) ) {

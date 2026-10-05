@@ -35,10 +35,10 @@ class CAPF_Integration_WooCommerce extends CAPF_Integration_Base {
 	}
 
 	public function register_hooks(): void {
-		// ── Hook 1: Classic hook — fires on any status change (legacy + HPOS)
+		// ── Hook 1: Classic hook - fires on any status change (legacy + HPOS)
 		add_action( 'woocommerce_order_status_changed', array( $this, 'on_status_changed' ), 10, 4 );
 
-		// ── Hook 2: Per-status hooks — more reliable in HPOS + block checkout
+		// ── Hook 2: Per-status hooks - more reliable in HPOS + block checkout
 		// woocommerce_order_status_{status} fires with ( order_id, order )
 		add_action( 'woocommerce_order_status_pending',    array( $this, 'on_to_pending' ),    10, 2 );
 		add_action( 'woocommerce_order_status_processing', array( $this, 'on_to_processing' ), 10, 2 );
@@ -48,10 +48,10 @@ class CAPF_Integration_WooCommerce extends CAPF_Integration_Base {
 		add_action( 'woocommerce_order_status_refunded',   array( $this, 'on_to_refunded' ),   10, 2 );
 		add_action( 'woocommerce_order_status_failed',     array( $this, 'on_to_failed' ),     10, 2 );
 
-		// ── Hook 3: Block/Store API checkout — passes WC_Order object (not int)
+		// ── Hook 3: Block/Store API checkout - passes WC_Order object (not int)
 		add_action( 'woocommerce_store_api_checkout_order_processed', array( $this, 'on_store_api_order' ), 10, 1 );
 
-		// ── Hook 4: Classic checkout — passes order ID as int
+		// ── Hook 4: Classic checkout - passes order ID as int
 		add_action( 'woocommerce_checkout_order_processed', array( $this, 'on_classic_checkout_order' ), 10, 1 );
 	}
 
@@ -66,8 +66,8 @@ class CAPF_Integration_WooCommerce extends CAPF_Integration_Base {
 	}
 
 	/**
-	 * Hook 2: per-status — woocommerce_order_status_{status}
-	 * Passes ( order_id, order ) — both are safe to use
+	 * Hook 2: per-status - woocommerce_order_status_{status}
+	 * Passes ( order_id, order ) - both are safe to use
 	 */
 	public function on_to_pending( int $order_id, $order = null ): void    { $this->safe_handle( $order_id, 'pending', $order ); }
 	public function on_to_processing( int $order_id, $order = null ): void { $this->safe_handle( $order_id, 'processing', $order ); }
@@ -79,7 +79,7 @@ class CAPF_Integration_WooCommerce extends CAPF_Integration_Base {
 
 	/**
 	 * Hook 3: woocommerce_store_api_checkout_order_processed
-	 * Block checkout — passes WC_Order object directly (NOT int)
+	 * Block checkout - passes WC_Order object directly (NOT int)
 	 */
 	public function on_store_api_order( $order ): void {
 		if ( ! is_a( $order, 'WC_Abstract_Order' ) ) {
@@ -90,7 +90,7 @@ class CAPF_Integration_WooCommerce extends CAPF_Integration_Base {
 
 	/**
 	 * Hook 4: woocommerce_checkout_order_processed
-	 * Classic checkout — passes int order_id
+	 * Classic checkout - passes int order_id
 	 */
 	public function on_classic_checkout_order( int $order_id ): void {
 		$order = wc_get_order( $order_id );
@@ -102,7 +102,7 @@ class CAPF_Integration_WooCommerce extends CAPF_Integration_Base {
 	// ── Core logic ────────────────────────────────────────────────────────────
 
 	/**
-	 * Safe wrapper — fetches order object if not provided or wrong type.
+	 * Safe wrapper - fetches order object if not provided or wrong type.
 	 */
 	private function safe_handle( int $order_id, string $status, $order = null ): void {
 		if ( ! is_a( $order, 'WC_Abstract_Order' ) ) {
@@ -114,7 +114,7 @@ class CAPF_Integration_WooCommerce extends CAPF_Integration_Base {
 	}
 
 	/**
-	 * Central handler — deduplicates and fires the trigger.
+	 * Central handler - deduplicates and fires the trigger.
 	 */
 	private function handle_status( int $order_id, string $new_status, $order ): void {
 		// Deduplicate: both hooks may fire for same order+status in one request
@@ -140,27 +140,61 @@ class CAPF_Integration_WooCommerce extends CAPF_Integration_Base {
 			return;
 		}
 
-		$phone = preg_replace( '/[^0-9]/', '', $order->get_billing_phone() );
+		// Add the country code of the billing country to local numbers.
+		$phone = CAPF_WhatsApp_API::normalize_phone( (string) $order->get_billing_phone(), $this->get_order_calling_code( $order ) );
 
 		$this->fire_trigger( $trigger_key, $phone, $this->build_variables( $order ), $order_id );
 		do_action( 'capf_order_completed_trigger', $order_id, $order );
 	}
 
 	/**
+	 * Calling code of the order's billing country, digits only.
+	 *
+	 * Returns an empty string when it cannot be determined, in which case the
+	 * Default Country Code setting is used for local numbers.
+	 *
+	 * @param WC_Abstract_Order $order Order.
+	 * @return string
+	 */
+	public function get_order_calling_code( $order ): string {
+		if ( ! function_exists( 'WC' ) || ! WC()->countries ) {
+			return '';
+		}
+
+		$country = (string) $order->get_billing_country();
+		if ( '' === $country ) {
+			return '';
+		}
+
+		$code = WC()->countries->get_country_calling_code( $country );
+		if ( is_array( $code ) ) {
+			$code = reset( $code );
+		}
+
+		return preg_replace( '/[^0-9]/', '', (string) $code );
+	}
+
+	/**
 	 * Build WooCommerce variable map.
 	 */
 	public function build_variables( WC_Order $order ): array {
+		// Address lines are separated by <br/>. Replace them with commas first,
+		// otherwise stripping the tags joins the lines without a separator.
+		$address = str_replace( array( '<br/>', '<br />', '<br>' ), ', ', (string) $order->get_formatted_billing_address() );
+
 		return array(
 			'{customer_name}'   => trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() ),
 			'{order_number}'    => $order->get_order_number(),
-			'{order_total}'     => wp_strip_all_tags( wc_price( $order->get_total() ) ),
+			'{order_total}'     => html_entity_decode( wp_strip_all_tags( wc_price( $order->get_total() ) ), ENT_QUOTES, 'UTF-8' ),
 			'{order_status}'    => wc_get_order_status_name( $order->get_status() ),
 			'{customer_phone}'  => $order->get_billing_phone(),
 			'{customer_email}'  => $order->get_billing_email(),
 			'{coupon_code}'     => implode( ', ', $order->get_coupon_codes() ),
-			'{tracking_number}' => (string) get_post_meta( $order->get_id(), '_tracking_number', true ),
-			'{delivery_date}'   => (string) get_post_meta( $order->get_id(), '_delivery_date', true ),
-			'{billing_address}' => $order->get_formatted_billing_address(),
+			// get_meta() reads from the order data store, so it also works with
+			// High-Performance Order Storage, where orders are not posts.
+			'{tracking_number}' => (string) $order->get_meta( '_tracking_number', true ),
+			'{delivery_date}'   => (string) $order->get_meta( '_delivery_date', true ),
+			'{billing_address}' => html_entity_decode( wp_strip_all_tags( $address ), ENT_QUOTES, 'UTF-8' ),
 		);
 	}
 

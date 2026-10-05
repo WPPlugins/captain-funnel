@@ -68,7 +68,15 @@ class CAPF_Integration_Formidable extends CAPF_Integration_Base {
 		$name  = '';
 		$email = '';
 
-		$values = FrmEntryMeta::get_entry_meta( $entry_id ); // [ field_id => value ]
+		// [ field_id => value ]. The helper is looked up first, with the entry
+		// object as a fallback, because Formidable has changed this API before.
+		$values = array();
+		if ( method_exists( 'FrmEntryMeta', 'get_entry_meta' ) ) {
+			$values = (array) FrmEntryMeta::get_entry_meta( $entry_id );
+		} elseif ( class_exists( 'FrmEntry' ) && method_exists( 'FrmEntry', 'getOne' ) ) {
+			$entry  = FrmEntry::getOne( $entry_id, true );
+			$values = ( is_object( $entry ) && isset( $entry->metas ) ) ? (array) $entry->metas : array();
+		}
 		$fields = FrmField::get_all_types_for_form( $form_id );
 
 		foreach ( $fields as $field ) {
@@ -77,7 +85,7 @@ class CAPF_Integration_Formidable extends CAPF_Integration_Base {
 			$value    = $values[ $field_id ] ?? '';
 
 			if ( 'phone' === $type && empty( $phone ) ) {
-				$phone = preg_replace( '/[^0-9]/', '', is_array( $value ) ? implode( '', $value ) : (string) $value );
+				$phone = CAPF_WhatsApp_API::normalize_phone( is_array( $value ) ? implode( '', $value ) : (string) $value );
 			} elseif ( 'email' === $type && empty( $email ) ) {
 				$email = (string) $value;
 			} elseif ( 'name' === $type && empty( $name ) ) {

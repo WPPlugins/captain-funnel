@@ -42,7 +42,7 @@ class CAPF_Integration_Elementor extends CAPF_Integration_Base {
 
 	/**
 	 * Register hooks. Unlike other integrations, Elementor does NOT hook a
-	 * site-wide "any form submitted" event — it registers a native Elementor
+	 * site-wide "any form submitted" event - it registers a native Elementor
 	 * Pro form action ("WhatsApp (Captain Funnel)") that the site owner adds
 	 * per-form, from that form's own "Actions After Submit" panel in the
 	 * Elementor editor. Only forms with the action attached will fire.
@@ -69,7 +69,7 @@ class CAPF_Integration_Elementor extends CAPF_Integration_Base {
 	/**
 	 * Handle a form submission coming from our "WhatsApp (Captain Funnel)"
 	 * per-form action. Public (rather than the old private on_submit) so
-	 * CAPF_Elementor_WhatsApp_Action::run() can call it — only for forms
+	 * CAPF_Elementor_WhatsApp_Action::run() can call it - only for forms
 	 * that actually have this action attached.
 	 *
 	 * @param \ElementorPro\Modules\Forms\Classes\Form_Record $record Submission record.

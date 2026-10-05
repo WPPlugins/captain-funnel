@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, automation, notifications, whatsapp cloud api
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,23 +20,23 @@ Captain Funnel is built for store owners, WooCommerce sellers, course creators, 
 
 [YouTube Tutorials](https://www.youtube.com/@captaininfokit) | [Facebook Community](https://www.facebook.com/captaininfokit/) | [Free Support](https://wordpress.org/support/plugin/captain-funnel/)
 
-<strong>💬 Automated WooCommerce Order Notifications</strong>
+<strong>Automated WooCommerce Order Notifications</strong>
 
 Automatically send a WhatsApp message to your customer every time their WooCommerce order status changes. Captain Funnel supports Pending, Processing, Completed, Cancelled, Refunded, and Failed order statuses, so your customers always know exactly where their order stands without you lifting a finger.
 
-<strong>📢 Bulk WhatsApp Broadcasts</strong>
+<strong>Bulk WhatsApp Broadcasts</strong>
 
 Send a single WhatsApp campaign to a large list of contacts in one go. Broadcasts support hundreds of contacts per campaign, can run using your own custom WhatsApp Cloud API app or the plugin's global Settings credentials, and can be sent immediately, scheduled for a future date and time, or set to repeat automatically every month. A full run history keeps track of every broadcast you have sent, including delivery status per contact.
 
-<strong>🔁 Funnels : Multi Step WhatsApp Automation</strong>
+<strong>Funnels : Multi Step WhatsApp Automation</strong>
 
 Build multi step automation sequences that send a series of WhatsApp messages over time. Each step in a funnel supports its own configurable delay, so you can welcome a new customer immediately, follow up a day later, and send a review request a week after that, all without any manual work once the funnel is set up.
 
-<strong>📝 Message Templates With Dynamic Variables</strong>
+<strong>Message Templates With Dynamic Variables</strong>
 
 Write your own WhatsApp message content using an easy template editor. Insert dynamic variables such as customer name, order number, order total, order status, tracking number, delivery date, coupon code, billing address, and more, so every message feels personal even though it is sent automatically.
 
-<strong>🔌 Wide Integration Support</strong>
+<strong>Wide Integration Support</strong>
 
 Captain Funnel connects with a large range of WordPress plugins across several categories, so you are not limited to WooCommerce alone:
 
@@ -56,35 +56,35 @@ Captain Funnel connects with a large range of WordPress plugins across several c
 
 Each integration can be switched on or off independently from the Integrations screen, and the plugin's built in integration registry keeps the enabled and available state consistent across the entire admin dashboard.
 
-<strong>📊 Detailed Message Logs</strong>
+<strong>Detailed Message Logs</strong>
 
 Every WhatsApp message Captain Funnel attempts to send is recorded in the Logs screen, including messages that were sent successfully, messages that failed, and messages that were skipped. This makes it easy to audit delivery, debug a broken template, or confirm that a customer actually received their order update.
 
-<strong>🌗 Dark Mode And Light Mode Admin UI</strong>
+<strong>Dark Mode And Light Mode Admin UI</strong>
 
 The entire Captain Funnel dashboard, including Broadcasts, Funnels, Templates, Logs, Integrations, and Settings, supports both a light and a dark interface theme, so you can work comfortably in whichever mode you prefer.
 
-<strong>♿ Built With Accessibility In Mind</strong>
+<strong>Built With Accessibility In Mind</strong>
 
 Captain Funnel's React based admin interface has been through a dedicated accessibility pass across every screen, including proper labeling, keyboard friendly controls, and screen reader support, so store teams of any ability can manage their WhatsApp automation comfortably.
 
-<strong>🔔 Token Expiry Detection</strong>
+<strong>Token Expiry Detection</strong>
 
 Meta WhatsApp Cloud API access tokens can expire. Captain Funnel automatically detects an expiring or expired token and sends an email notification to the site admin, so your WhatsApp automation never silently stops working without you knowing.
 
-<strong>⚠️ Failed Order Admin Alerts</strong>
+<strong>Failed Order Admin Alerts</strong>
 
 Configure an admin WhatsApp number to receive a notification whenever an order fails to send its WhatsApp message, so you can step in and follow up with the customer manually if needed.
 
-<strong>📱 Require Phone Number At Checkout</strong>
+<strong>Require Phone Number At Checkout</strong>
 
 Optionally require a phone number field at WooCommerce checkout, so every order has a valid number to send WhatsApp notifications to.
 
-<strong>✅ Test Message Button</strong>
+<strong>Test Message Button</strong>
 
 Send a test WhatsApp message directly from the Settings screen to confirm your Meta WhatsApp Cloud API credentials are configured correctly before going live.
 
-<strong>🟢 Floating WhatsApp Chat Widget</strong>
+<strong>Floating WhatsApp Chat Widget</strong>
 
 Add a floating WhatsApp chat button to your site's front-end with a guided setup wizard. Choose from four ready made popup styles, Classic, Minimal Glass, Team Card, and Message Card, each with a live preview so you know exactly how it will look before saving. Add multiple agents with their own name, department, and phone number, set business hours so the widget shows an offline message outside working hours, and control exactly which pages, post types, or devices the widget appears on.
 
@@ -110,21 +110,21 @@ With automated order notifications, bulk broadcasts, multi step funnels, dynamic
 
 == Key Features ==
 
-* 💬 <strong>WooCommerce Order Notifications</strong> : Automated WhatsApp messages for Pending, Processing, Completed, Cancelled, Refunded, and Failed order statuses
-* 📢 <strong>Bulk WhatsApp Broadcasts</strong> : Send campaigns to large contact lists immediately, on a schedule, or on a monthly recurrence
-* 🔁 <strong>Funnels</strong> : Multi step WhatsApp automation sequences with per step delay support
-* 📝 <strong>Message Templates</strong> : Write custom WhatsApp messages using dynamic variables
-* 🔌 <strong>20+ Integrations</strong> : WooCommerce, Easy Digital Downloads, Elementor Forms, WPForms, Contact Form 7, Gravity Forms, Fluent Forms, Ninja Forms, Formidable Forms, Forminator, LearnDash, Tutor LMS, LifterLMS, MemberPress, Paid Memberships Pro, Restrict Content Pro, Amelia, Bookly, MotoPress Booking, User Registration, and Custom Automation
-* 🟢 <strong>Floating WhatsApp Chat Widget</strong> : Customizable floating chat button with 4 popup styles (Classic, Minimal Glass, Team Card, Message Card), a live preview setup wizard, multiple agents, a greeting popup, business hours, and page/device visibility rules
-* 📊 <strong>Message Logs</strong> : Track every sent, failed, and skipped WhatsApp message
-* 🌗 <strong>Dark / Light Mode</strong> : Full admin dashboard theming
-* ♿ <strong>Accessibility Focused</strong> : Dedicated accessibility pass across the entire admin interface
-* 🔔 <strong>Token Expiry Detection</strong> : Automatic email alert when your WhatsApp Cloud API token needs attention
-* ⚠️ <strong>Failed Order Alerts</strong> : Admin WhatsApp notification for failed order messages
-* 📱 <strong>Require Phone At Checkout</strong> : Ensure every WooCommerce order has a valid phone number
-* ✅ <strong>Test Message Button</strong> : Verify your API credentials directly from Settings
-* 📖 <strong>Built In Documentation</strong> : Setup guides for credentials and every supported integration
-* 🔁 <strong>Version Rollback</strong> : Restore a previous plugin version directly from the WordPress admin
+* <strong>WooCommerce Order Notifications</strong> : Automated WhatsApp messages for Pending, Processing, Completed, Cancelled, Refunded, and Failed order statuses
+* <strong>Bulk WhatsApp Broadcasts</strong> : Send campaigns to large contact lists immediately, on a schedule, or on a monthly recurrence
+* <strong>Funnels</strong> : Multi step WhatsApp automation sequences with per step delay support
+* <strong>Message Templates</strong> : Write custom WhatsApp messages using dynamic variables
+* <strong>20+ Integrations</strong> : WooCommerce, Easy Digital Downloads, Elementor Forms, WPForms, Contact Form 7, Gravity Forms, Fluent Forms, Ninja Forms, Formidable Forms, Forminator, LearnDash, Tutor LMS, LifterLMS, MemberPress, Paid Memberships Pro, Restrict Content Pro, Amelia, Bookly, MotoPress Booking, User Registration, and Custom Automation
+* <strong>Floating WhatsApp Chat Widget</strong> : Customizable floating chat button with 4 popup styles (Classic, Minimal Glass, Team Card, Message Card), a live preview setup wizard, multiple agents, a greeting popup, business hours, and page/device visibility rules
+* <strong>Message Logs</strong> : Track every sent, failed, and skipped WhatsApp message
+* <strong>Dark / Light Mode</strong> : Full admin dashboard theming
+* <strong>Accessibility Focused</strong> : Dedicated accessibility pass across the entire admin interface
+* <strong>Token Expiry Detection</strong> : Automatic email alert when your WhatsApp Cloud API token needs attention
+* <strong>Failed Order Alerts</strong> : Admin WhatsApp notification for failed order messages
+* <strong>Require Phone At Checkout</strong> : Ensure every WooCommerce order has a valid phone number
+* <strong>Test Message Button</strong> : Verify your API credentials directly from Settings
+* <strong>Built In Documentation</strong> : Setup guides for credentials and every supported integration
+* <strong>Version Rollback</strong> : Restore a previous plugin version directly from the WordPress admin
 
 == YouTube Tutorials ==
 
@@ -132,6 +132,7 @@ With automated order notifications, bulk broadcasts, multi step funnels, dynamic
 * [Elementor Form to WhatsApp Automation in 2 Minutes](https://www.youtube.com/watch?v=oKRAqUe_keI) : Learn how to connect Elementor Forms to WhatsApp and send automated messages when a form is submitted.
 * [Contact Form 7 to WhatsApp Automation in 3 Minutes](https://www.youtube.com/watch?v=rh6UHleyRj8) : Learn how to connect Contact Form 7 to WhatsApp and send automated messages when a form is submitted.
 * [Gravity Forms to WhatsApp Automation in 2 Minutes](https://www.youtube.com/watch?v=tV7O60zjdTQ) : Learn how to connect Gravity Forms to WhatsApp and send automated messages when a form is submitted.
+* [WPForms to WhatsApp Automation](https://www.youtube.com/watch?v=qc1_rD3BXPo) : Learn how to connect WPForms to WhatsApp and send automated messages when a form is submitted.
 * [Fluent Forms to WhatsApp Automation in 3 Minutes](https://youtu.be/PKXrctAwJWg?si=wbXKMqtw0sd1mZiw) : Learn how to connect Fluent Forms to WhatsApp and send automated messages when a form is submitted.
 
 == Supported Integrations ==
@@ -158,15 +159,17 @@ Use these dynamic variables inside any Message Template to personalize your What
 
 Integration specific variables are also available depending on the trigger, such as `{student_name}` for LearnDash, Tutor LMS, and LifterLMS, `{member_name}` for MemberPress, Paid Memberships Pro, and Restrict Content Pro, `{sender_name}` for form integrations, and `{service_name}` for booking integrations like Amelia.
 
-== 🌟 OUR PRODUCTS ==
+== Our Products ==
 
-<strong>[🥇 Captain Advance Filter](https://wordpress.org/plugins/captain-advance-filter/)</strong> : Create powerful filters for WordPress with advanced filtering options, flexible layouts, and easy customization.
+<strong>[Captain Advance Filter](https://wordpress.org/plugins/captain-advance-filter/)</strong> : Create powerful filters for WordPress with advanced filtering options, flexible layouts, and easy customization.
 
-<strong>[🥇 Captain Social Review](https://wordpress.org/plugins/captain-social-review)</strong> : Display reviews and testimonials from multiple platforms with beautiful layouts, filtering options, and easy customization.
+<strong>[Captain Social Review](https://wordpress.org/plugins/captain-social-review)</strong> : Display reviews and testimonials from multiple platforms with beautiful layouts, filtering options, and easy customization.
 
-<strong>[🥇 Captain Widgets Kit](https://wordpress.org/plugins/captain-widgets-kit)</strong> : Extend your WordPress website with a collection of powerful widgets and elements designed to enhance your website building experience.
+<strong>[Captain Widgets Kit](https://wordpress.org/plugins/captain-widgets-kit)</strong> : Extend your WordPress website with a collection of powerful widgets and elements designed to enhance your website building experience.
 
-<strong>[🥇 Captain Feed for YouTube](https://translate.wordpress.org/projects/wp-plugins/captain-feed-for-youtube/)</strong> : Display customizable YouTube feeds for channels, playlists, Shorts, search results, and individual videos directly on your WordPress website.
+<strong>[Captain Feed for YouTube](https://translate.wordpress.org/projects/wp-plugins/captain-feed-for-youtube/)</strong> : Display customizable YouTube feeds for channels, playlists, Shorts, search results, and individual videos directly on your WordPress website.
+
+<strong>[Captain Live Chat](https://wordpress.org/plugins/captain-live-chat)</strong> : Self-hosted live chat for WordPress with an agent inbox, offline lead capture, and analytics. Conversations stay in your own database, with no subscription and no external servers.
 
 == Installation ==
 
@@ -276,7 +279,40 @@ The full source code, including build tools, is included in the plugin package u
 
 == Changelog ==
 
+= 1.2.3 (05/10/2026) =
+
+* Fix : Custom Automation Post Published Error : Resolved a fatal error that occurred as soon as a template was saved for the "Post Published" notification, ensuring it now sends correctly.
+* Fix : Custom Automation Comment Approved Trigger : Fixed an issue where "Comment Approved" never fired on current WordPress versions; it now fires once upon comment approval, including those approved on submit.
+* Fix : Custom Automation Notification Triggers & Scope : Updated "Post Published" to cover public post types only and skip during imports, and ensured "User Role Changed" no longer fires for new registrations.
+* Fix : Contact Form 7 Duplicate Protection : Fixed an issue where a message was dropped for every other visitor of the same form for a minute after a submission, updating duplicate protection to rely on the submitted data.
+* Fix : Upgrade & Migration Repair : Fixed an issue where sites updating from versions before named templates retained the old unique key and missed the backfill of their message settings, ensuring the migration now runs before table updates to repair these sites.
+* Fix : Broadcast Duplicate Prevention : Contacts are now claimed before sending to prevent double clicks, second tabs, or cron events from sending the same message twice.
+* Fix : Broadcast Scheduling & Credentials : Scheduled broadcasts now send multiple batches per cron run and continue a minute later instead of waiting an hour, while invalid credentials properly stop the broadcast rather than marking contacts as failed.
+* Fix : Broadcast Recurrence & Time Zone : Monthly recurrence is now calculated from the previous run to prevent late finishes from skipping a month, invalid schedule dates are rejected, and the site time zone is displayed next to the time field.
+* Fix : Broadcast Tokens & Phone Number Validation : Custom tokens that expire no longer send the global token's expiry email, and phone numbers longer than 15 digits are now skipped.
+* Fix : Order Notification Statuses : Fixed an issue where unticking all statuses in Settings still sent notifications, and ensured all statuses remain active by default before the first save.
+* Fix : Funnel Step IDs & Follow-Up Handling : Preserved step IDs when editing a funnel so queued follow-ups still send, and ensured follow-ups are skipped if the funnel or step is paused, or if the order is cancelled, refunded, or failed.
+* Fix : Funnel Message Backslashes : Fixed an issue where backslashes in step messages were incorrectly removed.
+* Fix : WooCommerce High-Performance Order Storage Compatibility : Declared compatibility with High-Performance Order Storage (HPOS), updated tracking numbers and delivery dates to be read through the order object, and ensured billing addresses preserve their line separators.
+* Fix : WooCommerce Order Total Currency Entity : Fixed an issue where the order total incorrectly contained an HTML currency entity.
+* Fix : WPForms Toggle & Field Detection : Fixed an issue allowing forms to be toggled off again, and updated field detection to locate name and email fields by their field type.
+* Fix : Template Message Parameter Cleaning : Cleaned values containing line breaks, tabs, multiple spaces, or a pipe (|) before sending them as template parameters to prevent Meta parameter errors.
+* Fix : Bookly, Formidable, and Easy Digital Downloads Integration : Resolved fatal errors caused by missing methods in third-party plugins, and added full support for EDD 3 order status changes.
+* Fix : Floating Chat Widget Matching & Caching : Updated include and exclude lists to match pages and posts only, ensured the click counter functions correctly on cached pages, and stored the counter in its own dedicated option
+* Fix : Chat Widget WooCommerce Visibility Setting : Removed the unused WooCommerce visibility setting from the chat widget.
+* Fix : Message Logs ID & Result Persistence : Fixed an issue where clearing message logs reset log IDs, preventing queued messages from incorrectly writing their results to newer, unrelated rows.
+* Fix : Uninstall Data Cleanup : Ensured queued messages, Contact Form 7 per-form settings, and temporary data are properly removed upon uninstallation, while allowing data retention by adding define( 'CAPF_KEEP_DATA_ON_UNINSTALL', true ); to wp-config.php
+* Fix : Version Rollback : Built package addresses securely on the server, ensured users require proper permissions to install plugins, and respected disabled file modifications.
+* Security : Password Reset & License Key Logging Protection : Password reset links and license keys are no longer stored in the message log, and a reset message is restricted to at most once every five minutes per account.
+* Security : Form-Triggered Message Rate Limiting : Limited form-triggered messages to one per number and trigger per minute and ten per number per day, with both limits customizable using the capf_form_cooldown_seconds and capf_form_daily_cap filters.
+* Security : Integration Error Isolation : Errors inside individual integrations are now caught and written to the message log instead of interrupting the checkout, form, or post save process they ran in.
+* Security : Token Header Transmission & Phone Number ID Validation : The token used to check its own expiry is now sent securely in a request header, and Phone Number IDs are validated to ensure they contain digits only.
+* Improved : Phone Number Country Code & Formatting : Added a new Default Country Code setting where local numbers automatically receive the billing country's code (from WooCommerce) or the default code, while numbers starting with + or 00 remain unchanged.
+* Improved : Custom Automation Webhook API & Validation : Webhook API keys can now be created directly from the integration page, and the endpoint now responds with an error when given an invalid phone number.
+* Improved : Privacy Policy & Data Management : Added suggested privacy policy text along with personal data export and erase tools for the message log, while automatically deleting log entries after 90 days (customizable via the capf_log_retention_days filter).
+
 = 1.2.2 (28/09/2026) =
+
 * Improvement: Integrations : The Integration Editor page now shows the integration's own name and icon in its header, so it is clear which integration you are configuring.
 * Improvement: Dark mode : Fixed several places where colors did not adapt correctly in dark mode, including the Integrations page's Installed status, the per-integration YouTube tutorial button, and the Quick Support panel's Free badge and tool icons.
 * Improvement: Rebranded plugin credit, documentation links, and social links to Captain InfoKit.
@@ -286,6 +322,7 @@ The full source code, including build tools, is included in the plugin package u
 * Removed: Removed a one-time notice about the Elementor Forms 1.1.0 change, no longer needed for current installs.
 
 = 1.2.1 (24/09/2026) =
+
 * New: Ninja Forms : Added a new integration, sends a WhatsApp notification when any Ninja Forms form is submitted.
 * New: Formidable Forms : Added a new integration, sends a WhatsApp notification when any Formidable Forms entry is created.
 * New: Forminator : Added a new integration, sends a WhatsApp notification when any Forminator form is submitted.
@@ -299,6 +336,7 @@ The full source code, including build tools, is included in the plugin package u
 * Fix: Copy : Removed stray em dashes from plugin and documentation text.
 
 = 1.2.0 (16/09/2026) =
+
 * New: WhatsApp Chat Widget : Added a new Chat Widget section for creating and customizing your WhatsApp chat button.
 * New: WhatsApp Chat Widget : Customizable floating button, greeting popup, multiple agents, business hours, and visibility rules.
 * New: WhatsApp Chat Widget : Added click tracking, Google Analytics events, and a five-step setup wizard with live preview.
@@ -316,6 +354,7 @@ The full source code, including build tools, is included in the plugin package u
 * Fix: Minor bug fixes and overall improvements for better stability and performance.
 
 = 1.1.0 (07/09/2026) =
+
 * New: Elementor Forms : Added a native "WhatsApp (Captain Funnel)" action under Actions After Submit.
 * New: Elementor Forms : Added a Template dropdown in the "WhatsApp (Captain Funnel)" section to select a configured WhatsApp template after enabling the action.
 * New: Elementor Forms : Added an Elementor Forms integration video to the Integrations page, showing how to set up the "WhatsApp (Captain Funnel)" action.
@@ -329,6 +368,7 @@ The full source code, including build tools, is included in the plugin package u
 * Fix: Minor bug fixes and overall improvements for better stability and performance.
 
 = 1.0.0 (01/09/2026) =
+
 * New: Initial release.
 * New: Automated WooCommerce order status notifications via the Meta WhatsApp Cloud API, supporting Pending, Processing, Completed, Cancelled, Refunded, and Failed statuses.
 * New: Bulk WhatsApp Broadcasts, campaigns to large contact lists using your own custom WhatsApp Cloud API app or the plugin's global Settings credentials, sent immediately, scheduled, or repeated monthly, with full run history.
@@ -349,5 +389,5 @@ The full source code, including build tools, is included in the plugin package u
 
 == Upgrade Notice ==
 
-= 1.0.0 =
-Initial release. No upgrade required.
+= 1.2.3 =
+Fixes fatal errors and double sends in Custom Automation and Broadcasts, repairs the templates upgrade for sites coming from older versions, and adds a Default Country Code setting. Back up the database before updating.

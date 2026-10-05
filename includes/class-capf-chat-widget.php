@@ -1,6 +1,6 @@
 <?php
 /**
- * Floating WhatsApp Chat Widget — front-end button + popup.
+ * Floating WhatsApp Chat Widget - front-end button + popup.
  *
  * This is the plugin's only front-end-facing feature; everything else in
  * Captain Funnel runs server-side. Kept deliberately separate from the React
@@ -24,7 +24,13 @@ class CAPF_Chat_Widget {
 	const OPTION_KEY = 'capf_chat_widget_settings';
 
 	/**
-	 * Wire up all front-end hooks. Safe to call unconditionally — every
+	 * Option holding the click counter. It is kept apart from the settings so a
+	 * visitor click does not rewrite (and autoload) the whole settings array.
+	 */
+	const CLICKS_OPTION_KEY = 'capf_chat_widget_clicks';
+
+	/**
+	 * Wire up all front-end hooks. Safe to call unconditionally - every
 	 * hook below re-checks settings before doing any work.
 	 */
 	public function init(): void {
@@ -41,7 +47,7 @@ class CAPF_Chat_Widget {
 	// ── Settings ──────────────────────────────────────────────────────────────
 
 	/**
-	 * Default settings — every option the admin UI exposes has a safe default
+	 * Default settings - every option the admin UI exposes has a safe default
 	 * here so a fresh install renders nothing until the admin turns it on.
 	 *
 	 * @return array
@@ -94,7 +100,6 @@ class CAPF_Chat_Widget {
 			// Visibility.
 			'visibility_mode'        => 'all',     // all | include | exclude
 			'visibility_pages'       => array(),   // page/post IDs
-			'visibility_woocommerce' => false,     // also show on shop/product pages when using include/exclude by post type
 			'device'                 => 'both',    // both | desktop | mobile
 			'user_visibility'        => 'all',     // all | logged_in | logged_out
 
@@ -108,13 +113,17 @@ class CAPF_Chat_Widget {
 	}
 
 	/**
-	 * Get settings merged with defaults — always returns a complete array.
+	 * Get settings merged with defaults - always returns a complete array.
 	 *
 	 * @return array
 	 */
 	public static function get_settings(): array {
-		$saved = (array) get_option( self::OPTION_KEY, array() );
-		return array_replace_recursive( self::defaults(), $saved );
+		$saved    = (array) get_option( self::OPTION_KEY, array() );
+		$settings = array_replace_recursive( self::defaults(), $saved );
+
+		$settings['click_count'] = self::get_click_count();
+
+		return $settings;
 	}
 
 	/**
@@ -129,10 +138,12 @@ class CAPF_Chat_Widget {
 
 		$out['enabled'] = ! empty( $incoming['enabled'] );
 
-		// Agents — each needs at least a phone number to be kept.
+		// Agents - each needs at least a phone number to be kept.
 		$out['agents'] = array();
 		foreach ( (array) ( $incoming['agents'] ?? array() ) as $agent ) {
-			$phone = preg_replace( '/[^0-9]/', '', (string) ( $agent['phone'] ?? '' ) );
+			// wa.me links need the full international number. Local numbers get the
+			// Default Country Code from Settings, if one is set.
+			$phone = CAPF_WhatsApp_API::normalize_phone( (string) ( $agent['phone'] ?? '' ) );
 			if ( '' === $phone ) {
 				continue;
 			}
@@ -184,13 +195,11 @@ class CAPF_Chat_Widget {
 		// Visibility.
 		$out['visibility_mode']  = in_array( $incoming['visibility_mode'] ?? '', array( 'all', 'include', 'exclude' ), true ) ? $incoming['visibility_mode'] : $defaults['visibility_mode'];
 		$out['visibility_pages'] = array_map( 'absint', (array) ( $incoming['visibility_pages'] ?? array() ) );
-		$out['visibility_woocommerce'] = ! empty( $incoming['visibility_woocommerce'] );
 		$out['device']           = in_array( $incoming['device'] ?? '', array( 'both', 'desktop', 'mobile' ), true ) ? $incoming['device'] : $defaults['device'];
 		$out['user_visibility']  = in_array( $incoming['user_visibility'] ?? '', array( 'all', 'logged_in', 'logged_out' ), true ) ? $incoming['user_visibility'] : $defaults['user_visibility'];
 
-		// Analytics — click_count is server-incremented only, never accepted from the client.
-		$existing            = (array) get_option( self::OPTION_KEY, array() );
-		$out['click_count']  = absint( $existing['click_count'] ?? 0 );
+		// Analytics - click_count is server-incremented only, never accepted from the client.
+		$out['click_count']  = self::get_click_count();
 		$out['ga_enabled']   = ! empty( $incoming['ga_enabled'] );
 
 		// Advanced.
@@ -225,6 +234,52 @@ class CAPF_Chat_Widget {
 	// ── Visibility rules ──────────────────────────────────────────────────────
 
 	/**
+	 * ID of the page or post being viewed, for the include/exclude list.
+	 *
+	 * get_queried_object_id() returns a term ID on category and tag archives,
+	 * which can collide with the ID of an unrelated page, and 0 on the home
+	 * page. The list holds page and post IDs, so only those are matched.
+	 *
+	 * @return int 0 when the current view is not a single page or post.
+	 */
+	private function get_current_page_id(): int {
+		if ( is_singular() ) {
+			return (int) get_queried_object_id();
+		}
+
+		if ( function_exists( 'is_shop' ) && is_shop() && function_exists( 'wc_get_page_id' ) ) {
+			return (int) wc_get_page_id( 'shop' );
+		}
+
+		if ( is_front_page() ) {
+			return (int) get_option( 'page_on_front' );
+		}
+
+		if ( is_home() ) {
+			return (int) get_option( 'page_for_posts' );
+		}
+
+		return 0;
+	}
+
+	/**
+	 * Current click count. Falls back to the value stored in the settings
+	 * option by earlier versions until the first click is recorded.
+	 *
+	 * @return int
+	 */
+	private static function get_click_count(): int {
+		$stored = get_option( self::CLICKS_OPTION_KEY, null );
+		if ( null !== $stored ) {
+			return absint( $stored );
+		}
+
+		$legacy = (array) get_option( self::OPTION_KEY, array() );
+
+		return absint( $legacy['click_count'] ?? 0 );
+	}
+
+	/**
 	 * Decide whether the widget should appear on the page currently being
 	 * rendered. Runs on both wp_enqueue_scripts and wp_footer, so it must be
 	 * cheap and side-effect free.
@@ -237,7 +292,7 @@ class CAPF_Chat_Widget {
 			return false;
 		}
 
-		// Device visibility — best-effort via User-Agent; a device-only CSS
+		// Device visibility - best-effort via User-Agent; a device-only CSS
 		// class is also added so themes/CSS can hide it defensively too.
 		if ( 'desktop' === $settings['device'] && wp_is_mobile() ) {
 			return false;
@@ -256,7 +311,7 @@ class CAPF_Chat_Widget {
 
 		// Include / exclude by page.
 		if ( 'all' !== $settings['visibility_mode'] ) {
-			$current_id = get_queried_object_id();
+			$current_id = $this->get_current_page_id();
 			$in_list    = $current_id && in_array( $current_id, (array) $settings['visibility_pages'], true );
 
 			if ( 'include' === $settings['visibility_mode'] && ! $in_list ) {
@@ -303,7 +358,7 @@ class CAPF_Chat_Widget {
 	// ── Assets ────────────────────────────────────────────────────────────────
 
 	/**
-	 * Enqueue the widget's own small CSS/JS pair — never the admin bundle.
+	 * Enqueue the widget's own small CSS/JS pair - never the admin bundle.
 	 */
 	public function maybe_enqueue_assets(): void {
 		$settings = self::get_settings();
@@ -334,7 +389,6 @@ class CAPF_Chat_Widget {
 
 		wp_localize_script( 'capf-chat-widget', 'capfChatWidget', array(
 			'ajax_url'   => admin_url( 'admin-ajax.php' ),
-			'nonce'      => wp_create_nonce( 'capf_chat_widget_public' ),
 			'popupTrigger' => $settings['popup_trigger'],
 			'popupDelay'   => (int) $settings['popup_delay'],
 			'popupEnabled' => ! empty( $settings['popup_enabled'] ),
@@ -529,16 +583,24 @@ class CAPF_Chat_Widget {
 	// ── Click tracking ────────────────────────────────────────────────────────
 
 	/**
-	 * Record a click on the widget — a simple, no-PII counter used for the
+	 * Record a click on the widget - a simple, no-PII counter used for the
 	 * "clicks" number shown in the admin UI. Runs for logged-out visitors too.
 	 */
 	public function ajax_track_click(): void {
-		check_ajax_referer( 'capf_chat_widget_public', 'nonce' );
+		// No nonce here on purpose. The widget is printed into pages that are
+		// often cached, and a cached nonce expires after 12 to 24 hours, which
+		// made the counter fail for visitors. The endpoint only increments a
+		// number, so it is limited per visitor instead.
+		$ip_hash = md5( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' );
+		$limit   = 'capf_cw_click_' . $ip_hash;
 
-		$settings                = (array) get_option( self::OPTION_KEY, array() );
-		$settings['click_count'] = absint( $settings['click_count'] ?? 0 ) + 1;
-		update_option( self::OPTION_KEY, $settings );
+		if ( false === get_transient( $limit ) ) {
+			set_transient( $limit, 1, 5 );
 
-		wp_send_json_success( array( 'click_count' => $settings['click_count'] ) );
+			// A separate non-autoloaded option, not the settings array.
+			update_option( self::CLICKS_OPTION_KEY, self::get_click_count() + 1, false );
+		}
+
+		wp_send_json_success( array( 'click_count' => self::get_click_count() ) );
 	}
 }

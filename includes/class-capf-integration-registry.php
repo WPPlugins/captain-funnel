@@ -1,6 +1,6 @@
 <?php
 /**
- * Integration Registry — discovers, loads, and exposes all CAPF integrations.
+ * Integration Registry - discovers, loads, and exposes all CAPF integrations.
  *
  * @package captain-funnel
  * @license     GPL-2.0-or-later https://www.gnu.org/licenses/gpl-2.0.html
@@ -127,7 +127,86 @@ class CAPF_Integration_Registry {
 			if ( $available && $is_enabled ) {
 				$this->active_integrations[ $slug ] = $integration;
 				$integration->register_hooks();
+				$this->guard_callbacks( $integration );
 			}
+		}
+	}
+
+	/**
+	 * Wrap every hook callback an integration just registered so that an error
+	 * inside it cannot break the request it runs in.
+	 *
+	 * Integrations run inside other plugins' requests (a checkout, a form
+	 * submission, a post save). A fatal error or exception in one of them, for
+	 * example from a changed method in the third party plugin, would otherwise
+	 * stop that request. The error is written to the message log instead and
+	 * the original value is passed on, so filters keep working.
+	 *
+	 * @param CAPF_Integration_Base $integration Integration whose hooks were just registered.
+	 */
+	private function guard_callbacks( CAPF_Integration_Base $integration ): void {
+		global $wp_filter;
+
+		$slug = $integration->get_slug();
+
+		foreach ( $wp_filter as $hook_name => $hook ) {
+			if ( ! ( $hook instanceof WP_Hook ) ) {
+				continue;
+			}
+
+			foreach ( $hook->callbacks as $priority => $callbacks ) {
+				foreach ( $callbacks as $id => $callback ) {
+					$function = $callback['function'];
+
+					if ( ! is_array( $function ) || ! isset( $function[0] ) || $function[0] !== $integration ) {
+						continue;
+					}
+
+					$hook->callbacks[ $priority ][ $id ]['function'] = function ( ...$args ) use ( $function, $slug, $hook_name ) {
+						try {
+							return call_user_func_array( $function, $args );
+						} catch ( \Throwable $e ) {
+							self::report_error( $slug, (string) $hook_name, $e );
+							return isset( $args[0] ) ? $args[0] : null;
+						}
+					};
+				}
+			}
+		}
+	}
+
+	/**
+	 * Record an error caught by guard_callbacks(), at most once an hour per hook.
+	 *
+	 * @param string     $slug      Integration slug.
+	 * @param string     $hook_name Hook the callback was running on.
+	 * @param \Throwable $e         Caught error.
+	 */
+	public static function report_error( string $slug, string $hook_name, \Throwable $e ): void {
+		if ( defined( 'WP_DEBUG' ) && WP_DEBUG && defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
+			error_log( sprintf( 'Captain Funnel [%s] error on %s: %s in %s:%d', $slug, $hook_name, $e->getMessage(), $e->getFile(), $e->getLine() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		}
+
+		$key = 'capf_err_' . md5( $slug . '|' . $hook_name );
+		if ( false !== get_transient( $key ) ) {
+			return;
+		}
+		set_transient( $key, 1, HOUR_IN_SECONDS );
+
+		try {
+			CAPF_Logger::log(
+				array(
+					'order_id'         => 0,
+					'customer_phone'   => '',
+					'message'          => '',
+					'status'           => 'failed',
+					'response'         => sprintf( 'Internal error on "%s": %s (%s:%d)', $hook_name, $e->getMessage(), basename( $e->getFile() ), $e->getLine() ),
+					'integration_slug' => $slug,
+					'trigger_key'      => 'internal_error',
+				)
+			);
+		} catch ( \Throwable $ignored ) {
+			unset( $ignored );
 		}
 	}
 
@@ -158,7 +237,7 @@ class CAPF_Integration_Registry {
 
 		$enabled = (array) $settings['enabled_integrations'];
 
-		// Backward compat: empty array means user saved with nothing checked — respect that.
+		// Backward compat: empty array means user saved with nothing checked - respect that.
 		return $enabled;
 	}
 
@@ -224,7 +303,7 @@ class CAPF_Integration_Registry {
 	 * Get all NAMED templates for a specific integration, grouped by trigger.
 	 *
 	 * Each trigger can have several named templates (e.g. "Welcome",
-	 * "Follow-up"), each with its own body and its own message settings —
+	 * "Follow-up"), each with its own body and its own message settings -
 	 * a form/action picks one by label rather than one shared template
 	 * applying to every form.
 	 *
@@ -266,7 +345,7 @@ class CAPF_Integration_Registry {
 	/**
 	 * Lightweight lookup used by per-form action panels (e.g. Elementor's
 	 * "WhatsApp (Captain Funnel)" action settings) to build a "which
-	 * template should this form use" dropdown — just active labels, no
+	 * template should this form use" dropdown - just active labels, no
 	 * bodies or credentials.
 	 *
 	 * @param string $integration_slug Integration slug.

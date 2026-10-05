@@ -1,12 +1,12 @@
 <?php
 /**
- * "WhatsApp (Captain Funnel)" — a native Elementor Pro form action.
+ * "WhatsApp (Captain Funnel)" - a native Elementor Pro form action.
  *
  * Registers into Elementor Pro's own "Actions After Submit" system (the
  * same extension point Email, Webhook, MailChimp, etc. use). Only forms
  * that have this action explicitly added, from that form's own "Actions
  * After Submit" panel in the Elementor editor, will send a WhatsApp
- * message on submit — this is what makes the connection per-form instead
+ * message on submit - this is what makes the connection per-form instead
  * of site-wide.
  *
  * @package captain-funnel
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class CAPF_Elementor_WhatsApp_Action extends \ElementorPro\Modules\Forms\Classes\Action_Base {
 
 	/**
-	 * The Captain Funnel Elementor integration instance — holds the actual
+	 * The Captain Funnel Elementor integration instance - holds the actual
 	 * field-extraction + WhatsApp-send logic (fire_trigger etc. live on the
 	 * shared CAPF_Integration_Base, which this action class does not
 	 * extend, so submissions are delegated back to it).
@@ -60,7 +60,7 @@ class CAPF_Elementor_WhatsApp_Action extends \ElementorPro\Modules\Forms\Classes
 
 	/**
 	 * Runs when a form that has this action attached is submitted.
-	 * Deliberately holds no credentials or template content — those stay
+	 * Deliberately holds no credentials or template content - those stay
 	 * exclusively in Captain Funnel's own admin-only Settings/Integrations
 	 * pages. This just hands the raw submission record back to the
 	 * integration, the same way the old site-wide hook used to.
@@ -78,7 +78,7 @@ class CAPF_Elementor_WhatsApp_Action extends \ElementorPro\Modules\Forms\Classes
 	 * the on/off toggle; this section adds a "Template" dropdown so the site
 	 * owner can pick which of Captain Funnel's named templates (e.g.
 	 * "Welcome", "Follow-up") this specific form should use. Never shows
-	 * credentials or message content here — only the template's name, which
+	 * credentials or message content here - only the template's name, which
 	 * stays inside the third-party editor's own settings, same as the
 	 * on/off toggle.
 	 *
@@ -87,7 +87,7 @@ class CAPF_Elementor_WhatsApp_Action extends \ElementorPro\Modules\Forms\Classes
 	public function register_settings_section( $widget ) {
 		$labels = CAPF_Integration_Registry::instance()->get_active_template_labels( 'elementor_forms', 'elementor_form_submitted' );
 
-		// Nothing to choose from yet — no active templates created. Skip
+		// Nothing to choose from yet - no active templates created. Skip
 		// adding the section rather than showing an empty/broken dropdown.
 		if ( empty( $labels ) ) {
 			return;
@@ -115,7 +115,7 @@ class CAPF_Elementor_WhatsApp_Action extends \ElementorPro\Modules\Forms\Classes
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'options' => $options,
 				'default' => isset( $options['default'] ) ? 'default' : $labels[0],
-				'description' => __( 'Which named Captain Funnel template this form sends. Manage templates under WA Funnel → Integrations → Elementor Forms.', 'captain-funnel' ),
+				'description' => __( 'Which named Captain Funnel template this form sends. Manage templates under Captain Funnel → Integrations → Elementor Forms.', 'captain-funnel' ),
 			)
 		);
 
@@ -133,7 +133,7 @@ class CAPF_Elementor_WhatsApp_Action extends \ElementorPro\Modules\Forms\Classes
 	}
 
 	/**
-	 * Nothing to remap on import — no per-form settings stored yet.
+	 * Nothing to remap on import - no per-form settings stored yet.
 	 *
 	 * @param array $element Imported element data.
 	 */

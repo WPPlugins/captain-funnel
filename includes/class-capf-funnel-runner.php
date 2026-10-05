@@ -1,6 +1,6 @@
 <?php
 /**
- * Funnel Runner — schedules and processes funnel steps.
+ * Funnel Runner - schedules and processes funnel steps.
  *
  * @package captain-funnel
  * @license     GPL-2.0-or-later https://www.gnu.org/licenses/gpl-2.0.html
@@ -23,7 +23,7 @@ class CAPF_Funnel_Runner {
 		add_action( 'capf_process_scheduled_messages', array( $this, 'process_scheduled_messages' ) );
 
 		// Fix: actual outbound send for triggers fired via fire_trigger()/
-		// notify_admin() — decoupled from the checkout/form-submit request
+		// notify_admin() - decoupled from the checkout/form-submit request
 		// that fired them. Not WC-gated: form integrations (CF7, WPForms,
 		// etc.) use this path too.
 		add_action( 'capf_dispatch_message', array( $this, 'dispatch_message' ), 10, 4 );
@@ -129,13 +129,13 @@ class CAPF_Funnel_Runner {
 	public function send_funnel_step_message( int $order_id, int $step_id ): void {
 		global $wpdb;
 
-		// Fetch step from DB, joined to its funnel for integration_slug —
+		// Fetch step from DB, joined to its funnel for integration_slug -
 		// Fix: previously omitted, so funnel steps always used the global
 		// message-type/template settings instead of the funnel's own
 		// integration's override.
 		$step = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
-				'SELECT fs.message_template, f.integration_slug FROM %i fs LEFT JOIN %i f ON fs.funnel_id = f.id WHERE fs.id = %d',
+				'SELECT fs.message_template, fs.status AS step_status, f.integration_slug, f.status AS funnel_status, f.trigger_event FROM %i fs LEFT JOIN %i f ON fs.funnel_id = f.id WHERE fs.id = %d',
 				$wpdb->prefix . 'capf_funnel_steps',
 				$wpdb->prefix . 'capf_funnels',
 				$step_id
@@ -146,19 +146,42 @@ class CAPF_Funnel_Runner {
 			return;
 		}
 
+		// The funnel or the step may have been paused or deleted since this
+		// event was queued.
+		if ( 'active' !== $step->step_status || 'active' !== $step->funnel_status ) {
+			return;
+		}
+
 		$order = wc_get_order( $order_id );
 		if ( ! is_a( $order, 'WC_Abstract_Order' ) ) {
 			return;
 		}
 
-		$phone = preg_replace( '/[^0-9]/', '', $order->get_billing_phone() );
+		// Do not send follow-ups for an order that has since been cancelled,
+		// refunded or has failed, unless that is the status this funnel is for.
+		$current_status = $order->get_status();
+		if ( in_array( $current_status, array( 'cancelled', 'refunded', 'failed' ), true )
+			&& 'wc_order_' . str_replace( '-', '_', $current_status ) !== $step->trigger_event ) {
+			return;
+		}
+
+		$wc_int = new CAPF_Integration_WooCommerce();
+		$phone  = CAPF_WhatsApp_API::normalize_phone( (string) $order->get_billing_phone(), $wc_int->get_order_calling_code( $order ) );
 		if ( empty( $phone ) ) {
 			return;
 		}
 
-		// Replace variables in message template
-		$wc_int  = new CAPF_Integration_WooCommerce();
-		$vars    = $wc_int->build_variables( $order );
+		// Replace variables in message template. In a pipe separated template
+		// message a "|" inside a value would split it into extra parameters.
+		$vars = $wc_int->build_variables( $order );
+		if ( false !== strpos( $step->message_template, '|' ) ) {
+			$vars = array_map(
+				static function ( $value ) {
+					return str_replace( '|', '/', (string) $value );
+				},
+				$vars
+			);
+		}
 		$message = str_replace( array_keys( $vars ), array_values( $vars ), $step->message_template );
 
 		// Add {site_name} support
@@ -196,17 +219,17 @@ class CAPF_Funnel_Runner {
 	 * @param int          $log_id            Log row ID to update.
 	 * @param string       $phone             Recipient phone.
 	 * @param string       $message           Message body.
-	 * @param string|array $slug_or_settings  Either an integration slug (string — old behaviour,
+	 * @param string|array $slug_or_settings  Either an integration slug (string - old behaviour,
 	 *                                        used by Funnels/admin notifications/test messages,
 	 *                                        resolves message settings from the per-integration
 	 *                                        option), or an already-resolved named-template
 	 *                                        settings array (message_type/template_name/
-	 *                                        template_language/template_no_variables — used by
+	 *                                        template_language/template_no_variables - used by
 	 *                                        the per-form named-template trigger path).
 	 */
 	public function dispatch_message( int $log_id, string $phone, string $message, $slug_or_settings = '' ): void {
 		// Guard against WP-Cron firing this exact scheduled event more than
-		// once — a known WP-Cron quirk under concurrent/overlapping requests
+		// once - a known WP-Cron quirk under concurrent/overlapping requests
 		// where the same event runs twice before it's removed from the
 		// schedule. Without this, a single trigger with exactly one log row
 		// can still result in two real outbound WhatsApp sends, since

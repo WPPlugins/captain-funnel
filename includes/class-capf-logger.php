@@ -1,6 +1,6 @@
 <?php
 /**
- * Logger — stores WhatsApp message logs in DB.
+ * Logger - stores WhatsApp message logs in DB.
  *
  * @package captain-funnel
  * @license     GPL-2.0-or-later https://www.gnu.org/licenses/gpl-2.0.html
@@ -98,18 +98,6 @@ class CAPF_Logger {
 	}
 
 	/**
-	 * Get total log count.
-	 *
-	 * @return int
-	 */
-	public static function get_total_count(): int {
-		global $wpdb;
-		$table = $wpdb->prefix . 'capf_logs';
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Simple count query for admin pagination.
-		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $table ) );
-	}
-
-	/**
 	 * Get message stats for dashboard.
 	 *
 	 * @return array
@@ -146,8 +134,32 @@ class CAPF_Logger {
 	public static function clear_all() {
 		global $wpdb;
 		$table = $wpdb->prefix . 'capf_logs';
+		// DELETE instead of TRUNCATE: TRUNCATE restarts the AUTO_INCREMENT counter,
+		// and queued messages hold the id of the log row they must update. A reused
+		// id would let a message that is still queued write its result to a newer,
+		// unrelated row.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Admin-triggered bulk delete; table name uses $wpdb->prefix only.
-		return $wpdb->query( $wpdb->prepare( 'TRUNCATE TABLE %i', $table ) );
+		return $wpdb->query( $wpdb->prepare( 'DELETE FROM %i', $table ) );
+	}
+
+	/**
+	 * Remove log entries older than the retention period.
+	 *
+	 * Runs from the hourly cron event but only does work once a day. The
+	 * period defaults to 90 days and can be changed with the
+	 * capf_log_retention_days filter. Return 0 from the filter to keep logs
+	 * indefinitely.
+	 */
+	public static function purge_expired() {
+		if ( false !== get_transient( 'capf_log_purge_ran' ) ) {
+			return;
+		}
+		set_transient( 'capf_log_purge_ran', 1, DAY_IN_SECONDS );
+
+		$days = (int) apply_filters( 'capf_log_retention_days', 90 );
+		if ( $days > 0 ) {
+			self::clear_older_than( $days );
+		}
 	}
 
 	/**
