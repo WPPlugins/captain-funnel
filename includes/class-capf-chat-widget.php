@@ -35,12 +35,12 @@ class CAPF_Chat_Widget {
 	 */
 	public function init(): void {
 		add_action( 'wp_enqueue_scripts', array( $this, 'maybe_enqueue_assets' ) );
-		add_action( 'wp_footer',          array( $this, 'maybe_render' ) );
+		add_action( 'wp_footer', array( $this, 'maybe_render' ) );
 
 		// Click tracking must work for logged-out visitors too, and must not
 		// require the admin's manage_options nonce, so it gets its own
 		// lightweight, unauthenticated-friendly action.
-		add_action( 'wp_ajax_capf_track_chat_widget_click',        array( $this, 'ajax_track_click' ) );
+		add_action( 'wp_ajax_capf_track_chat_widget_click', array( $this, 'ajax_track_click' ) );
 		add_action( 'wp_ajax_nopriv_capf_track_chat_widget_click', array( $this, 'ajax_track_click' ) );
 	}
 
@@ -53,7 +53,7 @@ class CAPF_Chat_Widget {
 	 * @return array
 	 */
 	public static function defaults(): array {
-		$days = array( 'mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun' );
+		$days           = array( 'mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun' );
 		$business_hours = array();
 		foreach ( $days as $day ) {
 			$business_hours[ $day ] = array(
@@ -66,42 +66,42 @@ class CAPF_Chat_Widget {
 		return array(
 			// General.
 			'enabled'                => false,
-			'agents'                 => array(), // [{ name, phone, department, photo }]
+			'agents'                 => array(), // Each agent has a name, phone, department and photo.
 
 			// Appearance.
-			'widget_style'           => 'classic', // classic | minimal-glass | team-card | message-card
-			'position'               => 'right',   // right | left
-			'button_size'            => 'medium',  // small | medium | large
+			'widget_style'           => 'classic', // classic | minimal-glass | team-card | message-card.
+			'position'               => 'right',   // right | left.
+			'button_size'            => 'medium',  // small | medium | large.
 			'button_color'           => '#25D366',
 			'icon_color'             => '#ffffff',
-			'shape'                  => 'circle',  // circle | rounded
-			'icon_style'             => 'whatsapp', // whatsapp | bubble-outline | bubble-filled | chat-dots | custom
-			'custom_icon'            => '',        // attachment URL, used when icon_style = custom
-			'animation'              => 'pulse',   // none | pulse | bounce
+			'shape'                  => 'circle',  // circle | rounded.
+			'icon_style'             => 'whatsapp', // whatsapp | bubble-outline | bubble-filled | chat-dots | custom.
+			'custom_icon'            => '',        // attachment URL, used when icon_style = custom.
+			'animation'              => 'pulse',   // none | pulse | bounce.
 			'offset_x'               => 20,
 			'offset_y'               => 20,
 
 			// Greeting popup.
 			'popup_enabled'          => true,
-			'popup_style'            => 'card',    // card | plain
+			'popup_style'            => 'card',    // card | plain.
 			'popup_title'            => __( 'Chat with us', 'captain-funnel' ),
 			'popup_subtitle'         => __( 'We typically reply within a few minutes', 'captain-funnel' ),
 			'greeting_message'       => __( "Hi! I'd like to know more.", 'captain-funnel' ),
-			'popup_trigger'          => 'click',   // click | delay
+			'popup_trigger'          => 'click',   // click | delay.
 			'popup_delay'            => 5,
 
 			// Business hours.
 			'business_hours_enabled' => false,
 			'business_hours'         => $business_hours,
 			'timezone'               => wp_timezone_string(),
-			'offline_behavior'       => 'hide',    // hide | message
+			'offline_behavior'       => 'hide',    // hide | message.
 			'offline_message'        => __( "We're offline right now. Leave us a message and we'll reply as soon as we're back.", 'captain-funnel' ),
 
 			// Visibility.
-			'visibility_mode'        => 'all',     // all | include | exclude
-			'visibility_pages'       => array(),   // page/post IDs
-			'device'                 => 'both',    // both | desktop | mobile
-			'user_visibility'        => 'all',     // all | logged_in | logged_out
+			'visibility_mode'        => 'all',     // all | include | exclude.
+			'visibility_pages'       => array(),   // page/post IDs.
+			'device'                 => 'both',    // both | desktop | mobile.
+			'user_visibility'        => 'all',     // all | logged_in | logged_out.
 
 			// Analytics.
 			'click_count'            => 0,
@@ -157,8 +157,8 @@ class CAPF_Chat_Widget {
 
 		// Appearance.
 		$out['widget_style'] = in_array( $incoming['widget_style'] ?? '', array( 'classic', 'minimal-glass', 'team-card', 'message-card' ), true ) ? $incoming['widget_style'] : $defaults['widget_style'];
-		$out['position']    = in_array( $incoming['position'] ?? '', array( 'left', 'right' ), true ) ? $incoming['position'] : $defaults['position'];
-		$out['button_size'] = in_array( $incoming['button_size'] ?? '', array( 'small', 'medium', 'large' ), true ) ? $incoming['button_size'] : $defaults['button_size'];
+		$out['position']     = in_array( $incoming['position'] ?? '', array( 'left', 'right' ), true ) ? $incoming['position'] : $defaults['position'];
+		$out['button_size']  = in_array( $incoming['button_size'] ?? '', array( 'small', 'medium', 'large' ), true ) ? $incoming['button_size'] : $defaults['button_size'];
 		$out['button_color'] = self::sanitize_color( $incoming['button_color'] ?? '', $defaults['button_color'] );
 		$out['icon_color']   = self::sanitize_color( $incoming['icon_color'] ?? '', $defaults['icon_color'] );
 		$out['shape']        = in_array( $incoming['shape'] ?? '', array( 'circle', 'rounded' ), true ) ? $incoming['shape'] : $defaults['shape'];
@@ -171,7 +171,7 @@ class CAPF_Chat_Widget {
 		// Popup.
 		$out['popup_enabled']    = ! empty( $incoming['popup_enabled'] );
 		$out['popup_style']      = in_array( $incoming['popup_style'] ?? '', array( 'card', 'plain' ), true ) ? $incoming['popup_style'] : $defaults['popup_style'];
-		$out['popup_title']      = sanitize_text_field( $incoming['popup_title']    ?? $defaults['popup_title'] );
+		$out['popup_title']      = sanitize_text_field( $incoming['popup_title'] ?? $defaults['popup_title'] );
 		$out['popup_subtitle']   = sanitize_text_field( $incoming['popup_subtitle'] ?? $defaults['popup_subtitle'] );
 		$out['greeting_message'] = sanitize_textarea_field( $incoming['greeting_message'] ?? $defaults['greeting_message'] );
 		$out['popup_trigger']    = in_array( $incoming['popup_trigger'] ?? '', array( 'click', 'delay' ), true ) ? $incoming['popup_trigger'] : $defaults['popup_trigger'];
@@ -181,11 +181,11 @@ class CAPF_Chat_Widget {
 		$out['business_hours_enabled'] = ! empty( $incoming['business_hours_enabled'] );
 		$out['business_hours']         = array();
 		foreach ( $defaults['business_hours'] as $day => $default_day ) {
-			$day_in = (array) ( $incoming['business_hours'][ $day ] ?? array() );
+			$day_in                        = (array) ( $incoming['business_hours'][ $day ] ?? array() );
 			$out['business_hours'][ $day ] = array(
 				'enabled' => ! empty( $day_in['enabled'] ),
 				'from'    => self::sanitize_time( $day_in['from'] ?? $default_day['from'], $default_day['from'] ),
-				'to'      => self::sanitize_time( $day_in['to']   ?? $default_day['to'],   $default_day['to'] ),
+				'to'      => self::sanitize_time( $day_in['to'] ?? $default_day['to'], $default_day['to'] ),
 			);
 		}
 		$out['timezone']         = sanitize_text_field( $incoming['timezone'] ?? $defaults['timezone'] );
@@ -199,8 +199,8 @@ class CAPF_Chat_Widget {
 		$out['user_visibility']  = in_array( $incoming['user_visibility'] ?? '', array( 'all', 'logged_in', 'logged_out' ), true ) ? $incoming['user_visibility'] : $defaults['user_visibility'];
 
 		// Analytics - click_count is server-incremented only, never accepted from the client.
-		$out['click_count']  = self::get_click_count();
-		$out['ga_enabled']   = ! empty( $incoming['ga_enabled'] );
+		$out['click_count'] = self::get_click_count();
+		$out['ga_enabled']  = ! empty( $incoming['ga_enabled'] );
 
 		// Advanced.
 		$out['custom_css_class'] = sanitize_html_class( $incoming['custom_css_class'] ?? '' );
@@ -236,7 +236,7 @@ class CAPF_Chat_Widget {
 	/**
 	 * ID of the page or post being viewed, for the include/exclude list.
 	 *
-	 * get_queried_object_id() returns a term ID on category and tag archives,
+	 * The get_queried_object_id() function returns a term ID on category and tag archives,
 	 * which can collide with the ID of an unrelated page, and 0 on the home
 	 * page. The list holds page and post IDs, so only those are matched.
 	 *
@@ -338,13 +338,13 @@ class CAPF_Chat_Widget {
 		}
 
 		try {
-			$tz  = new DateTimeZone( $settings['timezone'] ?: 'UTC' );
+			$tz  = new DateTimeZone( '' !== (string) $settings['timezone'] ? (string) $settings['timezone'] : 'UTC' );
 			$now = new DateTime( 'now', $tz );
 		} catch ( Exception $e ) {
 			return true; // Bad timezone string - fail open rather than hide the widget.
 		}
 
-		$day_key = strtolower( $now->format( 'D' ) ); // mon, tue, ...
+		$day_key = strtolower( $now->format( 'D' ) ); // Three-letter day key, e.g. mon.
 		$today   = $settings['business_hours'][ $day_key ] ?? null;
 
 		if ( empty( $today ) || empty( $today['enabled'] ) ) {
@@ -363,7 +363,9 @@ class CAPF_Chat_Widget {
 	public function maybe_enqueue_assets(): void {
 		$settings = self::get_settings();
 
-		if ( ! $this->passes_visibility( $settings ) ) {
+		// Same checks as maybe_render(), so the assets never load on a page
+		// where the widget itself is not printed.
+		if ( ! $this->passes_visibility( $settings ) || empty( $settings['agents'] ) ) {
 			return;
 		}
 
@@ -387,14 +389,18 @@ class CAPF_Chat_Widget {
 			true
 		);
 
-		wp_localize_script( 'capf-chat-widget', 'capfChatWidget', array(
-			'ajax_url'   => admin_url( 'admin-ajax.php' ),
-			'popupTrigger' => $settings['popup_trigger'],
-			'popupDelay'   => (int) $settings['popup_delay'],
-			'popupEnabled' => ! empty( $settings['popup_enabled'] ),
-			'gaEnabled'    => ! empty( $settings['ga_enabled'] ),
-			'agentCount'   => count( $settings['agents'] ),
-		) );
+		wp_localize_script(
+			'capf-chat-widget',
+			'capfChatWidget',
+			array(
+				'ajax_url'     => admin_url( 'admin-ajax.php' ),
+				'popupTrigger' => $settings['popup_trigger'],
+				'popupDelay'   => (int) $settings['popup_delay'],
+				'popupEnabled' => ! empty( $settings['popup_enabled'] ),
+				'gaEnabled'    => ! empty( $settings['ga_enabled'] ),
+				'agentCount'   => count( $settings['agents'] ),
+			)
+		);
 	}
 
 	// ── Render ────────────────────────────────────────────────────────────────
@@ -418,9 +424,13 @@ class CAPF_Chat_Widget {
 			return;
 		}
 
-		$size_px   = array( 'small' => 48, 'medium' => 60, 'large' => 72 )[ $settings['button_size'] ] ?? 60;
-		$radius    = 'circle' === $settings['shape'] ? '50%' : '16px';
-		$side      = 'left' === $settings['position'] ? 'left' : 'right';
+		$size_px = array(
+			'small'  => 48,
+			'medium' => 60,
+			'large'  => 72,
+		)[ $settings['button_size'] ] ?? 60;
+		$radius  = 'circle' === $settings['shape'] ? '50%' : '16px';
+		$side    = 'left' === $settings['position'] ? 'left' : 'right';
 
 		$wrapper_style = sprintf(
 			'--capf-cw-size:%dpx;--capf-cw-radius:%s;--capf-cw-bg:%s;--capf-cw-fg:%s;--capf-cw-%s:%dpx;--capf-cw-bottom:%dpx;',
@@ -440,29 +450,35 @@ class CAPF_Chat_Widget {
 		if ( ! $is_online ) {
 			$classes[] = 'capf-cw-offline';
 		}
+		// The server-side device check cannot help on a page served from a
+		// full-page cache, so the CSS hides the widget by screen width too.
+		if ( 'both' !== $settings['device'] ) {
+			$classes[] = 'capf-cw-device-' . $settings['device'];
+		}
 
 		?>
 		<div class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>" style="<?php echo esc_attr( $wrapper_style ); ?>" data-online="<?php echo $is_online ? '1' : '0'; ?>">
 
 			<?php if ( ! empty( $settings['popup_enabled'] ) ) : ?>
-			<div class="capf-cw-popup capf-cw-popup-style-<?php echo esc_attr( $settings['popup_style'] ); ?>" hidden>
+			<div id="capf-cw-popup" class="capf-cw-popup capf-cw-popup-style-<?php echo esc_attr( $settings['popup_style'] ); ?>" role="dialog" aria-label="<?php echo esc_attr( $settings['popup_title'] ); ?>" hidden>
 				<button type="button" class="capf-cw-popup-close" aria-label="<?php esc_attr_e( 'Close', 'captain-funnel' ); ?>">&times;</button>
 
-				<?php if ( 'message-card' === $settings['widget_style'] ) :
+				<?php
+				if ( 'message-card' === $settings['widget_style'] ) :
 					$primary_agent = $settings['agents'][0] ?? array();
 					$mc_message    = $is_online ? $settings['greeting_message'] : $settings['offline_message'];
-				?>
+					?>
 					<div class="capf-cw-mc-header">
 						<div class="capf-cw-mc-avatar-wrap">
 							<?php if ( ! empty( $primary_agent['photo'] ) ) : ?>
 								<img src="<?php echo esc_url( $primary_agent['photo'] ); ?>" alt="" class="capf-cw-mc-avatar" />
 							<?php else : ?>
-								<span class="capf-cw-mc-avatar capf-cw-mc-avatar-fallback"><?php echo esc_html( mb_substr( $primary_agent['name'] ?? '?', 0, 1 ) ?: '?' ); ?></span>
+								<span class="capf-cw-mc-avatar capf-cw-mc-avatar-fallback"><?php echo esc_html( '' !== (string) ( $primary_agent['name'] ?? '' ) ? mb_substr( $primary_agent['name'], 0, 1 ) : '?' ); ?></span>
 							<?php endif; ?>
 							<span class="capf-cw-mc-status-dot" data-online="<?php echo $is_online ? '1' : '0'; ?>"></span>
 						</div>
 						<div class="capf-cw-mc-header-text">
-							<strong class="capf-cw-mc-name"><?php echo esc_html( $primary_agent['name'] ?: $settings['popup_title'] ); ?></strong>
+							<strong class="capf-cw-mc-name"><?php echo esc_html( '' !== (string) ( $primary_agent['name'] ?? '' ) ? $primary_agent['name'] : $settings['popup_title'] ); ?></strong>
 							<span class="capf-cw-mc-status-text"><?php echo $is_online ? esc_html__( 'Online', 'captain-funnel' ) : esc_html__( 'Offline', 'captain-funnel' ); ?></span>
 						</div>
 					</div>
@@ -476,14 +492,15 @@ class CAPF_Chat_Widget {
 						</div>
 						<?php endif; ?>
 
-						<?php foreach ( $settings['agents'] as $index => $agent ) :
-							$wa_link = sprintf(
+						<?php
+						foreach ( $settings['agents'] as $index => $agent ) :
+							$wa_link   = sprintf(
 								'https://wa.me/%s?text=%s',
 								rawurlencode( $agent['phone'] ),
 								rawurlencode( $settings['greeting_message'] )
 							);
-							$cta_label = $agent['name'] ? sprintf( /* translators: %s: agent name. */ __( 'Chat with %s', 'captain-funnel' ), $agent['name'] ) : __( 'Chat on WhatsApp', 'captain-funnel' );
-						?>
+							$cta_label = '' !== $agent['name'] ? sprintf( /* translators: %s: agent name. */ __( 'Chat with %s', 'captain-funnel' ), $agent['name'] ) : __( 'Chat on WhatsApp', 'captain-funnel' );
+							?>
 							<a href="<?php echo esc_url( $wa_link ); ?>" target="_blank" rel="noopener noreferrer" class="capf-cw-mc-cta" data-agent-index="<?php echo esc_attr( $index ); ?>">
 								<?php echo self::icon_svg( 'whatsapp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed, hardcoded SVG markup, not user input. ?>
 								<span><?php echo esc_html( $cta_label ); ?></span>
@@ -501,7 +518,7 @@ class CAPF_Chat_Widget {
 							<?php if ( ! empty( $agent['photo'] ) ) : ?>
 								<img src="<?php echo esc_url( $agent['photo'] ); ?>" alt="" class="capf-cw-header-avatar" />
 							<?php else : ?>
-								<span class="capf-cw-header-avatar capf-cw-header-avatar-fallback"><?php echo esc_html( mb_substr( $agent['name'] ?: '?', 0, 1 ) ); ?></span>
+								<span class="capf-cw-header-avatar capf-cw-header-avatar-fallback"><?php echo esc_html( '' !== $agent['name'] ? mb_substr( $agent['name'], 0, 1 ) : '?' ); ?></span>
 							<?php endif; ?>
 						<?php endforeach; ?>
 					</div>
@@ -510,37 +527,41 @@ class CAPF_Chat_Widget {
 					<span class="capf-cw-popup-subtitle"><?php echo esc_html( $is_online ? $settings['popup_subtitle'] : $settings['offline_message'] ); ?></span>
 				</div>
 
-				<?php if ( $is_online || 'message' === $settings['offline_behavior'] ) : ?>
+					<?php if ( $is_online || 'message' === $settings['offline_behavior'] ) : ?>
 				<div class="capf-cw-agents">
-					<?php foreach ( $settings['agents'] as $index => $agent ) :
-						$wa_link = sprintf(
-							'https://wa.me/%s?text=%s',
-							rawurlencode( $agent['phone'] ),
-							rawurlencode( $settings['greeting_message'] )
-						);
-					?>
+						<?php
+						foreach ( $settings['agents'] as $index => $agent ) :
+							$wa_link = sprintf(
+								'https://wa.me/%s?text=%s',
+								rawurlencode( $agent['phone'] ),
+								rawurlencode( $settings['greeting_message'] )
+							);
+							?>
 						<a href="<?php echo esc_url( $wa_link ); ?>" target="_blank" rel="noopener noreferrer" class="capf-cw-agent" data-agent-index="<?php echo esc_attr( $index ); ?>">
 							<?php if ( ! empty( $agent['photo'] ) ) : ?>
 								<img src="<?php echo esc_url( $agent['photo'] ); ?>" alt="" class="capf-cw-agent-photo" />
 							<?php else : ?>
-								<span class="capf-cw-agent-photo capf-cw-agent-photo-fallback"><?php echo esc_html( mb_substr( $agent['name'] ?: '?', 0, 1 ) ); ?></span>
+								<span class="capf-cw-agent-photo capf-cw-agent-photo-fallback"><?php echo esc_html( '' !== $agent['name'] ? mb_substr( $agent['name'], 0, 1 ) : '?' ); ?></span>
 							<?php endif; ?>
 							<span class="capf-cw-agent-info">
-								<span class="capf-cw-agent-name"><?php echo esc_html( $agent['name'] ?: __( 'Chat on WhatsApp', 'captain-funnel' ) ); ?></span>
+								<span class="capf-cw-agent-name"><?php echo esc_html( '' !== $agent['name'] ? $agent['name'] : __( 'Chat on WhatsApp', 'captain-funnel' ) ); ?></span>
 								<?php if ( ! empty( $agent['department'] ) ) : ?>
 									<span class="capf-cw-agent-dept"><?php echo esc_html( $agent['department'] ); ?></span>
 								<?php endif; ?>
 							</span>
 						</a>
-					<?php endforeach; ?>
+						<?php endforeach; ?>
 				</div>
 				<?php endif; ?>
 
-				<?php endif; // widget_style === 'message-card' ?>
+				<?php endif; // End of the message-card layout. ?>
 			</div>
 			<?php endif; ?>
 
 			<button type="button" class="capf-cw-button" aria-label="<?php esc_attr_e( 'Chat on WhatsApp', 'captain-funnel' ); ?>"
+				<?php if ( ! empty( $settings['popup_enabled'] ) ) : ?>
+					aria-controls="capf-cw-popup" aria-expanded="false"
+				<?php endif; ?>
 				<?php if ( empty( $settings['popup_enabled'] ) && ! empty( $settings['agents'][0]['phone'] ) ) : ?>
 					data-direct-link="<?php echo esc_url( sprintf( 'https://wa.me/%s?text=%s', rawurlencode( $settings['agents'][0]['phone'] ), rawurlencode( $settings['greeting_message'] ) ) ); ?>"
 				<?php endif; ?>

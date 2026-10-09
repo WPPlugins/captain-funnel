@@ -2,22 +2,22 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Captain Funnel 1.2.3\n"
+"Project-Id-Version: Captain Funnel 1.2.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/captain-funnel\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-05T04:15:34+00:00\n"
+"POT-Creation-Date: 2026-10-08T05:11:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: captain-funnel\n"
 
 #. Plugin Name of the plugin
 #: captain-funnel.php
-#: admin/wp-menu/class-capf-menu.php:61
 #: admin/wp-menu/class-capf-menu.php:62
+#: admin/wp-menu/class-capf-menu.php:63
 #: build/capf-react-app.js:2
 #: build/our-products.js:1
 msgid "Captain Funnel"
@@ -47,232 +47,234 @@ msgstr ""
 msgid "Permission denied."
 msgstr ""
 
-#: admin/class-capf-admin.php:153
+#: admin/class-capf-admin.php:231
 msgid "Unknown request type."
 msgstr ""
 
-#: admin/class-capf-admin.php:225
-#: admin/class-capf-admin.php:1293
+#: admin/class-capf-admin.php:331
+#: admin/class-capf-admin.php:1585
 msgid "Invalid settings data."
 msgstr ""
 
-#: admin/class-capf-admin.php:255
+#: admin/class-capf-admin.php:361
 msgid "Settings saved successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:267
+#: admin/class-capf-admin.php:372
 msgid "Please enter an Admin WhatsApp Number in Settings first."
 msgstr ""
 
 #. translators: %s: site name
-#: admin/class-capf-admin.php:274
+#: admin/class-capf-admin.php:379
 #, php-format
 msgid "Hello from %s. Your WhatsApp notifications are working correctly. This is a test message from Captain Funnel."
 msgstr ""
 
-#: admin/class-capf-admin.php:281
+#: admin/class-capf-admin.php:386
 msgid "Test message sent successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:283
+#: admin/class-capf-admin.php:388
 msgid "Failed to send test message."
 msgstr ""
 
-#: admin/class-capf-admin.php:339
+#: admin/class-capf-admin.php:454
 msgid "Invalid template data."
 msgstr ""
 
-#: admin/class-capf-admin.php:353
+#: admin/class-capf-admin.php:468
 msgid "Templates saved successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:375
+#: admin/class-capf-admin.php:500
 msgid "Funnel name and trigger are required."
 msgstr ""
 
-#: admin/class-capf-admin.php:456
+#: admin/class-capf-admin.php:592
 msgid "Funnel saved successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:467
+#: admin/class-capf-admin.php:609
 msgid "Invalid funnel ID."
 msgstr ""
 
-#: admin/class-capf-admin.php:474
+#: admin/class-capf-admin.php:616
 msgid "Funnel deleted."
 msgstr ""
 
-#: admin/class-capf-admin.php:515
+#: admin/class-capf-admin.php:654
 msgid "Unknown"
 msgstr ""
 
-#: admin/class-capf-admin.php:546
+#: admin/class-capf-admin.php:690
 msgid "Please enter a valid number of days."
 msgstr ""
 
-#: admin/class-capf-admin.php:555
+#: admin/class-capf-admin.php:699
 msgid "Failed to clear logs. Please try again."
 msgstr ""
 
-#: admin/class-capf-admin.php:560
+#: admin/class-capf-admin.php:705
 msgid "Logs cleared successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:577
-#: admin/class-capf-admin.php:599
+#: admin/class-capf-admin.php:733
+#: admin/class-capf-admin.php:765
 msgid "Invalid data."
 msgstr ""
 
-#: admin/class-capf-admin.php:585
+#: admin/class-capf-admin.php:741
 msgid "Integrations saved."
 msgstr ""
 
-#: admin/class-capf-admin.php:616
+#: admin/class-capf-admin.php:784
 msgid "Integration message settings saved."
 msgstr ""
 
-#: admin/class-capf-admin.php:640
+#: admin/class-capf-admin.php:822
 msgid "Integration slug and trigger key are required."
 msgstr ""
 
-#: admin/class-capf-admin.php:670
-#: admin/class-capf-admin.php:737
+#: admin/class-capf-admin.php:867
+#: admin/class-capf-admin.php:934
 msgid "Template saved."
 msgstr ""
 
-#: admin/class-capf-admin.php:706
+#: admin/class-capf-admin.php:903
 msgid "Integration, trigger, and a template name are required."
 msgstr ""
 
-#: admin/class-capf-admin.php:724
+#: admin/class-capf-admin.php:921
 msgid "A template with this name already exists for this trigger. Choose a different name."
 msgstr ""
 
-#: admin/class-capf-admin.php:751
+#: admin/class-capf-admin.php:948
 msgid "Missing template id."
 msgstr ""
 
-#: admin/class-capf-admin.php:757
+#: admin/class-capf-admin.php:954
 msgid "Template deleted."
 msgstr ""
 
-#: admin/class-capf-admin.php:775
+#: admin/class-capf-admin.php:972
 msgid "You are not allowed to install plugins."
 msgstr ""
 
-#: admin/class-capf-admin.php:780
+#: admin/class-capf-admin.php:977
 msgid "File modifications are disabled on this site (DISALLOW_FILE_MODS)."
 msgstr ""
 
-#: admin/class-capf-admin.php:787
+#: admin/class-capf-admin.php:984
 msgid "Invalid version."
 msgstr ""
 
-#: admin/class-capf-admin.php:819
+#: admin/class-capf-admin.php:1016
 msgid "Installation failed. Check that WordPress has direct filesystem write access."
 msgstr ""
 
-#: admin/class-capf-admin.php:826
+#: admin/class-capf-admin.php:1023
 msgid "Version installed, but re-activation failed. Please activate it manually from the Plugins page."
 msgstr ""
 
 #. translators: %s: plugin version number.
-#: admin/class-capf-admin.php:834
+#: admin/class-capf-admin.php:1031
 #, php-format
 msgid "Version %s installed and activated successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:864
-#: admin/class-capf-admin.php:969
-#: admin/class-capf-admin.php:1073
-#: admin/class-capf-admin.php:1096
-#: admin/class-capf-admin.php:1130
-#: admin/class-capf-admin.php:1160
-#: admin/class-capf-admin.php:1184
+#: admin/class-capf-admin.php:1071
+#: admin/class-capf-admin.php:1190
+#: admin/class-capf-admin.php:1311
+#: admin/class-capf-admin.php:1343
+#: admin/class-capf-admin.php:1384
+#: admin/class-capf-admin.php:1429
+#: admin/class-capf-admin.php:1453
 msgid "Invalid broadcast."
 msgstr ""
 
-#: admin/class-capf-admin.php:873
-#: includes/class-capf-broadcast-runner.php:145
+#: admin/class-capf-admin.php:1080
+#: admin/class-capf-admin.php:1358
+#: admin/class-capf-admin.php:1405
+#: includes/class-capf-broadcast-runner.php:147
 #: build/broadcast-detail.js:1
 msgid "Broadcast not found."
 msgstr ""
 
-#: admin/class-capf-admin.php:901
+#: admin/class-capf-admin.php:1113
 msgid "Broadcast name is required."
 msgstr ""
 
-#: admin/class-capf-admin.php:917
+#: admin/class-capf-admin.php:1133
 msgid "Please enter a valid date and time for the schedule."
 msgstr ""
 
-#: admin/class-capf-admin.php:991
+#: admin/class-capf-admin.php:1212
 msgid "No numbers to add."
 msgstr ""
 
-#: admin/class-capf-admin.php:1053
+#: admin/class-capf-admin.php:1279
 msgid "Invalid contact."
 msgstr ""
 
-#: admin/class-capf-admin.php:1298
+#: admin/class-capf-admin.php:1590
 msgid "Chat widget settings saved successfully."
 msgstr ""
 
-#: admin/wp-menu/class-capf-menu.php:74
+#: admin/wp-menu/class-capf-menu.php:75
 #: build/capf-react-app.js:2
 #: build/dashboard.js:1
 msgid "Dashboard"
 msgstr ""
 
-#: admin/wp-menu/class-capf-menu.php:75
+#: admin/wp-menu/class-capf-menu.php:76
 #: admin/wp-menu/class-capf-plugin-links.php:47
 #: build/capf-react-app.js:2
 #: build/integrations.js:1
 msgid "Settings"
 msgstr ""
 
-#: admin/wp-menu/class-capf-menu.php:76
+#: admin/wp-menu/class-capf-menu.php:77
 #: build/capf-react-app.js:2
 #: build/integrations.js:1
 msgid "Integrations"
 msgstr ""
 
-#: admin/wp-menu/class-capf-menu.php:77
+#: admin/wp-menu/class-capf-menu.php:78
 msgid "Templates"
 msgstr ""
 
-#: admin/wp-menu/class-capf-menu.php:78
+#: admin/wp-menu/class-capf-menu.php:79
 #: build/capf-react-app.js:2
 #: build/funnels.js:1
 msgid "Funnels"
 msgstr ""
 
-#: admin/wp-menu/class-capf-menu.php:79
+#: admin/wp-menu/class-capf-menu.php:80
 #: build/broadcasts.js:1
 #: build/capf-react-app.js:2
 msgid "Broadcasts"
 msgstr ""
 
-#: admin/wp-menu/class-capf-menu.php:80
+#: admin/wp-menu/class-capf-menu.php:81
 #: build/capf-react-app.js:2
 #: build/logs.js:1
 msgid "Message Logs"
 msgstr ""
 
-#: admin/wp-menu/class-capf-menu.php:80
+#: admin/wp-menu/class-capf-menu.php:81
 msgid "Logs"
 msgstr ""
 
-#: admin/wp-menu/class-capf-menu.php:83
+#: admin/wp-menu/class-capf-menu.php:84
 #: build/capf-react-app.js:2
 msgid "Help"
 msgstr ""
 
-#: admin/wp-menu/class-capf-menu.php:84
+#: admin/wp-menu/class-capf-menu.php:85
 msgid "Roll Back"
 msgstr ""
 
-#: admin/wp-menu/class-capf-menu.php:85
+#: admin/wp-menu/class-capf-menu.php:86
 #: build/capf-react-app.js:2
 #: build/our-products.js:1
 msgid "Our Products"
@@ -308,9 +310,15 @@ msgstr ""
 msgid "Got it, dismiss"
 msgstr ""
 
-#: includes/class-capf-broadcast-runner.php:198
-#: includes/integrations/class-capf-integration-custom.php:253
+#: includes/class-capf-broadcast-runner.php:201
+#: includes/integrations/class-capf-integration-custom.php:329
 msgid "Invalid phone number."
+msgstr ""
+
+#. translators: 1: broadcast name, 2: error message
+#: includes/class-capf-broadcast-runner.php:294
+#, php-format
+msgid "Broadcast \"%1$s\" stopped: %2$s"
 msgstr ""
 
 #: includes/class-capf-chat-widget.php:87
@@ -332,34 +340,40 @@ msgstr ""
 msgid "We're offline right now. Leave us a message and we'll reply as soon as we're back."
 msgstr ""
 
-#: includes/class-capf-chat-widget.php:449
+#: includes/class-capf-chat-widget.php:464
 #: build/funnels.js:1
 #: build/logs.js:1
 msgid "Close"
 msgstr ""
 
-#: includes/class-capf-chat-widget.php:466
+#: includes/class-capf-chat-widget.php:482
 #: build/chat-widget.js:1
 msgid "Online"
 msgstr ""
 
-#: includes/class-capf-chat-widget.php:466
+#: includes/class-capf-chat-widget.php:482
 #: build/chat-widget.js:1
 msgid "Offline"
 msgstr ""
 
 #. translators: %s: agent name.
-#: includes/class-capf-chat-widget.php:485
+#: includes/class-capf-chat-widget.php:502
 #, php-format
 msgid "Chat with %s"
 msgstr ""
 
 #. translators: %s: agent name.
-#: includes/class-capf-chat-widget.php:485
-#: includes/class-capf-chat-widget.php:529
-#: includes/class-capf-chat-widget.php:543
+#: includes/class-capf-chat-widget.php:502
+#: includes/class-capf-chat-widget.php:547
+#: includes/class-capf-chat-widget.php:561
 #: build/chat-widget.js:1
 msgid "Chat on WhatsApp"
+msgstr ""
+
+#. translators: 1: template name, 2: integration slug, 3: trigger key
+#: includes/class-capf-integration-base.php:194
+#, php-format
+msgid "No active \"%1$s\" template found for integration \"%2$s\" / trigger \"%3$s\". Go to Captain Funnel → Integrations to create one."
 msgstr ""
 
 #: includes/class-capf-loader.php:110
@@ -412,7 +426,7 @@ msgid "Message"
 msgstr ""
 
 #: includes/class-capf-privacy.php:134
-#: includes/integrations/class-capf-fluentforms-provider.php:140
+#: includes/integrations/class-capf-fluentforms-provider.php:189
 #: build/broadcast-detail.js:1
 #: build/capf-react-app.js:2
 #: build/dashboard.js:1
@@ -424,1183 +438,1228 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
+#: includes/class-capf-whatsapp-api.php:312
+#: includes/class-capf-whatsapp-api.php:597
+#: build/broadcast-detail.js:1
+#: build/capf-react-app.js:2
+#: build/dashboard.js:1
+#: build/settings.js:1
+msgid "Access Token"
+msgstr ""
+
+#: includes/class-capf-whatsapp-api.php:312
+#: includes/class-capf-whatsapp-api.php:597
+#: build/broadcast-detail.js:1
+#: build/capf-react-app.js:2
+#: build/dashboard.js:1
+#: build/settings.js:1
+msgid "Phone Number ID"
+msgstr ""
+
 #. translators: %s: name of the missing credential
-#: includes/class-capf-whatsapp-api.php:279
+#: includes/class-capf-whatsapp-api.php:317
 #, php-format
 msgid "WhatsApp API credentials are not configured. Missing: %s. Please go to Captain Funnel → Settings and save your credentials."
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:289
+#: includes/class-capf-whatsapp-api.php:327
 msgid "Phone Number ID must contain digits only. Please check it in Captain Funnel → Settings."
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:343
+#: includes/class-capf-whatsapp-api.php:383
 msgid "Message Type is set to \"Template\" but no Template Name is configured. Please go to Captain Funnel → Settings (or this named template's settings)."
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:470
+#: includes/class-capf-whatsapp-api.php:514
 msgid "Access Token expired or invalid. Please generate a new token."
 msgstr ""
 
-#. translators: %s: name of the missing credential
+#. translators: 1: number of attempts, 2: last error message
+#: includes/class-capf-whatsapp-api.php:536
+#, php-format
+msgid "Failed after %1$d attempts. Last error: %2$s"
+msgstr ""
+
+#. translators: %s: site name
 #: includes/class-capf-whatsapp-api.php:557
+#, php-format
+msgid "[%s] WhatsApp Token Expired - Action Required"
+msgstr ""
+
+#. translators: 1: site name, 2: Captain Funnel settings URL
+#: includes/class-capf-whatsapp-api.php:562
+#, php-format
+msgid ""
+"Hello,\n"
+"\n"
+"Your WhatsApp Cloud API token for %1$s has expired.\n"
+"Messages are NOT being sent.\n"
+"\n"
+"Update it here:\n"
+"%2$s\n"
+"\n"
+"-- Captain Funnel"
+msgstr ""
+
+#. translators: %s: name of the missing credential
+#: includes/class-capf-whatsapp-api.php:602
 #, php-format
 msgid "WhatsApp API credentials are not configured for this broadcast. Missing: %s."
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:568
-#: includes/class-capf-whatsapp-api.php:669
+#: includes/class-capf-whatsapp-api.php:613
+#: includes/class-capf-whatsapp-api.php:671
 msgid "Phone Number ID must contain digits only."
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:585
+#: includes/class-capf-whatsapp-api.php:629
 msgid "No Template Name configured for this broadcast."
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:661
+#: includes/class-capf-whatsapp-api.php:663
 msgid "Please enter Access Token and Phone Number ID first."
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:730
+#: includes/class-capf-whatsapp-api.php:732
 msgid "Token: Never expires (Permanent)"
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:737
+#: includes/class-capf-whatsapp-api.php:739
 msgid "Token: EXPIRED - please generate a new token."
 msgstr ""
 
 #. translators: %d: number of minutes
-#: includes/class-capf-whatsapp-api.php:741
+#: includes/class-capf-whatsapp-api.php:743
 #, php-format
 msgid "Token expires in %d minutes - update soon."
 msgstr ""
 
 #. translators: %d: number of hours
-#: includes/class-capf-whatsapp-api.php:745
+#: includes/class-capf-whatsapp-api.php:747
 #, php-format
 msgid "Token expires in %d hours - update soon."
 msgstr ""
 
 #. translators: %d: number of days
-#: includes/class-capf-whatsapp-api.php:749
+#: includes/class-capf-whatsapp-api.php:751
 #, php-format
 msgid "Token expires in %d days"
 msgstr ""
 
 #. translators: 1: number of days, 2: expiry date string
-#: includes/class-capf-whatsapp-api.php:753
+#: includes/class-capf-whatsapp-api.php:755
 #, php-format
 msgid "Token valid for %1$d days (expires %2$s)"
 msgstr ""
 
 #. translators: 1: business name, 2: phone number
-#: includes/class-capf-whatsapp-api.php:758
+#: includes/class-capf-whatsapp-api.php:760
 #, php-format
 msgid "Connected. Business: %1$s | Phone: %2$s"
 msgstr ""
 
 #. translators: 1: business name, 2: phone number
-#: includes/class-capf-whatsapp-api.php:759
+#: includes/class-capf-whatsapp-api.php:761
 msgid "Connection successful."
 msgstr ""
 
 #. translators: %s: token expiry date and time
-#: includes/class-capf-whatsapp-api.php:778
+#: includes/class-capf-whatsapp-api.php:780
 #, php-format
 msgid "Token expired on %s. Go to Meta Business Manager → System Users → Generate New Token."
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:782
+#: includes/class-capf-whatsapp-api.php:784
 msgid "Token is invalid or expired. Go to Meta Business Manager → System Users → Generate New Token."
 msgstr ""
 
-#: includes/class-capf-whatsapp-api.php:789
+#: includes/class-capf-whatsapp-api.php:794
 msgid "Connection failed. Please check your credentials."
 msgstr ""
 
-#: includes/integrations/class-capf-elementor-whatsapp-action.php:58
-#: includes/integrations/class-capf-elementor-whatsapp-action.php:104
-#: includes/integrations/class-capf-integration-cf7.php:91
-#: includes/integrations/class-capf-integration-gravity-forms.php:99
+#: includes/integrations/class-capf-elementor-whatsapp-action.php:60
+#: includes/integrations/class-capf-elementor-whatsapp-action.php:106
+#: includes/integrations/class-capf-integration-cf7.php:129
+#: includes/integrations/class-capf-integration-gravity-forms.php:129
 msgid "WhatsApp (Captain Funnel)"
 msgstr ""
 
-#: includes/integrations/class-capf-elementor-whatsapp-action.php:114
-#: includes/integrations/class-capf-fluentforms-provider.php:132
-#: includes/integrations/class-capf-integration-cf7.php:99
-#: includes/integrations/class-capf-integration-gravity-forms.php:108
+#: includes/integrations/class-capf-elementor-whatsapp-action.php:116
+#: includes/integrations/class-capf-fluentforms-provider.php:181
+#: includes/integrations/class-capf-integration-cf7.php:137
+#: includes/integrations/class-capf-integration-gravity-forms.php:138
 #: build/broadcast-detail.js:1
 #: build/docs.js:1
 #: build/integration-detail.js:1
 msgid "Template"
 msgstr ""
 
-#: includes/integrations/class-capf-elementor-whatsapp-action.php:118
+#: includes/integrations/class-capf-elementor-whatsapp-action.php:120
 msgid "Which named Captain Funnel template this form sends. Manage templates under Captain Funnel → Integrations → Elementor Forms."
 msgstr ""
 
-#: includes/integrations/class-capf-fluentforms-provider.php:38
+#: includes/integrations/class-capf-fluentforms-provider.php:48
 msgid "Send an automatic WhatsApp message when this form is submitted."
 msgstr ""
 
-#: includes/integrations/class-capf-fluentforms-provider.php:57
+#: includes/integrations/class-capf-fluentforms-provider.php:73
 msgid "WhatsApp (Captain Funnel) Settings"
 msgstr ""
 
-#: includes/integrations/class-capf-fluentforms-provider.php:58
+#: includes/integrations/class-capf-fluentforms-provider.php:74
 msgid "WhatsApp is connected once, site-wide, in Captain Funnel → Settings - there is nothing to configure here."
 msgstr ""
 
-#: includes/integrations/class-capf-fluentforms-provider.php:59
+#: includes/integrations/class-capf-fluentforms-provider.php:75
 msgid "Connected via Captain Funnel → Settings."
 msgstr ""
 
-#: includes/integrations/class-capf-fluentforms-provider.php:60
+#: includes/integrations/class-capf-fluentforms-provider.php:76
 msgid "Not connected yet - go to Captain Funnel → Settings first."
 msgstr ""
 
-#: includes/integrations/class-capf-fluentforms-provider.php:61
-#: includes/integrations/class-capf-integration-gravity-forms.php:126
+#: includes/integrations/class-capf-fluentforms-provider.php:77
+#: includes/integrations/class-capf-integration-gravity-forms.php:156
 #: build/settings.js:1
 msgid "Save Settings"
 msgstr ""
 
-#: includes/integrations/class-capf-fluentforms-provider.php:65
+#: includes/integrations/class-capf-fluentforms-provider.php:81
 msgid "WhatsApp (Captain Funnel) is connected."
 msgstr ""
 
-#: includes/integrations/class-capf-fluentforms-provider.php:66
+#: includes/integrations/class-capf-fluentforms-provider.php:82
 msgid "Disconnect"
 msgstr ""
 
-#: includes/integrations/class-capf-fluentforms-provider.php:80
+#: includes/integrations/class-capf-fluentforms-provider.php:108
 msgid "WhatsApp (Captain Funnel) is managed from Captain Funnel → Settings."
 msgstr ""
 
-#: includes/integrations/class-capf-fluentforms-provider.php:96
+#: includes/integrations/class-capf-fluentforms-provider.php:133
 msgid "WhatsApp not connected yet"
 msgstr ""
 
-#: includes/integrations/class-capf-fluentforms-provider.php:98
+#: includes/integrations/class-capf-fluentforms-provider.php:135
 msgid "Connect your WhatsApp API credentials in Captain Funnel → Settings first."
 msgstr ""
 
-#: includes/integrations/class-capf-fluentforms-provider.php:99
+#: includes/integrations/class-capf-fluentforms-provider.php:136
 msgid "Go to Settings"
 msgstr ""
 
-#: includes/integrations/class-capf-fluentforms-provider.php:125
+#: includes/integrations/class-capf-fluentforms-provider.php:174
 msgid "Feed Name"
 msgstr ""
 
-#: includes/integrations/class-capf-fluentforms-provider.php:127
+#: includes/integrations/class-capf-fluentforms-provider.php:176
 msgid "e.g. Send Welcome WhatsApp"
 msgstr ""
 
-#: includes/integrations/class-capf-fluentforms-provider.php:135
+#: includes/integrations/class-capf-fluentforms-provider.php:184
 msgid "Manage templates in Captain Funnel → Integrations → Fluent Forms."
 msgstr ""
 
-#: includes/integrations/class-capf-fluentforms-provider.php:142
+#: includes/integrations/class-capf-fluentforms-provider.php:191
 msgid "Enable This feed"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-amelia.php:26
-#: includes/integrations/class-capf-integration-bookly.php:81
-#: includes/integrations/class-capf-integration-edd.php:24
+#: includes/integrations/class-capf-integration-amelia.php:52
+#: includes/integrations/class-capf-integration-bookly.php:144
+#: includes/integrations/class-capf-integration-edd.php:50
 msgid "Customer full name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-amelia.php:27
-#: includes/integrations/class-capf-integration-bookly.php:82
+#: includes/integrations/class-capf-integration-amelia.php:53
+#: includes/integrations/class-capf-integration-bookly.php:145
 msgid "Customer phone"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-amelia.php:28
-#: includes/integrations/class-capf-integration-bookly.php:83
-#: includes/integrations/class-capf-integration-edd.php:25
+#: includes/integrations/class-capf-integration-amelia.php:54
+#: includes/integrations/class-capf-integration-bookly.php:146
+#: includes/integrations/class-capf-integration-edd.php:51
 msgid "Customer email"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-amelia.php:29
+#: includes/integrations/class-capf-integration-amelia.php:55
 msgid "Service name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-amelia.php:30
+#: includes/integrations/class-capf-integration-amelia.php:56
 msgid "Employee / staff name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-amelia.php:31
+#: includes/integrations/class-capf-integration-amelia.php:57
 msgid "Booking start date & time"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-amelia.php:32
+#: includes/integrations/class-capf-integration-amelia.php:58
 msgid "Booking status"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-amelia.php:33
-#: includes/integrations/class-capf-integration-bookly.php:89
-#: includes/integrations/class-capf-integration-cf7.php:37
-#: includes/integrations/class-capf-integration-custom.php:33
-#: includes/integrations/class-capf-integration-custom.php:45
-#: includes/integrations/class-capf-integration-custom.php:57
-#: includes/integrations/class-capf-integration-custom.php:65
-#: includes/integrations/class-capf-integration-edd.php:30
-#: includes/integrations/class-capf-integration-elementor.php:37
-#: includes/integrations/class-capf-integration-fluent-forms.php:39
-#: includes/integrations/class-capf-integration-formidable.php:42
-#: includes/integrations/class-capf-integration-forminator.php:42
-#: includes/integrations/class-capf-integration-gravity-forms.php:36
-#: includes/integrations/class-capf-integration-learndash.php:32
-#: includes/integrations/class-capf-integration-lifterlms.php:30
-#: includes/integrations/class-capf-integration-memberpress.php:74
-#: includes/integrations/class-capf-integration-motopress.php:30
-#: includes/integrations/class-capf-integration-ninja-forms.php:43
-#: includes/integrations/class-capf-integration-pmpro.php:27
-#: includes/integrations/class-capf-integration-restrict-content.php:28
-#: includes/integrations/class-capf-integration-tutor-lms.php:31
-#: includes/integrations/class-capf-integration-user-registration.php:32
-#: includes/integrations/class-capf-integration-wpforms.php:95
+#: includes/integrations/class-capf-integration-amelia.php:59
+#: includes/integrations/class-capf-integration-bookly.php:152
+#: includes/integrations/class-capf-integration-cf7.php:63
+#: includes/integrations/class-capf-integration-custom.php:61
+#: includes/integrations/class-capf-integration-custom.php:73
+#: includes/integrations/class-capf-integration-custom.php:85
+#: includes/integrations/class-capf-integration-custom.php:93
+#: includes/integrations/class-capf-integration-edd.php:56
+#: includes/integrations/class-capf-integration-elementor.php:63
+#: includes/integrations/class-capf-integration-fluent-forms.php:69
+#: includes/integrations/class-capf-integration-formidable.php:68
+#: includes/integrations/class-capf-integration-forminator.php:68
+#: includes/integrations/class-capf-integration-gravity-forms.php:62
+#: includes/integrations/class-capf-integration-learndash.php:61
+#: includes/integrations/class-capf-integration-lifterlms.php:59
+#: includes/integrations/class-capf-integration-memberpress.php:156
+#: includes/integrations/class-capf-integration-motopress.php:59
+#: includes/integrations/class-capf-integration-ninja-forms.php:69
+#: includes/integrations/class-capf-integration-pmpro.php:56
+#: includes/integrations/class-capf-integration-restrict-content.php:57
+#: includes/integrations/class-capf-integration-tutor-lms.php:60
+#: includes/integrations/class-capf-integration-user-registration.php:57
+#: includes/integrations/class-capf-integration-wpforms.php:129
 msgid "Website name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-amelia.php:37
+#: includes/integrations/class-capf-integration-amelia.php:64
 msgid "Booking Added"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-amelia.php:37
+#: includes/integrations/class-capf-integration-amelia.php:65
 msgid "Fires when a new Amelia booking is made."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-amelia.php:38
+#: includes/integrations/class-capf-integration-amelia.php:69
 msgid "Booking Approved"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-amelia.php:38
+#: includes/integrations/class-capf-integration-amelia.php:70
 msgid "Fires when Amelia booking is approved."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-amelia.php:39
-#: includes/integrations/class-capf-integration-motopress.php:35
+#: includes/integrations/class-capf-integration-amelia.php:74
+#: includes/integrations/class-capf-integration-motopress.php:69
 msgid "Booking Cancelled"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-amelia.php:39
+#: includes/integrations/class-capf-integration-amelia.php:75
 msgid "Fires when Amelia booking is cancelled."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-amelia.php:40
+#: includes/integrations/class-capf-integration-amelia.php:79
 msgid "Booking Rejected"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-amelia.php:40
+#: includes/integrations/class-capf-integration-amelia.php:80
 msgid "Fires when Amelia booking is rejected."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-bookly.php:27
+#: includes/integrations/class-capf-integration-bookly.php:54
 msgid "Appointment Created"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-bookly.php:27
+#: includes/integrations/class-capf-integration-bookly.php:55
 msgid "Fires when a Bookly appointment is created."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-bookly.php:28
+#: includes/integrations/class-capf-integration-bookly.php:59
 msgid "Appointment Confirmed"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-bookly.php:28
+#: includes/integrations/class-capf-integration-bookly.php:60
 msgid "Fires when appointment status becomes approved."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-bookly.php:29
+#: includes/integrations/class-capf-integration-bookly.php:64
 msgid "Appointment Cancelled"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-bookly.php:29
+#: includes/integrations/class-capf-integration-bookly.php:65
 msgid "Fires when a Bookly appointment is cancelled."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-bookly.php:84
+#: includes/integrations/class-capf-integration-bookly.php:147
 msgid "Booked service name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-bookly.php:85
+#: includes/integrations/class-capf-integration-bookly.php:148
 msgid "Staff / provider name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-bookly.php:86
+#: includes/integrations/class-capf-integration-bookly.php:149
 msgid "Appointment date"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-bookly.php:87
+#: includes/integrations/class-capf-integration-bookly.php:150
 msgid "Appointment time"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-bookly.php:88
+#: includes/integrations/class-capf-integration-bookly.php:151
 msgid "Appointment status"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-cf7.php:31
-#: includes/integrations/class-capf-integration-fluent-forms.php:33
-#: includes/integrations/class-capf-integration-gravity-forms.php:30
-#: includes/integrations/class-capf-integration-ninja-forms.php:37
-#: includes/integrations/class-capf-integration-wpforms.php:89
+#: includes/integrations/class-capf-integration-cf7.php:57
+#: includes/integrations/class-capf-integration-fluent-forms.php:63
+#: includes/integrations/class-capf-integration-gravity-forms.php:56
+#: includes/integrations/class-capf-integration-ninja-forms.php:63
+#: includes/integrations/class-capf-integration-wpforms.php:123
 #: build/docs.js:1
 msgid "Form title"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-cf7.php:32
+#: includes/integrations/class-capf-integration-cf7.php:58
 msgid "CF7 form ID"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-cf7.php:33
+#: includes/integrations/class-capf-integration-cf7.php:59
 msgid "your-name field value"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-cf7.php:34
+#: includes/integrations/class-capf-integration-cf7.php:60
 msgid "your-email field value"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-cf7.php:35
+#: includes/integrations/class-capf-integration-cf7.php:61
 msgid "Phone field value. Name the field one of: your-phone, phone, tel, mobile, whatsapp, phone-number (field name in CF7, e.g. [tel* your-phone])."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-cf7.php:36
+#: includes/integrations/class-capf-integration-cf7.php:62
 msgid "your-message field value"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-cf7.php:41
+#: includes/integrations/class-capf-integration-cf7.php:68
 msgid "Form Submitted (Mail Sent)"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-cf7.php:41
+#: includes/integrations/class-capf-integration-cf7.php:69
 msgid "Fires after CF7 successfully sends its mail. Name your phone field your-phone, phone, tel, mobile, whatsapp, or phone-number so it is detected. Enable/disable this form and pick its named template from the form's own \"WhatsApp\" tab."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-cf7.php:42
+#: includes/integrations/class-capf-integration-cf7.php:73
 msgid "Form Submitted (Mail Failed)"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-cf7.php:42
+#: includes/integrations/class-capf-integration-cf7.php:74
 msgid "Fires when CF7 form is submitted but mail fails. Name your phone field your-phone, phone, tel, mobile, whatsapp, or phone-number so it is detected. Uses the same form-level \"WhatsApp\" tab settings as Mail Sent."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-cf7.php:68
-#: includes/integrations/class-capf-integration-gravity-forms.php:65
-#: includes/integrations/class-capf-integration-wpforms.php:55
+#: includes/integrations/class-capf-integration-cf7.php:105
+#: includes/integrations/class-capf-integration-gravity-forms.php:94
+#: includes/integrations/class-capf-integration-wpforms.php:84
 #: build/chat-widget.js:1
 msgid "WhatsApp"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-cf7.php:95
-#: includes/integrations/class-capf-integration-gravity-forms.php:104
+#: includes/integrations/class-capf-integration-cf7.php:133
+#: includes/integrations/class-capf-integration-gravity-forms.php:134
 msgid "Send WhatsApp notification"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-cf7.php:96
-#: includes/integrations/class-capf-integration-gravity-forms.php:105
+#: includes/integrations/class-capf-integration-cf7.php:134
+#: includes/integrations/class-capf-integration-gravity-forms.php:135
 msgid "Enabled for this form"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-cf7.php:103
-#: includes/integrations/class-capf-integration-gravity-forms.php:112
+#: includes/integrations/class-capf-integration-cf7.php:141
+#: includes/integrations/class-capf-integration-gravity-forms.php:142
 msgid "No active templates yet."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-cf7.php:104
-#: includes/integrations/class-capf-integration-gravity-forms.php:113
+#: includes/integrations/class-capf-integration-cf7.php:142
+#: includes/integrations/class-capf-integration-gravity-forms.php:143
 msgid "Create one in Captain Funnel → Integrations."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-cf7.php:112
+#: includes/integrations/class-capf-integration-cf7.php:150
 msgid "Manage templates in Captain Funnel → Integrations → Contact Form 7. Applies to both Mail Sent and Mail Failed."
 msgstr ""
 
-#. translators: %1$s: form name, %2$s: sender name
-#: includes/integrations/class-capf-integration-cf7.php:183
+#. translators: %1$s: sender name, %2$s: form name
+#: includes/integrations/class-capf-integration-cf7.php:246
 #, php-format
 msgid "New form submission from %1$s on form \"%2$s\"."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:24
+#: includes/integrations/class-capf-integration-custom.php:52
 msgid "Post Published"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:25
+#: includes/integrations/class-capf-integration-custom.php:53
 msgid "Fires when any post (or custom post type) is published."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:27
+#: includes/integrations/class-capf-integration-custom.php:55
 msgid "Post title"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:28
-#: includes/integrations/class-capf-integration-custom.php:43
+#: includes/integrations/class-capf-integration-custom.php:56
+#: includes/integrations/class-capf-integration-custom.php:71
 msgid "Post permalink"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:29
+#: includes/integrations/class-capf-integration-custom.php:57
 msgid "Post type (post, page, etc.)"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:30
+#: includes/integrations/class-capf-integration-custom.php:58
 msgid "Post author display name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:31
+#: includes/integrations/class-capf-integration-custom.php:59
 msgid "Publish date"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:32
+#: includes/integrations/class-capf-integration-custom.php:60
 msgid "Admin WhatsApp number"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:37
+#: includes/integrations/class-capf-integration-custom.php:65
 msgid "Comment Approved"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:38
+#: includes/integrations/class-capf-integration-custom.php:66
 msgid "Fires when a comment is approved."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:40
+#: includes/integrations/class-capf-integration-custom.php:68
 msgid "Commenter name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:41
+#: includes/integrations/class-capf-integration-custom.php:69
 msgid "Commenter email"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:42
+#: includes/integrations/class-capf-integration-custom.php:70
 msgid "Post the comment is on"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:44
+#: includes/integrations/class-capf-integration-custom.php:72
 msgid "Comment text (first 100 chars)"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:49
+#: includes/integrations/class-capf-integration-custom.php:77
 msgid "User Role Changed"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:50
+#: includes/integrations/class-capf-integration-custom.php:78
 msgid "Fires when a user's role is changed."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:52
-#: includes/integrations/class-capf-integration-user-registration.php:26
+#: includes/integrations/class-capf-integration-custom.php:80
+#: includes/integrations/class-capf-integration-user-registration.php:51
 msgid "User display name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:53
+#: includes/integrations/class-capf-integration-custom.php:81
 msgid "User email"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:54
+#: includes/integrations/class-capf-integration-custom.php:82
 msgid "User phone (billing meta)"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:55
+#: includes/integrations/class-capf-integration-custom.php:83
 msgid "Previous role"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:56
+#: includes/integrations/class-capf-integration-custom.php:84
 msgid "New role"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:61
+#: includes/integrations/class-capf-integration-custom.php:89
 msgid "Webhook Trigger"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:62
+#: includes/integrations/class-capf-integration-custom.php:90
 msgid "Trigger via REST API or custom PHP code using do_action('capf_webhook_trigger', $phone, $vars)."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-custom.php:64
+#: includes/integrations/class-capf-integration-custom.php:92
 msgid "Custom message passed via webhook"
 msgstr ""
 
 #. translators: %1$s: username, %2$s: old role, %3$s: new role
-#: includes/integrations/class-capf-integration-custom.php:206
+#: includes/integrations/class-capf-integration-custom.php:254
 #, php-format
 msgid "User role changed: %1$s - %2$s → %3$s"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-edd.php:26
+#: includes/integrations/class-capf-integration-edd.php:52
 msgid "Order total with currency"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-edd.php:27
+#: includes/integrations/class-capf-integration-edd.php:53
 msgid "EDD payment ID"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-edd.php:28
+#: includes/integrations/class-capf-integration-edd.php:54
 msgid "Comma-separated product names"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-edd.php:29
+#: includes/integrations/class-capf-integration-edd.php:55
 msgid "License keys if applicable"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-edd.php:34
+#: includes/integrations/class-capf-integration-edd.php:61
 msgid "Purchase Complete"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-edd.php:34
+#: includes/integrations/class-capf-integration-edd.php:62
 msgid "Fires when EDD payment is complete."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-edd.php:35
+#: includes/integrations/class-capf-integration-edd.php:66
 msgid "Payment Failed"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-edd.php:35
+#: includes/integrations/class-capf-integration-edd.php:67
 msgid "Fires when EDD payment fails."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-edd.php:36
+#: includes/integrations/class-capf-integration-edd.php:71
 msgid "Payment Refunded"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-edd.php:36
+#: includes/integrations/class-capf-integration-edd.php:72
 msgid "Fires when EDD payment is refunded."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-elementor.php:27
-#: includes/integrations/class-capf-integration-fluent-forms.php:30
-#: includes/integrations/class-capf-integration-formidable.php:33
-#: includes/integrations/class-capf-integration-forminator.php:33
-#: includes/integrations/class-capf-integration-gravity-forms.php:27
-#: includes/integrations/class-capf-integration-ninja-forms.php:34
-#: includes/integrations/class-capf-integration-wpforms.php:27
+#: includes/integrations/class-capf-integration-elementor.php:53
+#: includes/integrations/class-capf-integration-fluent-forms.php:60
+#: includes/integrations/class-capf-integration-formidable.php:59
+#: includes/integrations/class-capf-integration-forminator.php:59
+#: includes/integrations/class-capf-integration-gravity-forms.php:53
+#: includes/integrations/class-capf-integration-ninja-forms.php:60
+#: includes/integrations/class-capf-integration-wpforms.php:53
 msgid "Form Submitted"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-elementor.php:28
+#: includes/integrations/class-capf-integration-elementor.php:54
 msgid "Fires when a form that has the \"WhatsApp (Captain Funnel)\" action added is submitted. Add this action from that form's \"Actions After Submit\" panel in the Elementor editor - only forms with the action added will trigger this. To be picked up correctly: set your Phone field's Elementor field type to \"Tel\" (preferred), or name its Field ID / Label one of: phone, whatsapp, mobile, tel, phone_number. Name field ID/Label should be one of: name, full_name, your_name, fname. Forms with no detected phone number will only notify the admin, not the visitor."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-elementor.php:30
+#: includes/integrations/class-capf-integration-elementor.php:56
 msgid "Form name (set in Elementor form widget)"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-elementor.php:31
+#: includes/integrations/class-capf-integration-elementor.php:57
 #: build/docs.js:1
 msgid "Elementor form widget ID"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-elementor.php:32
+#: includes/integrations/class-capf-integration-elementor.php:58
 #: build/docs.js:1
 msgid "Title of the page containing the form"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-elementor.php:33
+#: includes/integrations/class-capf-integration-elementor.php:59
 msgid "Name field value. Detected from a field with ID/Label: name, full_name, your_name, or fname."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-elementor.php:34
+#: includes/integrations/class-capf-integration-elementor.php:60
 msgid "Email field value. Detected from an Email-type field, or a field with ID/Label \"email\"."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-elementor.php:35
+#: includes/integrations/class-capf-integration-elementor.php:61
 msgid "Phone / tel field value. Detected from a Tel-type field first; otherwise a field with ID/Label: phone, whatsapp, mobile, tel, or phone_number."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-elementor.php:36
+#: includes/integrations/class-capf-integration-elementor.php:62
 msgid "Message / textarea field value. Detected from a Textarea-type field, or a field with ID/Label: message or comments."
 msgstr ""
 
 #. translators: %s: form name
-#: includes/integrations/class-capf-integration-elementor.php:115
+#: includes/integrations/class-capf-integration-elementor.php:141
 #, php-format
 msgid "New Elementor form submission on \"%s\"."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-fluent-forms.php:31
+#: includes/integrations/class-capf-integration-fluent-forms.php:61
 msgid "Fires when a form with a \"WhatsApp (Captain Funnel)\" feed added is submitted. Add the feed from that form's Settings → Integrations → Add New Integration. Set the phone field's Name/Slug to phone, phone_number, or mobile so it is detected; name field slug should be \"name\" (or a Name field with first_name)."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-fluent-forms.php:34
-#: includes/integrations/class-capf-integration-formidable.php:37
-#: includes/integrations/class-capf-integration-forminator.php:37
-#: includes/integrations/class-capf-integration-gravity-forms.php:31
-#: includes/integrations/class-capf-integration-ninja-forms.php:38
-#: includes/integrations/class-capf-integration-wpforms.php:90
+#: includes/integrations/class-capf-integration-fluent-forms.php:64
+#: includes/integrations/class-capf-integration-formidable.php:63
+#: includes/integrations/class-capf-integration-forminator.php:63
+#: includes/integrations/class-capf-integration-gravity-forms.php:57
+#: includes/integrations/class-capf-integration-ninja-forms.php:64
+#: includes/integrations/class-capf-integration-wpforms.php:124
 msgid "Form ID"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-fluent-forms.php:35
-#: includes/integrations/class-capf-integration-formidable.php:38
-#: includes/integrations/class-capf-integration-forminator.php:38
-#: includes/integrations/class-capf-integration-gravity-forms.php:32
+#: includes/integrations/class-capf-integration-fluent-forms.php:65
+#: includes/integrations/class-capf-integration-formidable.php:64
+#: includes/integrations/class-capf-integration-forminator.php:64
+#: includes/integrations/class-capf-integration-gravity-forms.php:58
 #: build/docs.js:1
 msgid "Entry ID"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-fluent-forms.php:36
+#: includes/integrations/class-capf-integration-fluent-forms.php:66
 msgid "Submitter name. Field slug must be \"name\", or a Name-type field (uses its first_name)."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-fluent-forms.php:37
+#: includes/integrations/class-capf-integration-fluent-forms.php:67
 msgid "Submitter email. Field slug must be \"email\"."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-fluent-forms.php:38
+#: includes/integrations/class-capf-integration-fluent-forms.php:68
 msgid "Submitter phone. Field slug must be one of: phone, phone_number, mobile."
 msgstr ""
 
 #. translators: %s: form name
-#: includes/integrations/class-capf-integration-fluent-forms.php:153
+#: includes/integrations/class-capf-integration-fluent-forms.php:186
 #, php-format
 msgid "New Fluent Forms submission on \"%s\"."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-formidable.php:34
+#: includes/integrations/class-capf-integration-formidable.php:60
 msgid "Fires when any Formidable Forms entry is created. Add a Phone-type field so it is detected; name/email are matched from Name/Email-type fields."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-formidable.php:36
-#: includes/integrations/class-capf-integration-forminator.php:36
+#: includes/integrations/class-capf-integration-formidable.php:62
+#: includes/integrations/class-capf-integration-forminator.php:62
 msgid "Form name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-formidable.php:39
+#: includes/integrations/class-capf-integration-formidable.php:65
 msgid "Submitter name. Requires a Name-type field."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-formidable.php:40
-#: includes/integrations/class-capf-integration-gravity-forms.php:34
-#: includes/integrations/class-capf-integration-ninja-forms.php:41
+#: includes/integrations/class-capf-integration-formidable.php:66
+#: includes/integrations/class-capf-integration-gravity-forms.php:60
+#: includes/integrations/class-capf-integration-ninja-forms.php:67
 msgid "Submitter email. Requires an Email-type field."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-formidable.php:41
-#: includes/integrations/class-capf-integration-gravity-forms.php:35
-#: includes/integrations/class-capf-integration-ninja-forms.php:42
+#: includes/integrations/class-capf-integration-formidable.php:67
+#: includes/integrations/class-capf-integration-gravity-forms.php:61
+#: includes/integrations/class-capf-integration-ninja-forms.php:68
 msgid "Submitter phone. Requires a Phone-type field."
 msgstr ""
 
 #. translators: %s: form name
-#: includes/integrations/class-capf-integration-formidable.php:109
+#: includes/integrations/class-capf-integration-formidable.php:144
 #, php-format
 msgid "New Formidable Forms submission on \"%s\"."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-forminator.php:34
+#: includes/integrations/class-capf-integration-forminator.php:60
 msgid "Fires when any Forminator form is submitted. Add a Phone field so it is detected (matched by field ID prefix \"phone\"); name/email matched from field ID prefixes \"name\"/\"email\"."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-forminator.php:39
+#: includes/integrations/class-capf-integration-forminator.php:65
 msgid "Submitter name. Matched from a field ID starting with \"name\"."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-forminator.php:40
+#: includes/integrations/class-capf-integration-forminator.php:66
 msgid "Submitter email. Matched from a field ID starting with \"email\"."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-forminator.php:41
+#: includes/integrations/class-capf-integration-forminator.php:67
 msgid "Submitter phone. Matched from a field ID starting with \"phone\"."
 msgstr ""
 
 #. translators: %s: form name
-#: includes/integrations/class-capf-integration-forminator.php:97
+#: includes/integrations/class-capf-integration-forminator.php:128
 #, php-format
 msgid "New Forminator submission on \"%s\"."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-gravity-forms.php:28
+#: includes/integrations/class-capf-integration-gravity-forms.php:54
 msgid "Fires after Gravity Forms submission. Detection is by field TYPE, not label: add a Phone field (not a plain Single Line Text field) or the phone will not be picked up and only the admin gets notified."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-gravity-forms.php:33
+#: includes/integrations/class-capf-integration-gravity-forms.php:59
 msgid "Submitter name. Requires a Name-type field (uses its First + Last inputs)."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-gravity-forms.php:88
+#: includes/integrations/class-capf-integration-gravity-forms.php:118
 msgid "WhatsApp settings saved."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-gravity-forms.php:121
+#: includes/integrations/class-capf-integration-gravity-forms.php:151
 msgid "Manage templates in Captain Funnel → Integrations → Gravity Forms."
 msgstr ""
 
 #. translators: %s: form name
-#: includes/integrations/class-capf-integration-gravity-forms.php:202
+#: includes/integrations/class-capf-integration-gravity-forms.php:238
 #, php-format
 msgid "New Gravity Forms submission on \"%s\"."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:23
-#: includes/integrations/class-capf-integration-lifterlms.php:23
-#: includes/integrations/class-capf-integration-tutor-lms.php:23
+#: includes/integrations/class-capf-integration-learndash.php:52
+#: includes/integrations/class-capf-integration-lifterlms.php:52
+#: includes/integrations/class-capf-integration-tutor-lms.php:52
 msgid "Student display name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:24
-#: includes/integrations/class-capf-integration-lifterlms.php:24
-#: includes/integrations/class-capf-integration-tutor-lms.php:24
+#: includes/integrations/class-capf-integration-learndash.php:53
+#: includes/integrations/class-capf-integration-lifterlms.php:53
+#: includes/integrations/class-capf-integration-tutor-lms.php:53
 msgid "Student email"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:25
-#: includes/integrations/class-capf-integration-tutor-lms.php:25
+#: includes/integrations/class-capf-integration-learndash.php:54
+#: includes/integrations/class-capf-integration-tutor-lms.php:54
 msgid "Student phone (billing meta)"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:26
-#: includes/integrations/class-capf-integration-lifterlms.php:26
-#: includes/integrations/class-capf-integration-tutor-lms.php:26
+#: includes/integrations/class-capf-integration-learndash.php:55
+#: includes/integrations/class-capf-integration-lifterlms.php:55
+#: includes/integrations/class-capf-integration-tutor-lms.php:55
 msgid "Course title"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:27
-#: includes/integrations/class-capf-integration-lifterlms.php:27
-#: includes/integrations/class-capf-integration-tutor-lms.php:27
+#: includes/integrations/class-capf-integration-learndash.php:56
+#: includes/integrations/class-capf-integration-lifterlms.php:56
+#: includes/integrations/class-capf-integration-tutor-lms.php:56
 msgid "Lesson title"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:28
-#: includes/integrations/class-capf-integration-tutor-lms.php:28
+#: includes/integrations/class-capf-integration-learndash.php:57
+#: includes/integrations/class-capf-integration-tutor-lms.php:57
 msgid "Quiz title"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:29
-#: includes/integrations/class-capf-integration-tutor-lms.php:29
+#: includes/integrations/class-capf-integration-learndash.php:58
+#: includes/integrations/class-capf-integration-tutor-lms.php:58
 msgid "Quiz score percentage"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:30
-#: includes/integrations/class-capf-integration-lifterlms.php:28
-#: includes/integrations/class-capf-integration-tutor-lms.php:30
+#: includes/integrations/class-capf-integration-learndash.php:59
+#: includes/integrations/class-capf-integration-lifterlms.php:57
+#: includes/integrations/class-capf-integration-tutor-lms.php:59
 msgid "Completion date"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:31
+#: includes/integrations/class-capf-integration-learndash.php:60
 msgid "Certificate download URL"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:36
-#: includes/integrations/class-capf-integration-lifterlms.php:34
-#: includes/integrations/class-capf-integration-tutor-lms.php:35
+#: includes/integrations/class-capf-integration-learndash.php:66
+#: includes/integrations/class-capf-integration-lifterlms.php:64
+#: includes/integrations/class-capf-integration-tutor-lms.php:65
 msgid "Course Enrolled"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:36
+#: includes/integrations/class-capf-integration-learndash.php:67
 msgid "Fires when a student enrolls in a LearnDash course."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:37
-#: includes/integrations/class-capf-integration-lifterlms.php:35
-#: includes/integrations/class-capf-integration-tutor-lms.php:36
+#: includes/integrations/class-capf-integration-learndash.php:71
+#: includes/integrations/class-capf-integration-lifterlms.php:69
+#: includes/integrations/class-capf-integration-tutor-lms.php:70
 msgid "Course Completed"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:37
+#: includes/integrations/class-capf-integration-learndash.php:72
 msgid "Fires when a student completes a LearnDash course."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:38
-#: includes/integrations/class-capf-integration-lifterlms.php:36
-#: includes/integrations/class-capf-integration-tutor-lms.php:37
+#: includes/integrations/class-capf-integration-learndash.php:76
+#: includes/integrations/class-capf-integration-lifterlms.php:74
+#: includes/integrations/class-capf-integration-tutor-lms.php:75
 msgid "Lesson Completed"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:38
+#: includes/integrations/class-capf-integration-learndash.php:77
 msgid "Fires when a student completes a lesson."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:39
+#: includes/integrations/class-capf-integration-learndash.php:81
 msgid "Quiz Completed"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-learndash.php:39
+#: includes/integrations/class-capf-integration-learndash.php:82
 msgid "Fires when a student completes a quiz."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-lifterlms.php:25
+#: includes/integrations/class-capf-integration-lifterlms.php:54
 msgid "Student phone (LifterLMS phone field)"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-lifterlms.php:29
+#: includes/integrations/class-capf-integration-lifterlms.php:58
 msgid "Certificate URL if available"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-lifterlms.php:34
+#: includes/integrations/class-capf-integration-lifterlms.php:65
 msgid "Fires when student enrolls in a LifterLMS course."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-lifterlms.php:35
+#: includes/integrations/class-capf-integration-lifterlms.php:70
 msgid "Fires when student completes a LifterLMS course."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-lifterlms.php:36
+#: includes/integrations/class-capf-integration-lifterlms.php:75
 msgid "Fires when student completes a LifterLMS lesson."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-memberpress.php:24
+#: includes/integrations/class-capf-integration-memberpress.php:54
 msgid "Member Signup"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-memberpress.php:24
+#: includes/integrations/class-capf-integration-memberpress.php:55
 msgid "Fires when a MemberPress member signs up."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-memberpress.php:25
-#: includes/integrations/class-capf-integration-pmpro.php:32
-#: includes/integrations/class-capf-integration-restrict-content.php:33
+#: includes/integrations/class-capf-integration-memberpress.php:59
+#: includes/integrations/class-capf-integration-pmpro.php:66
+#: includes/integrations/class-capf-integration-restrict-content.php:67
 msgid "Membership Expired"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-memberpress.php:25
+#: includes/integrations/class-capf-integration-memberpress.php:60
 msgid "Fires when a MemberPress membership expires."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-memberpress.php:26
-#: includes/integrations/class-capf-integration-pmpro.php:33
-#: includes/integrations/class-capf-integration-restrict-content.php:34
+#: includes/integrations/class-capf-integration-memberpress.php:64
+#: includes/integrations/class-capf-integration-pmpro.php:71
+#: includes/integrations/class-capf-integration-restrict-content.php:72
 msgid "Membership Cancelled"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-memberpress.php:26
+#: includes/integrations/class-capf-integration-memberpress.php:65
 msgid "Fires when a membership is cancelled."
 msgstr ""
 
 #. translators: 1: membership name, 2: transaction status
-#: includes/integrations/class-capf-integration-memberpress.php:61
+#: includes/integrations/class-capf-integration-memberpress.php:138
 msgid "MemberPress: %1\\$s - %2\\$s"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-memberpress.php:69
-#: includes/integrations/class-capf-integration-pmpro.php:23
-#: includes/integrations/class-capf-integration-restrict-content.php:23
+#: includes/integrations/class-capf-integration-memberpress.php:151
+#: includes/integrations/class-capf-integration-pmpro.php:52
+#: includes/integrations/class-capf-integration-restrict-content.php:52
 msgid "Member display name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-memberpress.php:70
-#: includes/integrations/class-capf-integration-pmpro.php:24
-#: includes/integrations/class-capf-integration-restrict-content.php:24
+#: includes/integrations/class-capf-integration-memberpress.php:152
+#: includes/integrations/class-capf-integration-pmpro.php:53
+#: includes/integrations/class-capf-integration-restrict-content.php:53
 msgid "Member email"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-memberpress.php:71
-#: includes/integrations/class-capf-integration-pmpro.php:25
+#: includes/integrations/class-capf-integration-memberpress.php:153
+#: includes/integrations/class-capf-integration-pmpro.php:54
 msgid "Member phone (billing meta)"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-memberpress.php:72
-#: includes/integrations/class-capf-integration-pmpro.php:26
-#: includes/integrations/class-capf-integration-restrict-content.php:26
+#: includes/integrations/class-capf-integration-memberpress.php:154
+#: includes/integrations/class-capf-integration-pmpro.php:55
+#: includes/integrations/class-capf-integration-restrict-content.php:55
 msgid "Membership level name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-memberpress.php:73
+#: includes/integrations/class-capf-integration-memberpress.php:155
 msgid "Membership expiry date"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-motopress.php:23
+#: includes/integrations/class-capf-integration-motopress.php:52
 msgid "Guest full name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-motopress.php:24
+#: includes/integrations/class-capf-integration-motopress.php:53
 msgid "Guest phone"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-motopress.php:25
+#: includes/integrations/class-capf-integration-motopress.php:54
 msgid "Guest email"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-motopress.php:26
+#: includes/integrations/class-capf-integration-motopress.php:55
 msgid "Accommodation / room name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-motopress.php:27
+#: includes/integrations/class-capf-integration-motopress.php:56
 msgid "Check-in date"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-motopress.php:28
+#: includes/integrations/class-capf-integration-motopress.php:57
 msgid "Check-out date"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-motopress.php:29
+#: includes/integrations/class-capf-integration-motopress.php:58
 msgid "Booking total price"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-motopress.php:34
+#: includes/integrations/class-capf-integration-motopress.php:64
 msgid "Booking Confirmed"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-motopress.php:34
+#: includes/integrations/class-capf-integration-motopress.php:65
 msgid "Fires when MotoPress booking is confirmed."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-motopress.php:35
+#: includes/integrations/class-capf-integration-motopress.php:70
 msgid "Fires when MotoPress booking is cancelled."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-ninja-forms.php:35
+#: includes/integrations/class-capf-integration-ninja-forms.php:61
 msgid "Fires when any Ninja Forms form is submitted. Add a Phone field (field type \"phone\") so it is detected; name is matched from a \"name\"/\"firstname\" field, email from an \"email\" field."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-ninja-forms.php:39
+#: includes/integrations/class-capf-integration-ninja-forms.php:65
 msgid "Submission ID"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-ninja-forms.php:40
+#: includes/integrations/class-capf-integration-ninja-forms.php:66
 msgid "Submitter name. Requires a Name/First Name-type field."
 msgstr ""
 
 #. translators: %s: form name
-#: includes/integrations/class-capf-integration-ninja-forms.php:101
+#: includes/integrations/class-capf-integration-ninja-forms.php:132
 #, php-format
 msgid "New Ninja Forms submission on \"%s\"."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-pmpro.php:31
-#: includes/integrations/class-capf-integration-restrict-content.php:32
+#: includes/integrations/class-capf-integration-pmpro.php:61
+#: includes/integrations/class-capf-integration-restrict-content.php:62
 msgid "Membership Activated"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-pmpro.php:31
+#: includes/integrations/class-capf-integration-pmpro.php:62
 msgid "Fires when PMPro membership is activated."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-pmpro.php:32
+#: includes/integrations/class-capf-integration-pmpro.php:67
 msgid "Fires when PMPro membership expires."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-pmpro.php:33
+#: includes/integrations/class-capf-integration-pmpro.php:72
 msgid "Fires when PMPro membership is cancelled."
 msgstr ""
 
 #. translators: 1: membership level, 2: status
-#: includes/integrations/class-capf-integration-pmpro.php:60
+#: includes/integrations/class-capf-integration-pmpro.php:112
 msgid "PMPro: %1\\$s - %2\\$s"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-restrict-content.php:25
+#: includes/integrations/class-capf-integration-restrict-content.php:54
 msgid "Member phone (meta)"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-restrict-content.php:27
+#: includes/integrations/class-capf-integration-restrict-content.php:56
 msgid "Expiration date"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-restrict-content.php:32
+#: includes/integrations/class-capf-integration-restrict-content.php:63
 msgid "Fires when RCP membership is activated."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-restrict-content.php:33
+#: includes/integrations/class-capf-integration-restrict-content.php:68
 msgid "Fires when RCP membership expires."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-restrict-content.php:34
+#: includes/integrations/class-capf-integration-restrict-content.php:73
 msgid "Fires when RCP membership is cancelled."
 msgstr ""
 
 #. translators: 1: membership name, 2: status
-#: includes/integrations/class-capf-integration-restrict-content.php:68
+#: includes/integrations/class-capf-integration-restrict-content.php:145
 msgid "RCP: %1\\$s - %2\\$s"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-tutor-lms.php:35
+#: includes/integrations/class-capf-integration-tutor-lms.php:66
 msgid "Fires when student enrolls in a Tutor LMS course."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-tutor-lms.php:36
+#: includes/integrations/class-capf-integration-tutor-lms.php:71
 msgid "Fires when student completes a Tutor LMS course."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-tutor-lms.php:37
+#: includes/integrations/class-capf-integration-tutor-lms.php:76
 msgid "Fires when student completes a lesson."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-tutor-lms.php:38
+#: includes/integrations/class-capf-integration-tutor-lms.php:80
 msgid "Quiz Attempt Ended"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-tutor-lms.php:38
+#: includes/integrations/class-capf-integration-tutor-lms.php:81
 msgid "Fires when a Tutor LMS quiz attempt ends."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-user-registration.php:27
+#: includes/integrations/class-capf-integration-user-registration.php:52
 msgid "Username / login"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-user-registration.php:28
+#: includes/integrations/class-capf-integration-user-registration.php:53
 msgid "User email address"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-user-registration.php:29
+#: includes/integrations/class-capf-integration-user-registration.php:54
 msgid "User phone (billing_phone meta)"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-user-registration.php:30
+#: includes/integrations/class-capf-integration-user-registration.php:55
 msgid "User role"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-user-registration.php:31
+#: includes/integrations/class-capf-integration-user-registration.php:56
 msgid "Registration date"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-user-registration.php:37
+#: includes/integrations/class-capf-integration-user-registration.php:62
 msgid "New User Registered"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-user-registration.php:38
+#: includes/integrations/class-capf-integration-user-registration.php:63
 msgid "Fires when a new WordPress user registers."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-user-registration.php:42
+#: includes/integrations/class-capf-integration-user-registration.php:67
 msgid "Password Reset Requested"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-user-registration.php:43
+#: includes/integrations/class-capf-integration-user-registration.php:68
 msgid "Fires when user requests a password reset."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-user-registration.php:45
+#: includes/integrations/class-capf-integration-user-registration.php:72
 msgid "Password reset URL"
 msgstr ""
 
 #. translators: %1$s: username, %2$s: email
-#: includes/integrations/class-capf-integration-user-registration.php:91
+#: includes/integrations/class-capf-integration-user-registration.php:127
 #, php-format
 msgid "New user registered: %1$s (%2$s)"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:27
+#: includes/integrations/class-capf-integration-woocommerce.php:54
 #: build/docs.js:1
 msgid "Order Pending"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:27
+#: includes/integrations/class-capf-integration-woocommerce.php:55
 msgid "Order placed, awaiting payment."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:28
+#: includes/integrations/class-capf-integration-woocommerce.php:59
 #: build/docs.js:1
 msgid "Order Processing"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:28
+#: includes/integrations/class-capf-integration-woocommerce.php:60
 msgid "Payment received, order processing."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:29
+#: includes/integrations/class-capf-integration-woocommerce.php:64
 #: build/docs.js:1
 msgid "Order On Hold"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:29
+#: includes/integrations/class-capf-integration-woocommerce.php:65
 msgid "Order on hold, awaiting action."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:30
+#: includes/integrations/class-capf-integration-woocommerce.php:69
 #: build/docs.js:1
 msgid "Order Completed"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:30
+#: includes/integrations/class-capf-integration-woocommerce.php:70
 msgid "Order fulfilled and complete."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:31
+#: includes/integrations/class-capf-integration-woocommerce.php:74
 #: build/docs.js:1
 msgid "Order Cancelled"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:31
+#: includes/integrations/class-capf-integration-woocommerce.php:75
 msgid "Order cancelled by admin or customer."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:32
+#: includes/integrations/class-capf-integration-woocommerce.php:79
 #: build/docs.js:1
 msgid "Order Refunded"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:32
+#: includes/integrations/class-capf-integration-woocommerce.php:80
 msgid "Order fully refunded."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:33
+#: includes/integrations/class-capf-integration-woocommerce.php:84
 #: build/docs.js:1
 msgid "Order Failed"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:33
+#: includes/integrations/class-capf-integration-woocommerce.php:85
 msgid "Payment failed or declined."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:206
+#: includes/integrations/class-capf-integration-woocommerce.php:341
 msgid "Full customer name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:207
+#: includes/integrations/class-capf-integration-woocommerce.php:342
 #: build/docs.js:1
 msgid "WooCommerce order number"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:208
+#: includes/integrations/class-capf-integration-woocommerce.php:343
 #: build/docs.js:1
 msgid "Formatted order total with currency"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:209
+#: includes/integrations/class-capf-integration-woocommerce.php:344
 #: build/docs.js:1
 msgid "Current order status label"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:210
+#: includes/integrations/class-capf-integration-woocommerce.php:345
 msgid "Customer billing phone"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:211
+#: includes/integrations/class-capf-integration-woocommerce.php:346
 #: build/docs.js:1
 msgid "Customer email address"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:212
+#: includes/integrations/class-capf-integration-woocommerce.php:347
 #: build/docs.js:1
 msgid "Applied coupon codes"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:213
+#: includes/integrations/class-capf-integration-woocommerce.php:348
 msgid "Shipment tracking number (if set)"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:214
+#: includes/integrations/class-capf-integration-woocommerce.php:349
 msgid "Delivery date (if set)"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:215
+#: includes/integrations/class-capf-integration-woocommerce.php:350
 #: build/docs.js:1
 msgid "Formatted billing address"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-woocommerce.php:216
+#: includes/integrations/class-capf-integration-woocommerce.php:351
 #: build/docs.js:1
 msgid "Your website name"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-wpforms.php:28
+#: includes/integrations/class-capf-integration-wpforms.php:54
 msgid "Fires when any WPForms form is submitted. Add a dedicated Phone field (type Phone) so it is detected; name field is matched by field name \"name\", \"first-name\" or \"full-name\"."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-wpforms.php:91
+#: includes/integrations/class-capf-integration-wpforms.php:125
 #: build/docs.js:1
 msgid "Submission entry ID"
 msgstr ""
 
-#: includes/integrations/class-capf-integration-wpforms.php:92
+#: includes/integrations/class-capf-integration-wpforms.php:126
 msgid "Submitter name. Taken from the Name field, or a field labelled name, first-name or full-name."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-wpforms.php:93
+#: includes/integrations/class-capf-integration-wpforms.php:127
 msgid "Submitter email. Taken from the Email field, or a field labelled email."
 msgstr ""
 
-#: includes/integrations/class-capf-integration-wpforms.php:94
+#: includes/integrations/class-capf-integration-wpforms.php:128
 msgid "Submitter phone. Requires a Phone-type field in the form."
 msgstr ""
 
@@ -1720,13 +1779,6 @@ msgstr ""
 #: build/capf-react-app.js:2
 #: build/dashboard.js:1
 #: build/settings.js:1
-msgid "Access Token"
-msgstr ""
-
-#: build/broadcast-detail.js:1
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/settings.js:1
 msgid "Hide access token"
 msgstr ""
 
@@ -1739,13 +1791,6 @@ msgstr ""
 
 #: build/broadcast-detail.js:1
 msgid "Permanent access token from Meta Business Manager for this app."
-msgstr ""
-
-#: build/broadcast-detail.js:1
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/settings.js:1
-msgid "Phone Number ID"
 msgstr ""
 
 #: build/broadcast-detail.js:1
@@ -3466,7 +3511,7 @@ msgid "Your WhatsApp Business Account (WABA) ID"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Meta offers 1,000 free service conversations per month. After that, pricing is per conversation by country ($0.005–$0.09). See the Pricing link in the sidebar."
+msgid "Meta offers 1,000 free service conversations per month. After that, pricing is per conversation by country ($0.005-$0.09). See the Pricing link in the sidebar."
 msgstr ""
 
 #: build/docs.js:1
@@ -3922,7 +3967,7 @@ msgid "Get Display Name Approved"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Your WhatsApp business display name needs Meta review - usually 1–3 business days."
+msgid "Your WhatsApp business display name needs Meta review - usually 1-3 business days."
 msgstr ""
 
 #: build/docs.js:1
@@ -4035,7 +4080,7 @@ msgid "Is WhatsApp Cloud API free?"
 msgstr ""
 
 #: build/docs.js:1
-msgid "Meta offers 1,000 free service conversations per month. After that, pricing is per conversation by country - typically $0.005–$0.09. Marketing messages cost more than utility messages."
+msgid "Meta offers 1,000 free service conversations per month. After that, pricing is per conversation by country - typically $0.005-$0.09. Marketing messages cost more than utility messages."
 msgstr ""
 
 #: build/docs.js:1
@@ -4067,7 +4112,7 @@ msgid "Why is my display name \"Pending\"?"
 msgstr ""
 
 #: build/docs.js:1
-msgid "WhatsApp display names require Meta review (1–3 business days). Messages still send during this time - the phone number shows instead of the business name until approved."
+msgid "WhatsApp display names require Meta review (1-3 business days). Messages still send during this time - the phone number shows instead of the business name until approved."
 msgstr ""
 
 #: build/docs.js:1

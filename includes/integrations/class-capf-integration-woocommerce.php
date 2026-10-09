@@ -16,37 +16,94 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class CAPF_Integration_WooCommerce extends CAPF_Integration_Base {
 
-	public function get_slug(): string     { return 'woocommerce'; }
-	public function get_label(): string    { return 'WooCommerce'; }
-	public function get_category(): string { return 'E-commerce'; }
-	public function get_plugin_file(): string { return 'woocommerce/woocommerce.php'; }
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_slug(): string {
+		return 'woocommerce';
+	}
 
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_label(): string {
+		return 'WooCommerce';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_category(): string {
+		return 'E-commerce';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_plugin_file(): string {
+		return 'woocommerce/woocommerce.php';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
 	public function get_triggers(): array {
 		$vars = $this->get_wc_variables();
 		return array(
-			'wc_order_pending'    => array( 'label' => __( 'Order Pending', 'captain-funnel' ),    'description' => __( 'Order placed, awaiting payment.', 'captain-funnel' ),         'variables' => $vars ),
-			'wc_order_processing' => array( 'label' => __( 'Order Processing', 'captain-funnel' ), 'description' => __( 'Payment received, order processing.', 'captain-funnel' ),    'variables' => $vars ),
-			'wc_order_on_hold'    => array( 'label' => __( 'Order On Hold', 'captain-funnel' ),    'description' => __( 'Order on hold, awaiting action.', 'captain-funnel' ),        'variables' => $vars ),
-			'wc_order_completed'  => array( 'label' => __( 'Order Completed', 'captain-funnel' ),  'description' => __( 'Order fulfilled and complete.', 'captain-funnel' ),          'variables' => $vars ),
-			'wc_order_cancelled'  => array( 'label' => __( 'Order Cancelled', 'captain-funnel' ),  'description' => __( 'Order cancelled by admin or customer.', 'captain-funnel' ), 'variables' => $vars ),
-			'wc_order_refunded'   => array( 'label' => __( 'Order Refunded', 'captain-funnel' ),   'description' => __( 'Order fully refunded.', 'captain-funnel' ),                  'variables' => $vars ),
-			'wc_order_failed'     => array( 'label' => __( 'Order Failed', 'captain-funnel' ),     'description' => __( 'Payment failed or declined.', 'captain-funnel' ),           'variables' => $vars ),
+			'wc_order_pending'    => array(
+				'label'       => __( 'Order Pending', 'captain-funnel' ),
+				'description' => __( 'Order placed, awaiting payment.', 'captain-funnel' ),
+				'variables'   => $vars,
+			),
+			'wc_order_processing' => array(
+				'label'       => __( 'Order Processing', 'captain-funnel' ),
+				'description' => __( 'Payment received, order processing.', 'captain-funnel' ),
+				'variables'   => $vars,
+			),
+			'wc_order_on_hold'    => array(
+				'label'       => __( 'Order On Hold', 'captain-funnel' ),
+				'description' => __( 'Order on hold, awaiting action.', 'captain-funnel' ),
+				'variables'   => $vars,
+			),
+			'wc_order_completed'  => array(
+				'label'       => __( 'Order Completed', 'captain-funnel' ),
+				'description' => __( 'Order fulfilled and complete.', 'captain-funnel' ),
+				'variables'   => $vars,
+			),
+			'wc_order_cancelled'  => array(
+				'label'       => __( 'Order Cancelled', 'captain-funnel' ),
+				'description' => __( 'Order cancelled by admin or customer.', 'captain-funnel' ),
+				'variables'   => $vars,
+			),
+			'wc_order_refunded'   => array(
+				'label'       => __( 'Order Refunded', 'captain-funnel' ),
+				'description' => __( 'Order fully refunded.', 'captain-funnel' ),
+				'variables'   => $vars,
+			),
+			'wc_order_failed'     => array(
+				'label'       => __( 'Order Failed', 'captain-funnel' ),
+				'description' => __( 'Payment failed or declined.', 'captain-funnel' ),
+				'variables'   => $vars,
+			),
 		);
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	public function register_hooks(): void {
 		// ── Hook 1: Classic hook - fires on any status change (legacy + HPOS)
 		add_action( 'woocommerce_order_status_changed', array( $this, 'on_status_changed' ), 10, 4 );
 
 		// ── Hook 2: Per-status hooks - more reliable in HPOS + block checkout
 		// woocommerce_order_status_{status} fires with ( order_id, order )
-		add_action( 'woocommerce_order_status_pending',    array( $this, 'on_to_pending' ),    10, 2 );
+		add_action( 'woocommerce_order_status_pending', array( $this, 'on_to_pending' ), 10, 2 );
 		add_action( 'woocommerce_order_status_processing', array( $this, 'on_to_processing' ), 10, 2 );
-		add_action( 'woocommerce_order_status_on-hold',    array( $this, 'on_to_on_hold' ),    10, 2 );
-		add_action( 'woocommerce_order_status_completed',  array( $this, 'on_to_completed' ),  10, 2 );
-		add_action( 'woocommerce_order_status_cancelled',  array( $this, 'on_to_cancelled' ),  10, 2 );
-		add_action( 'woocommerce_order_status_refunded',   array( $this, 'on_to_refunded' ),   10, 2 );
-		add_action( 'woocommerce_order_status_failed',     array( $this, 'on_to_failed' ),     10, 2 );
+		add_action( 'woocommerce_order_status_on-hold', array( $this, 'on_to_on_hold' ), 10, 2 );
+		add_action( 'woocommerce_order_status_completed', array( $this, 'on_to_completed' ), 10, 2 );
+		add_action( 'woocommerce_order_status_cancelled', array( $this, 'on_to_cancelled' ), 10, 2 );
+		add_action( 'woocommerce_order_status_refunded', array( $this, 'on_to_refunded' ), 10, 2 );
+		add_action( 'woocommerce_order_status_failed', array( $this, 'on_to_failed' ), 10, 2 );
 
 		// ── Hook 3: Block/Store API checkout - passes WC_Order object (not int)
 		add_action( 'woocommerce_store_api_checkout_order_processed', array( $this, 'on_store_api_order' ), 10, 1 );
@@ -60,6 +117,11 @@ class CAPF_Integration_WooCommerce extends CAPF_Integration_Base {
 	/**
 	 * Hook 1: woocommerce_order_status_changed
 	 * Passes ( order_id, old_status, new_status, order )
+	 *
+	 * @param int      $order_id Order ID.
+	 * @param string   $old_status Old status.
+	 * @param string   $new_status New status.
+	 * @param WC_Order $order Order.
 	 */
 	public function on_status_changed( int $order_id, string $old_status, string $new_status, WC_Order $order ): void {
 		$this->handle_status( $order_id, $new_status, $order );
@@ -68,18 +130,79 @@ class CAPF_Integration_WooCommerce extends CAPF_Integration_Base {
 	/**
 	 * Hook 2: per-status - woocommerce_order_status_{status}
 	 * Passes ( order_id, order ) - both are safe to use
+	 *
+	 * @param int   $order_id Order ID.
+	 * @param mixed $order Order.
 	 */
-	public function on_to_pending( int $order_id, $order = null ): void    { $this->safe_handle( $order_id, 'pending', $order ); }
-	public function on_to_processing( int $order_id, $order = null ): void { $this->safe_handle( $order_id, 'processing', $order ); }
-	public function on_to_on_hold( int $order_id, $order = null ): void    { $this->safe_handle( $order_id, 'on-hold', $order ); }
-	public function on_to_completed( int $order_id, $order = null ): void  { $this->safe_handle( $order_id, 'completed', $order ); }
-	public function on_to_cancelled( int $order_id, $order = null ): void  { $this->safe_handle( $order_id, 'cancelled', $order ); }
-	public function on_to_refunded( int $order_id, $order = null ): void   { $this->safe_handle( $order_id, 'refunded', $order ); }
-	public function on_to_failed( int $order_id, $order = null ): void     { $this->safe_handle( $order_id, 'failed', $order ); }
+	public function on_to_pending( int $order_id, $order = null ): void {
+		$this->safe_handle( $order_id, 'pending', $order );
+	}
+
+	/**
+	 * Handle an order moving to the processing status.
+	 *
+	 * @param int   $order_id Order ID.
+	 * @param mixed $order    Order.
+	 */
+	public function on_to_processing( int $order_id, $order = null ): void {
+		$this->safe_handle( $order_id, 'processing', $order );
+	}
+
+	/**
+	 * Handle an order moving to the on-hold status.
+	 *
+	 * @param int   $order_id Order ID.
+	 * @param mixed $order    Order.
+	 */
+	public function on_to_on_hold( int $order_id, $order = null ): void {
+		$this->safe_handle( $order_id, 'on-hold', $order );
+	}
+
+	/**
+	 * Handle an order moving to the completed status.
+	 *
+	 * @param int   $order_id Order ID.
+	 * @param mixed $order    Order.
+	 */
+	public function on_to_completed( int $order_id, $order = null ): void {
+		$this->safe_handle( $order_id, 'completed', $order );
+	}
+
+	/**
+	 * Handle an order moving to the cancelled status.
+	 *
+	 * @param int   $order_id Order ID.
+	 * @param mixed $order    Order.
+	 */
+	public function on_to_cancelled( int $order_id, $order = null ): void {
+		$this->safe_handle( $order_id, 'cancelled', $order );
+	}
+
+	/**
+	 * Handle an order moving to the refunded status.
+	 *
+	 * @param int   $order_id Order ID.
+	 * @param mixed $order    Order.
+	 */
+	public function on_to_refunded( int $order_id, $order = null ): void {
+		$this->safe_handle( $order_id, 'refunded', $order );
+	}
+
+	/**
+	 * Handle an order moving to the failed status.
+	 *
+	 * @param int   $order_id Order ID.
+	 * @param mixed $order    Order.
+	 */
+	public function on_to_failed( int $order_id, $order = null ): void {
+		$this->safe_handle( $order_id, 'failed', $order );
+	}
 
 	/**
 	 * Hook 3: woocommerce_store_api_checkout_order_processed
 	 * Block checkout - passes WC_Order object directly (NOT int)
+	 *
+	 * @param mixed $order Order.
 	 */
 	public function on_store_api_order( $order ): void {
 		if ( ! is_a( $order, 'WC_Abstract_Order' ) ) {
@@ -91,6 +214,8 @@ class CAPF_Integration_WooCommerce extends CAPF_Integration_Base {
 	/**
 	 * Hook 4: woocommerce_checkout_order_processed
 	 * Classic checkout - passes int order_id
+	 *
+	 * @param int $order_id Order ID.
 	 */
 	public function on_classic_checkout_order( int $order_id ): void {
 		$order = wc_get_order( $order_id );
@@ -103,6 +228,10 @@ class CAPF_Integration_WooCommerce extends CAPF_Integration_Base {
 
 	/**
 	 * Safe wrapper - fetches order object if not provided or wrong type.
+	 *
+	 * @param int    $order_id Order ID.
+	 * @param string $status Status.
+	 * @param mixed  $order Order.
 	 */
 	private function safe_handle( int $order_id, string $status, $order = null ): void {
 		if ( ! is_a( $order, 'WC_Abstract_Order' ) ) {
@@ -115,11 +244,15 @@ class CAPF_Integration_WooCommerce extends CAPF_Integration_Base {
 
 	/**
 	 * Central handler - deduplicates and fires the trigger.
+	 *
+	 * @param int    $order_id Order ID.
+	 * @param string $new_status New status.
+	 * @param mixed  $order Order.
 	 */
 	private function handle_status( int $order_id, string $new_status, $order ): void {
-		// Deduplicate: both hooks may fire for same order+status in one request
+		// Deduplicate: both hooks may fire for same order+status in one request.
 		static $fired = array();
-		$key = $order_id . '_' . $new_status;
+		$key          = $order_id . '_' . $new_status;
 		if ( isset( $fired[ $key ] ) ) {
 			return;
 		}
@@ -176,6 +309,8 @@ class CAPF_Integration_WooCommerce extends CAPF_Integration_Base {
 
 	/**
 	 * Build WooCommerce variable map.
+	 *
+	 * @param WC_Order $order Order.
 	 */
 	public function build_variables( WC_Order $order ): array {
 		// Address lines are separated by <br/>. Replace them with commas first,

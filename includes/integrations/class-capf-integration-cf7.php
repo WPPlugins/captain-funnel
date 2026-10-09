@@ -21,30 +21,67 @@ class CAPF_Integration_CF7 extends CAPF_Integration_Base {
 	 */
 	const PHONE_KEYS = array( 'your-phone', 'phone', 'tel', 'mobile', 'whatsapp', 'phone-number' );
 
-	public function get_slug(): string     { return 'cf7'; }
-	public function get_label(): string    { return 'Contact Form 7'; }
-	public function get_category(): string { return 'Form Submissions'; }
-	public function get_plugin_file(): string { return 'contact-form-7/wp-contact-form-7.php'; }
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_slug(): string {
+		return 'cf7';
+	}
 
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_label(): string {
+		return 'Contact Form 7';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_category(): string {
+		return 'Form Submissions';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_plugin_file(): string {
+		return 'contact-form-7/wp-contact-form-7.php';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
 	public function get_triggers(): array {
 		$vars = array(
-			'{form_name}'   => __( 'Form title', 'captain-funnel' ),
-			'{form_id}'     => __( 'CF7 form ID', 'captain-funnel' ),
-			'{sender_name}' => __( 'your-name field value', 'captain-funnel' ),
-			'{sender_email}'=> __( 'your-email field value', 'captain-funnel' ),
-			'{sender_phone}'=> __( 'Phone field value. Name the field one of: your-phone, phone, tel, mobile, whatsapp, phone-number (field name in CF7, e.g. [tel* your-phone]).', 'captain-funnel' ),
-			'{message}'     => __( 'your-message field value', 'captain-funnel' ),
-			'{site_name}'   => __( 'Website name', 'captain-funnel' ),
+			'{form_name}'    => __( 'Form title', 'captain-funnel' ),
+			'{form_id}'      => __( 'CF7 form ID', 'captain-funnel' ),
+			'{sender_name}'  => __( 'your-name field value', 'captain-funnel' ),
+			'{sender_email}' => __( 'your-email field value', 'captain-funnel' ),
+			'{sender_phone}' => __( 'Phone field value. Name the field one of: your-phone, phone, tel, mobile, whatsapp, phone-number (field name in CF7, e.g. [tel* your-phone]).', 'captain-funnel' ),
+			'{message}'      => __( 'your-message field value', 'captain-funnel' ),
+			'{site_name}'    => __( 'Website name', 'captain-funnel' ),
 		);
 
 		return array(
-			'cf7_mail_sent'   => array( 'label' => __( 'Form Submitted (Mail Sent)', 'captain-funnel' ),   'description' => __( 'Fires after CF7 successfully sends its mail. Name your phone field your-phone, phone, tel, mobile, whatsapp, or phone-number so it is detected. Enable/disable this form and pick its named template from the form\'s own "WhatsApp" tab.', 'captain-funnel' ),   'variables' => $vars ),
-			'cf7_mail_failed' => array( 'label' => __( 'Form Submitted (Mail Failed)', 'captain-funnel' ), 'description' => __( 'Fires when CF7 form is submitted but mail fails. Name your phone field your-phone, phone, tel, mobile, whatsapp, or phone-number so it is detected. Uses the same form-level "WhatsApp" tab settings as Mail Sent.', 'captain-funnel' ), 'variables' => $vars ),
+			'cf7_mail_sent'   => array(
+				'label'       => __( 'Form Submitted (Mail Sent)', 'captain-funnel' ),
+				'description' => __( 'Fires after CF7 successfully sends its mail. Name your phone field your-phone, phone, tel, mobile, whatsapp, or phone-number so it is detected. Enable/disable this form and pick its named template from the form\'s own "WhatsApp" tab.', 'captain-funnel' ),
+				'variables'   => $vars,
+			),
+			'cf7_mail_failed' => array(
+				'label'       => __( 'Form Submitted (Mail Failed)', 'captain-funnel' ),
+				'description' => __( 'Fires when CF7 form is submitted but mail fails. Name your phone field your-phone, phone, tel, mobile, whatsapp, or phone-number so it is detected. Uses the same form-level "WhatsApp" tab settings as Mail Sent.', 'captain-funnel' ),
+				'variables'   => $vars,
+			),
 		);
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	public function register_hooks(): void {
-		add_action( 'wpcf7_mail_sent',   array( $this, 'on_mail_sent' ) );
+		add_action( 'wpcf7_mail_sent', array( $this, 'on_mail_sent' ) );
 		add_action( 'wpcf7_mail_failed', array( $this, 'on_mail_failed' ) );
 
 		// Per-form "WhatsApp" tab in the CF7 form editor. CF7 does have a
@@ -84,7 +121,8 @@ class CAPF_Integration_CF7 extends CAPF_Integration_Base {
 		$enabled  = metadata_exists( 'post', $form_id, '_capf_whatsapp_enabled' )
 			? (bool) get_post_meta( $form_id, '_capf_whatsapp_enabled', true )
 			: true; // Default to enabled for forms that have never touched this tab.
-		$selected = get_post_meta( $form_id, '_capf_whatsapp_template', true ) ?: 'default';
+		$selected = (string) get_post_meta( $form_id, '_capf_whatsapp_template', true );
+		$selected = '' !== $selected ? $selected : 'default';
 
 		$labels = CAPF_Integration_Registry::instance()->get_active_template_labels( 'cf7', 'cf7_mail_sent' );
 		?>
@@ -127,24 +165,49 @@ class CAPF_Integration_CF7 extends CAPF_Integration_Base {
 	 * @param WPCF7_ContactForm $cf7 The form that was just saved.
 	 */
 	public function save_panel_settings( WPCF7_ContactForm $cf7 ): void {
-		if ( ! isset( $_POST['capf_whatsapp_panel'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		// CF7 verifies its own edit-screen nonce before this action fires, so
+		// only the marker and the user's right to edit this form are checked.
+		// phpcs:disable WordPress.Security.NonceVerification.Missing
+		if ( ! isset( $_POST['capf_whatsapp_panel'] ) ) {
 			return;
 		}
 
 		$form_id = $cf7->id();
+		if ( ! current_user_can( 'wpcf7_edit_contact_form', $form_id ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- Contact Form 7 meta capability.
+			return;
+		}
 
-		update_post_meta( $form_id, '_capf_whatsapp_enabled', isset( $_POST['capf_whatsapp_enabled'] ) ? 1 : 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
-		update_post_meta( $form_id, '_capf_whatsapp_template', sanitize_key( wp_unslash( $_POST['capf_whatsapp_template'] ?? 'default' ) ) ?: 'default' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$template = sanitize_key( wp_unslash( $_POST['capf_whatsapp_template'] ?? 'default' ) );
+
+		update_post_meta( $form_id, '_capf_whatsapp_enabled', isset( $_POST['capf_whatsapp_enabled'] ) ? 1 : 0 );
+		update_post_meta( $form_id, '_capf_whatsapp_template', '' !== $template ? $template : 'default' );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
+	/**
+	 * Handle the mail sent event.
+	 *
+	 * @param WPCF7_ContactForm $cf7 Contact Form 7.
+	 */
 	public function on_mail_sent( WPCF7_ContactForm $cf7 ): void {
 		$this->handle( $cf7, 'cf7_mail_sent' );
 	}
 
+	/**
+	 * Handle the mail failed event.
+	 *
+	 * @param WPCF7_ContactForm $cf7 Contact Form 7.
+	 */
 	public function on_mail_failed( WPCF7_ContactForm $cf7 ): void {
 		$this->handle( $cf7, 'cf7_mail_failed' );
 	}
 
+	/**
+	 * Handle the trigger and send the matching message.
+	 *
+	 * @param WPCF7_ContactForm $cf7         Contact Form 7.
+	 * @param string            $trigger_key Trigger key.
+	 */
 	private function handle( WPCF7_ContactForm $cf7, string $trigger_key ): void {
 		// A form owner can turn this off per-form from the form's own
 		// "WhatsApp" tab. Unset (never touched) still behaves as enabled.
@@ -172,14 +235,14 @@ class CAPF_Integration_CF7 extends CAPF_Integration_Base {
 		}
 		set_transient( $guard_key, 1, MINUTE_IN_SECONDS );
 
-		$vars   = $this->build_variables( $cf7, $posted );
+		$vars = $this->build_variables( $cf7, $posted );
 
 		// Get phone from submitted data - check common field names.
 		$phone = $this->extract_phone( $posted );
 		if ( empty( $phone ) ) {
 			// No phone in form - notify admin instead.
 			$admin_msg = sprintf(
-				/* translators: %1$s: form name, %2$s: sender name */
+				/* translators: %1$s: sender name, %2$s: form name */
 				__( 'New form submission from %1$s on form "%2$s".', 'captain-funnel' ),
 				$vars['{sender_name}'],
 				$vars['{form_name}']
@@ -188,7 +251,8 @@ class CAPF_Integration_CF7 extends CAPF_Integration_Base {
 			return;
 		}
 
-		$template_label = sanitize_key( get_post_meta( $form_id, '_capf_whatsapp_template', true ) ) ?: 'default';
+		$template_label = sanitize_key( get_post_meta( $form_id, '_capf_whatsapp_template', true ) );
+		$template_label = '' !== $template_label ? $template_label : 'default';
 
 		$this->fire_trigger( $trigger_key, $phone, $vars, $form_id, $template_label );
 	}
@@ -210,6 +274,13 @@ class CAPF_Integration_CF7 extends CAPF_Integration_Base {
 		return '';
 	}
 
+	/**
+	 * Build variables.
+	 *
+	 * @param WPCF7_ContactForm $cf7    Contact Form 7.
+	 * @param array             $posted Posted.
+	 * @return array
+	 */
 	private function build_variables( WPCF7_ContactForm $cf7, array $posted ): array {
 		return array(
 			'{form_name}'    => $cf7->title(),
@@ -221,6 +292,12 @@ class CAPF_Integration_CF7 extends CAPF_Integration_Base {
 		);
 	}
 
+	/**
+	 * Extract phone.
+	 *
+	 * @param array $posted Posted.
+	 * @return string
+	 */
 	private function extract_phone( array $posted ): string {
 		return CAPF_WhatsApp_API::normalize_phone( $this->first_value( $posted, self::PHONE_KEYS ) );
 	}

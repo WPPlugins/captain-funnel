@@ -16,11 +16,37 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class CAPF_Integration_Elementor extends CAPF_Integration_Base {
 
-	public function get_slug(): string     { return 'elementor_forms'; }
-	public function get_label(): string    { return 'Elementor Forms'; }
-	public function get_category(): string { return 'Form Submissions'; }
-	public function get_plugin_file(): string { return 'elementor-pro/elementor-pro.php'; }
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_slug(): string {
+		return 'elementor_forms';
+	}
 
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_label(): string {
+		return 'Elementor Forms';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_category(): string {
+		return 'Form Submissions';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_plugin_file(): string {
+		return 'elementor-pro/elementor-pro.php';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
 	public function get_triggers(): array {
 		return array(
 			'elementor_form_submitted' => array(
@@ -119,7 +145,7 @@ class CAPF_Integration_Elementor extends CAPF_Integration_Base {
 			return;
 		}
 
-		$this->fire_trigger( 'elementor_form_submitted', $phone, $vars, (int) $post_id, $template_label ?: 'default' );
+		$this->fire_trigger( 'elementor_form_submitted', $phone, $vars, (int) $post_id, '' !== (string) $template_label ? (string) $template_label : 'default' );
 	}
 
 	/**

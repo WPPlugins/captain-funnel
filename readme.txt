@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, automation, notifications, whatsapp cloud api
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,10 @@ Captain Funnel is built for store owners, WooCommerce sellers, course creators, 
 <strong>This plugin is a free, open source tool. Every feature described on this page is fully available with no paywalls, upsells, or locked functionality.</strong>
 
 [YouTube Tutorials](https://www.youtube.com/@captaininfokit) | [Facebook Community](https://www.facebook.com/captaininfokit/) | [Free Support](https://wordpress.org/support/plugin/captain-funnel/)
+
+https://www.youtube.com/watch?v=zpi1CsV61rs&t=15s
+
+https://www.youtube.com/watch?v=PKXrctAwJWg&t=25s
 
 <strong>Automated WooCommerce Order Notifications</strong>
 
@@ -273,11 +277,40 @@ By installing and configuring this plugin, you agree to the Meta WhatsApp Busine
 
 No data is collected, stored, or shared by the plugin author. All API credentials are stored locally in your own WordPress database. A transient is used to throttle token expiry notification emails to a maximum of once per day. No external tracking or analytics are performed by this plugin.
 
+<strong>YouTube (admin screens only):</strong>
+
+The plugin's Dashboard shows tutorial video thumbnails loaded from img.youtube.com, and the Documentation screen embeds tutorial videos from youtube-nocookie.com (YouTube's privacy-enhanced mode). These requests are made by the site admin's browser while viewing those screens; site visitors are never affected. No site or customer data is sent.
+
+* Service: YouTube (Google LLC)
+* Terms of Service: https://www.youtube.com/t/terms
+* Privacy Policy: https://policies.google.com/privacy
+
 <strong>Source Code:</strong>
 
 The full source code, including build tools, is included in the plugin package under the `src/` directory. Build instructions are provided in `package.json`.
 
 == Changelog ==
+
+= 1.2.4 (08/10/2026) =
+
+* Fix : Plugin Notices On Captain Funnel Screens : The "WP-Cron is disabled" warning and the "enabled integration plugin is missing" warning were hidden on the plugin's own screens; they are now shown at the top of the page content, clear of the sidebar, and follow the light and dark theme.
+* Fix : Switching Off A Missing Integration : An integration that was switched on but whose plugin is not installed showed a greyed-out, locked toggle, so it could not be switched off as the warning asked; the toggle now shows as on and can be switched off.
+* Fix : Site Name In Messages : The {site_name} variable, funnel messages, the test message, and the token expiry email sent the site title with HTML entities (for example "&amp;" instead of "&"); the site name is now sent as plain text.
+* Fix : Broadcast Saving & Resending : Saving a broadcast without a credentials mode or recurrence no longer raises PHP warnings, and "Resend to All" / "Resend Failed" now return a clear error for a broadcast that no longer exists.
+* Fix : Broadcast Run History Filters : The Today, This Week, and This Month filters now use the site time zone.
+* Fix : Log Retention Time Zone : The automatic log cleanup now compares dates in the site time zone instead of the database server's time zone.
+* Fix : Message Logs Pagination : Page number and page size are now kept within safe limits, preventing a database error on an invalid page, and log entries keep their source label after an integration is switched off.
+* Fix : WooCommerce Settings Visibility : The order status and "Require phone at checkout" settings, and the chat widget's WooCommerce options, were hidden when the WooCommerce integration was switched off even though WooCommerce was active.
+* Fix : Chat Widget Device Visibility : The "Desktop only" and "Mobile only" options now also work on pages served from a page cache.
+* Fix : Chat Widget Assets : The chat widget's CSS and JavaScript are no longer loaded on pages where the widget has no agents to show.
+* Security : Per-Form Settings Permissions : Contact Form 7 and Gravity Forms per-form WhatsApp settings now check that the user may edit that form before saving.
+* Security : Input & Query Hardening : The named template message type is sanitized before use, the logs query is built without interpolated SQL, and table names in the uninstall routine are passed through a prepared query.
+* Improved : Chat Widget Accessibility : The popup is announced as a dialog, the launcher button reports whether the popup is open, and the Escape key closes the popup and returns focus to the button.
+* Improved : Chat Widget RTL Support : Widget text now follows the page direction on right-to-left sites.
+* Improved : Privacy & Performance : The admin dashboard no longer loads a font from Google Fonts and uses the same system font stack as wp-admin, and documentation videos use YouTube's privacy-enhanced mode.
+* Improved : Translations : API error messages, broadcast and log messages, and the token expiry email are now translatable.
+* Improved : Admin Menu Icon : The menu icon styles are now added through a registered stylesheet without !important.
+* Improved : Code Quality : WordPress Coding Standards (WPCS) clean-up across the plugin, and the duplicated broadcast template-sending code now uses the shared sender.
 
 = 1.2.3 (05/10/2026) =
 
@@ -388,6 +421,9 @@ The full source code, including build tools, is included in the plugin package u
 * New: Our Products page to explore other plugins by the author.
 
 == Upgrade Notice ==
+
+= 1.2.4 =
+Shows the plugin's own warnings on its screens again, sends the site name as plain text in WhatsApp messages, and includes broadcast, chat widget, accessibility, and security fixes.
 
 = 1.2.3 =
 Fixes fatal errors and double sends in Custom Automation and Broadcasts, repairs the templates upgrade for sites coming from older versions, and adds a Default Country Code setting. Back up the database before updating.

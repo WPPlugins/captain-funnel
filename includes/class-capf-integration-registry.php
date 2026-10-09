@@ -64,27 +64,27 @@ class CAPF_Integration_Registry {
 		$dir = CAPF_PLUGIN_DIR . 'includes/integrations/';
 
 		$classes = array(
-			'class-capf-integration-woocommerce.php'      => 'CAPF_Integration_WooCommerce',
-			'class-capf-integration-edd.php'              => 'CAPF_Integration_EDD',
-			'class-capf-integration-cf7.php'              => 'CAPF_Integration_CF7',
-			'class-capf-integration-wpforms.php'          => 'CAPF_Integration_WPForms',
-			'class-capf-integration-fluent-forms.php'     => 'CAPF_Integration_FluentForms',
-			'class-capf-integration-gravity-forms.php'    => 'CAPF_Integration_GravityForms',
-			'class-capf-integration-ninja-forms.php'      => 'CAPF_Integration_NinjaForms',
-			'class-capf-integration-formidable.php'       => 'CAPF_Integration_Formidable',
-			'class-capf-integration-forminator.php'       => 'CAPF_Integration_Forminator',
-			'class-capf-integration-elementor.php'        => 'CAPF_Integration_Elementor',
-			'class-capf-integration-user-registration.php'=> 'CAPF_Integration_UserRegistration',
-			'class-capf-integration-bookly.php'           => 'CAPF_Integration_Bookly',
-			'class-capf-integration-amelia.php'           => 'CAPF_Integration_Amelia',
-			'class-capf-integration-motopress.php'        => 'CAPF_Integration_MotoPress',
-			'class-capf-integration-memberpress.php'      => 'CAPF_Integration_MemberPress',
-			'class-capf-integration-pmpro.php'            => 'CAPF_Integration_PMPro',
-			'class-capf-integration-restrict-content.php' => 'CAPF_Integration_RestrictContent',
-			'class-capf-integration-learndash.php'        => 'CAPF_Integration_LearnDash',
-			'class-capf-integration-tutor-lms.php'        => 'CAPF_Integration_TutorLMS',
-			'class-capf-integration-lifterlms.php'        => 'CAPF_Integration_LifterLMS',
-			'class-capf-integration-custom.php'           => 'CAPF_Integration_Custom',
+			'class-capf-integration-woocommerce.php'       => 'CAPF_Integration_WooCommerce',
+			'class-capf-integration-edd.php'               => 'CAPF_Integration_EDD',
+			'class-capf-integration-cf7.php'               => 'CAPF_Integration_CF7',
+			'class-capf-integration-wpforms.php'           => 'CAPF_Integration_WPForms',
+			'class-capf-integration-fluent-forms.php'      => 'CAPF_Integration_FluentForms',
+			'class-capf-integration-gravity-forms.php'     => 'CAPF_Integration_GravityForms',
+			'class-capf-integration-ninja-forms.php'       => 'CAPF_Integration_NinjaForms',
+			'class-capf-integration-formidable.php'        => 'CAPF_Integration_Formidable',
+			'class-capf-integration-forminator.php'        => 'CAPF_Integration_Forminator',
+			'class-capf-integration-elementor.php'         => 'CAPF_Integration_Elementor',
+			'class-capf-integration-user-registration.php' => 'CAPF_Integration_UserRegistration',
+			'class-capf-integration-bookly.php'            => 'CAPF_Integration_Bookly',
+			'class-capf-integration-amelia.php'            => 'CAPF_Integration_Amelia',
+			'class-capf-integration-motopress.php'         => 'CAPF_Integration_MotoPress',
+			'class-capf-integration-memberpress.php'       => 'CAPF_Integration_MemberPress',
+			'class-capf-integration-pmpro.php'             => 'CAPF_Integration_PMPro',
+			'class-capf-integration-restrict-content.php'  => 'CAPF_Integration_RestrictContent',
+			'class-capf-integration-learndash.php'         => 'CAPF_Integration_LearnDash',
+			'class-capf-integration-tutor-lms.php'         => 'CAPF_Integration_TutorLMS',
+			'class-capf-integration-lifterlms.php'         => 'CAPF_Integration_LifterLMS',
+			'class-capf-integration-custom.php'            => 'CAPF_Integration_Custom',
 		);
 
 		foreach ( $classes as $file => $class ) {
@@ -92,7 +92,7 @@ class CAPF_Integration_Registry {
 			if ( file_exists( $path ) ) {
 				require_once $path;
 				if ( class_exists( $class ) ) {
-					$instance = new $class();
+					$instance                                    = new $class();
 					$this->integrations[ $instance->get_slug() ] = $instance;
 				}
 			}
@@ -122,7 +122,7 @@ class CAPF_Integration_Registry {
 		$enabled = $this->get_enabled_slugs();
 
 		foreach ( $this->integrations as $slug => $integration ) {
-			$available = $integration->is_available();
+			$available  = $integration->is_available();
 			$is_enabled = in_array( $slug, $enabled, true );
 			if ( $available && $is_enabled ) {
 				$this->active_integrations[ $slug ] = $integration;
@@ -375,5 +375,15 @@ class CAPF_Integration_Registry {
 	 */
 	public function get( string $slug ): ?CAPF_Integration_Base {
 		return $this->active_integrations[ $slug ] ?? null;
+	}
+
+	/**
+	 * Get any registered integration instance, enabled or not.
+	 *
+	 * @param string $slug Integration slug.
+	 * @return CAPF_Integration_Base|null
+	 */
+	public function get_registered( string $slug ): ?CAPF_Integration_Base {
+		return $this->integrations[ $slug ] ?? null;
 	}
 }

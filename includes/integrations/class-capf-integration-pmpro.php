@@ -11,13 +11,42 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Class CAPF_Integration_PMPro
+ */
 class CAPF_Integration_PMPro extends CAPF_Integration_Base {
 
-	public function get_slug(): string     { return 'pmpro'; }
-	public function get_label(): string    { return 'Paid Memberships Pro'; }
-	public function get_category(): string { return 'Membership'; }
-	public function get_plugin_file(): string { return 'paid-memberships-pro/paid-memberships-pro.php'; }
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_slug(): string {
+		return 'pmpro';
+	}
 
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_label(): string {
+		return 'Paid Memberships Pro';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_category(): string {
+		return 'Membership';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_plugin_file(): string {
+		return 'paid-memberships-pro/paid-memberships-pro.php';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
 	public function get_triggers(): array {
 		$vars = array(
 			'{member_name}'     => __( 'Member display name', 'captain-funnel' ),
@@ -28,19 +57,42 @@ class CAPF_Integration_PMPro extends CAPF_Integration_Base {
 		);
 
 		return array(
-			'pmpro_activated'  => array( 'label' => __( 'Membership Activated', 'captain-funnel' ),  'description' => __( 'Fires when PMPro membership is activated.', 'captain-funnel' ),  'variables' => $vars ),
-			'pmpro_expired'    => array( 'label' => __( 'Membership Expired', 'captain-funnel' ),    'description' => __( 'Fires when PMPro membership expires.', 'captain-funnel' ),    'variables' => $vars ),
-			'pmpro_cancelled'  => array( 'label' => __( 'Membership Cancelled', 'captain-funnel' ),  'description' => __( 'Fires when PMPro membership is cancelled.', 'captain-funnel' ), 'variables' => $vars ),
+			'pmpro_activated' => array(
+				'label'       => __( 'Membership Activated', 'captain-funnel' ),
+				'description' => __( 'Fires when PMPro membership is activated.', 'captain-funnel' ),
+				'variables'   => $vars,
+			),
+			'pmpro_expired'   => array(
+				'label'       => __( 'Membership Expired', 'captain-funnel' ),
+				'description' => __( 'Fires when PMPro membership expires.', 'captain-funnel' ),
+				'variables'   => $vars,
+			),
+			'pmpro_cancelled' => array(
+				'label'       => __( 'Membership Cancelled', 'captain-funnel' ),
+				'description' => __( 'Fires when PMPro membership is cancelled.', 'captain-funnel' ),
+				'variables'   => $vars,
+			),
 		);
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	public function register_hooks(): void {
 		add_action( 'pmpro_after_change_membership_level', array( $this, 'on_level_change' ), 10, 2 );
 	}
 
+	/**
+	 * Handle the level change event.
+	 *
+	 * @param int $level_id Level ID.
+	 * @param int $user_id  User ID.
+	 */
 	public function on_level_change( int $level_id, int $user_id ): void {
 		$user = get_user_by( 'id', $user_id );
-		if ( ! $user ) { return; }
+		if ( ! $user ) {
+			return;
+		}
 
 		$phone = preg_replace( '/[^0-9]/', '', get_user_meta( $user_id, 'pmpro_bphone', true ) );
 		$level = pmpro_getLevel( $level_id );

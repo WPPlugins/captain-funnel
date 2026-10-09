@@ -11,8 +11,10 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-// To keep the data when the plugin is deleted, add this line to wp-config.php:
-// define( 'CAPF_KEEP_DATA_ON_UNINSTALL', true );
+/*
+ * To keep the data when the plugin is deleted, add this line to wp-config.php:
+ * define( 'CAPF_KEEP_DATA_ON_UNINSTALL', true );
+ */
 if ( defined( 'CAPF_KEEP_DATA_ON_UNINSTALL' ) && CAPF_KEEP_DATA_ON_UNINSTALL ) {
 	return;
 }
@@ -20,7 +22,7 @@ if ( defined( 'CAPF_KEEP_DATA_ON_UNINSTALL' ) && CAPF_KEEP_DATA_ON_UNINSTALL ) {
 global $wpdb;
 
 // ── Drop custom tables ────────────────────────────────────────────────────────
-$tables = array(
+$capf_tables = array(
 	$wpdb->prefix . 'capf_logs',
 	$wpdb->prefix . 'capf_funnels',
 	$wpdb->prefix . 'capf_funnel_steps',
@@ -30,9 +32,9 @@ $tables = array(
 	$wpdb->prefix . 'capf_broadcast_runs',
 );
 
-foreach ( $tables as $table ) {
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-	$wpdb->query( "DROP TABLE IF EXISTS {$table}" );
+foreach ( $capf_tables as $capf_table ) {
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching
+	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $capf_table ) );
 }
 
 // ── Delete plugin options ─────────────────────────────────────────────────────
@@ -67,7 +69,7 @@ $wpdb->query(
 // ── Remove scheduled cron events ─────────────────────────────────────────────
 // wp_unschedule_hook() also removes events that were scheduled with arguments
 // (queued messages hold a phone number and the message text).
-$cron_hooks = array(
+$capf_cron_hooks = array(
 	'capf_process_scheduled_messages',
 	'capf_send_funnel_step',
 	'capf_batch_process',
@@ -75,6 +77,6 @@ $cron_hooks = array(
 	'capf_broadcast_tick',
 );
 
-foreach ( $cron_hooks as $hook ) {
-	wp_unschedule_hook( $hook );
+foreach ( $capf_cron_hooks as $capf_hook ) {
+	wp_unschedule_hook( $capf_hook );
 }

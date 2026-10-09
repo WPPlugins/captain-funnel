@@ -16,14 +16,44 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class CAPF_Integration_FluentForms extends CAPF_Integration_Base {
 
-	/** @var mixed Captured Fluent Forms Application container, used when we build the provider on init. */
+	/**
+	 * Captured Fluent Forms Application container, used when we build the provider on init.
+	 *
+	 * @var mixed
+	 */
 	private $ff_app = null;
 
-	public function get_slug(): string     { return 'fluent_forms'; }
-	public function get_label(): string    { return 'Fluent Forms'; }
-	public function get_category(): string { return 'Form Submissions'; }
-	public function get_plugin_file(): string { return 'fluentform/fluentform.php'; }
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_slug(): string {
+		return 'fluent_forms';
+	}
 
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_label(): string {
+		return 'Fluent Forms';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_category(): string {
+		return 'Form Submissions';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_plugin_file(): string {
+		return 'fluentform/fluentform.php';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
 	public function get_triggers(): array {
 		return array(
 			'fluent_form_submitted' => array(
@@ -42,6 +72,9 @@ class CAPF_Integration_FluentForms extends CAPF_Integration_Base {
 		);
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	public function register_hooks(): void {
 		// Fluent Forms' native per-form extension point is its "Integration
 		// Feed" system (the same mechanism its Mailchimp/CRM/Slack add-ons
@@ -164,7 +197,8 @@ class CAPF_Integration_FluentForms extends CAPF_Integration_Base {
 			set_transient( $guard_key, 1, MINUTE_IN_SECONDS );
 		}
 
-		$template_label = sanitize_key( $feed_settings['template_label'] ?? 'default' ) ?: 'default';
+		$template_label = sanitize_key( $feed_settings['template_label'] ?? 'default' );
+		$template_label = '' !== $template_label ? $template_label : 'default';
 
 		$this->fire_trigger( 'fluent_form_submitted', $phone, $vars, $entry_id, $template_label );
 	}

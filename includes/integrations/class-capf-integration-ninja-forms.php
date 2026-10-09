@@ -23,11 +23,37 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class CAPF_Integration_NinjaForms extends CAPF_Integration_Base {
 
-	public function get_slug(): string     { return 'ninja_forms'; }
-	public function get_label(): string    { return 'Ninja Forms'; }
-	public function get_category(): string { return 'Form Submissions'; }
-	public function get_plugin_file(): string { return 'ninja-forms/ninja-forms.php'; }
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_slug(): string {
+		return 'ninja_forms';
+	}
 
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_label(): string {
+		return 'Ninja Forms';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_category(): string {
+		return 'Form Submissions';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_plugin_file(): string {
+		return 'ninja-forms/ninja-forms.php';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
 	public function get_triggers(): array {
 		return array(
 			'nf_form_submitted' => array(
@@ -46,11 +72,16 @@ class CAPF_Integration_NinjaForms extends CAPF_Integration_Base {
 		);
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	public function register_hooks(): void {
 		add_action( 'ninja_forms_after_submission', array( $this, 'on_submit' ) );
 	}
 
 	/**
+	 * Handle a Ninja Forms submission.
+	 *
 	 * @param array $form_data Ninja Forms' full submission payload:
 	 *                         'form_id', 'fields' (list of submitted fields),
 	 *                         'actions', 'settings', 'errors'.
@@ -59,8 +90,8 @@ class CAPF_Integration_NinjaForms extends CAPF_Integration_Base {
 		$form_id = (int) ( $form_data['form_id'] ?? 0 );
 
 		// Guard against the hook firing twice for one real submission.
-		$sub_id = (string) ( $form_data['actions']['save_sub']['sub_id'] ?? $form_data['sub_id'] ?? '' );
-		$guard_key = 'capf_nf_sent_' . ( $sub_id ?: ( $form_id . '_' . time() ) );
+		$sub_id    = (string) ( $form_data['actions']['save_sub']['sub_id'] ?? $form_data['sub_id'] ?? '' );
+		$guard_key = 'capf_nf_sent_' . ( '' !== $sub_id ? $sub_id : ( $form_id . '_' . time() ) );
 		if ( $sub_id ) {
 			if ( get_transient( $guard_key ) ) {
 				return;

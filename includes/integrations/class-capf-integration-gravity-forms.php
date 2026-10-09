@@ -16,11 +16,37 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class CAPF_Integration_GravityForms extends CAPF_Integration_Base {
 
-	public function get_slug(): string     { return 'gravity_forms'; }
-	public function get_label(): string    { return 'Gravity Forms'; }
-	public function get_category(): string { return 'Form Submissions'; }
-	public function get_plugin_file(): string { return 'gravityforms/gravityforms.php'; }
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_slug(): string {
+		return 'gravity_forms';
+	}
 
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_label(): string {
+		return 'Gravity Forms';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_category(): string {
+		return 'Form Submissions';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_plugin_file(): string {
+		return 'gravityforms/gravityforms.php';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
 	public function get_triggers(): array {
 		return array(
 			'gf_form_submitted' => array(
@@ -39,6 +65,9 @@ class CAPF_Integration_GravityForms extends CAPF_Integration_Base {
 		);
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	public function register_hooks(): void {
 		add_action( 'gform_after_submission', array( $this, 'on_submit' ), 10, 2 );
 
@@ -81,9 +110,10 @@ class CAPF_Integration_GravityForms extends CAPF_Integration_Base {
 			return;
 		}
 
-		if ( rgpost( 'capf_whatsapp_save' ) && check_admin_referer( 'capf_whatsapp_settings_' . $form_id ) ) {
-			$form['capf_whatsapp_enabled']  = isset( $_POST['capf_whatsapp_enabled'] ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing
-			$form['capf_whatsapp_template'] = sanitize_key( wp_unslash( $_POST['capf_whatsapp_template'] ?? 'default' ) ) ?: 'default'; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( rgpost( 'capf_whatsapp_save' ) && check_admin_referer( 'capf_whatsapp_settings_' . $form_id ) && GFCommon::current_user_can_any( 'gravityforms_edit_forms' ) ) {
+			$template                       = sanitize_key( wp_unslash( $_POST['capf_whatsapp_template'] ?? 'default' ) );
+			$form['capf_whatsapp_enabled']  = isset( $_POST['capf_whatsapp_enabled'] ) ? 1 : 0;
+			$form['capf_whatsapp_template'] = '' !== $template ? $template : 'default';
 			GFAPI::update_form( $form );
 			GFCommon::add_message( __( 'WhatsApp settings saved.', 'captain-funnel' ) );
 		}
@@ -129,6 +159,12 @@ class CAPF_Integration_GravityForms extends CAPF_Integration_Base {
 		GFFormSettings::page_footer();
 	}
 
+	/**
+	 * Handle the submit event.
+	 *
+	 * @param array $entry Entry.
+	 * @param array $form  Form.
+	 */
 	public function on_submit( array $entry, array $form ): void {
 		// A form owner can turn this off per-form from Form Settings → WhatsApp.
 		if ( isset( $form['capf_whatsapp_enabled'] ) && ! $form['capf_whatsapp_enabled'] ) {
@@ -203,7 +239,8 @@ class CAPF_Integration_GravityForms extends CAPF_Integration_Base {
 			return;
 		}
 
-		$template_label = sanitize_key( $form['capf_whatsapp_template'] ?? 'default' ) ?: 'default';
+		$template_label = sanitize_key( $form['capf_whatsapp_template'] ?? 'default' );
+		$template_label = '' !== $template_label ? $template_label : 'default';
 
 		$this->fire_trigger( 'gf_form_submitted', $phone, $vars, (int) ( $entry['id'] ?? 0 ), $template_label );
 	}

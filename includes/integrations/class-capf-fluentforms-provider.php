@@ -20,11 +20,21 @@ if ( ! class_exists( '\FluentForm\App\Services\Integrations\IntegrationManager' 
 	return;
 }
 
+// Method, parameter and property names below are defined by the Fluent Forms
+// IntegrationManager parent class, so they keep its camelCase spelling.
+// phpcs:disable WordPress.NamingConventions.ValidVariableName, WordPress.NamingConventions.ValidFunctionName, Universal.NamingConventions.NoReservedKeywordParameterNames
+
 /**
  * Class CAPF_FluentForms_Provider
  */
 class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\IntegrationManager {
 
+	/**
+	 * Construct.
+	 *
+	 * @param mixed $application Application.
+	 * @return void
+	 */
 	public function __construct( $application ) {
 		parent::__construct(
 			$application,
@@ -36,7 +46,7 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 		);
 
 		$this->description = __( 'Send an automatic WhatsApp message when this form is submitted.', 'captain-funnel' );
-		$this->logo         = CAPF_PLUGIN_URL . 'assets/svg/logo/capf-logo-t.svg';
+		$this->logo        = CAPF_PLUGIN_URL . 'assets/svg/logo/capf-logo-t.svg';
 		$this->registerAdminHooks();
 	}
 
@@ -51,6 +61,12 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 		return ! empty( $opts['access_token'] ) && ! empty( $opts['phone_number_id'] );
 	}
 
+	/**
+	 * Get global fields.
+	 *
+	 * @param mixed $fields Fields.
+	 * @return mixed
+	 */
 	public function getGlobalFields( $fields ) {
 		return array(
 			'logo'             => $this->logo,
@@ -70,10 +86,22 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 		);
 	}
 
+	/**
+	 * Get global settings.
+	 *
+	 * @param mixed $settings Settings.
+	 * @return mixed
+	 */
 	public function getGlobalSettings( $settings ) {
 		return array( 'status' => $this->is_capf_connected() );
 	}
 
+	/**
+	 * Save global settings.
+	 *
+	 * @param mixed $settings Settings.
+	 * @return void
+	 */
 	public function saveGlobalSettings( $settings ) {
 		wp_send_json_success(
 			array(
@@ -84,10 +112,19 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 		);
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	public function isConfigured() {
 		return $this->is_capf_connected();
 	}
 
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param mixed $integrations Integrations.
+	 * @param mixed $formId Form ID.
+	 */
 	public function pushIntegration( $integrations, $formId ) {
 		$integrations[ $this->integrationKey ] = array(
 			'title'                 => $this->title,
@@ -101,6 +138,12 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 		return $integrations;
 	}
 
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param mixed $settings Settings.
+	 * @param mixed $formId Form ID.
+	 */
 	public function getIntegrationDefaults( $settings, $formId ) {
 		return array(
 			'name'           => '',
@@ -109,6 +152,12 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 		);
 	}
 
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param mixed $settings Settings.
+	 * @param mixed $formId Form ID.
+	 */
 	public function getSettingsFields( $settings, $formId ) {
 		$labels  = class_exists( 'CAPF_Integration_Registry' )
 			? CAPF_Integration_Registry::instance()->get_active_template_labels( 'fluent_forms', 'fluent_form_submitted' )
@@ -119,7 +168,7 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 		}
 
 		return array(
-			'fields'             => array(
+			'fields'            => array(
 				array(
 					'key'         => 'name',
 					'label'       => __( 'Feed Name', 'captain-funnel' ),
@@ -128,12 +177,12 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 					'component'   => 'text',
 				),
 				array(
-					'key'      => 'template_label',
-					'label'    => __( 'Template', 'captain-funnel' ),
-					'required' => true,
-					'options'  => $options,
-					'tips'     => __( 'Manage templates in Captain Funnel → Integrations → Fluent Forms.', 'captain-funnel' ),
-					'component'=> 'select',
+					'key'       => 'template_label',
+					'label'     => __( 'Template', 'captain-funnel' ),
+					'required'  => true,
+					'options'   => $options,
+					'tips'      => __( 'Manage templates in Captain Funnel → Integrations → Fluent Forms.', 'captain-funnel' ),
+					'component' => 'select',
 				),
 				array(
 					'key'            => 'enabled',
@@ -161,6 +210,14 @@ class CAPF_FluentForms_Provider extends \FluentForm\App\Services\Integrations\In
 		return array();
 	}
 
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param mixed $feed Feed.
+	 * @param mixed $formData Form data.
+	 * @param mixed $entry Entry.
+	 * @param mixed $form Form.
+	 */
 	public function notify( $feed, $formData, $entry, $form ) {
 		$settings = is_array( $feed ) && isset( $feed['settings'] ) ? $feed['settings'] : (array) $feed;
 

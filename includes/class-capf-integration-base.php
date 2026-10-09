@@ -74,7 +74,7 @@ abstract class CAPF_Integration_Base {
 	/**
 	 * Check if the required plugin is active.
 	 *
-	 * get_plugin_file() may return several candidate paths separated by "|"
+	 * The get_plugin_file() method may return several candidate paths separated by "|"
 	 * for plugins that ship as separate free/pro builds under different
 	 * folder names (e.g. wpforms-lite/wpforms.php vs wpforms/wpforms.php).
 	 * The integration is considered available if any one of them is active.
@@ -164,7 +164,7 @@ abstract class CAPF_Integration_Base {
 			$settings         = (array) get_option( 'capf_settings', array() );
 			$enabled_statuses = (array) ( $settings['enabled_statuses'] ?? array() );
 
-			// Map trigger key back to WC status slug
+			// Map trigger key back to WC status slug.
 			$status_from_trigger = str_replace( 'wc_order_', '', $trigger_key );
 			$status_from_trigger = str_replace( '_', '-', $status_from_trigger );
 
@@ -172,13 +172,13 @@ abstract class CAPF_Integration_Base {
 			// fires. The setting only falls back to "all statuses" when it was
 			// never saved at all.
 			if ( array_key_exists( 'enabled_statuses', $settings ) && ! in_array( $status_from_trigger, $enabled_statuses, true ) ) {
-				// Status not enabled - silently skip (no log spam)
+				// Status not enabled - silently skip (no log spam).
 				return;
 			}
 		}
 
 		// ── Add {site_name} to every trigger's variables ─────────────────────────
-		$variables['{site_name}'] = get_bloginfo( 'name' );
+		$variables['{site_name}'] = CAPF_WhatsApp_API::get_site_name();
 
 		$template = $this->get_template( $trigger_key, $template_label );
 		if ( empty( $template ) ) {
@@ -189,7 +189,13 @@ abstract class CAPF_Integration_Base {
 					'customer_phone'   => $phone,
 					'message'          => '',
 					'status'           => 'skipped',
-					'response'         => 'No active "' . $template_label . '" template found for integration "' . $this->get_slug() . '" / trigger "' . $trigger_key . '". Go to Captain Funnel → Integrations to create one.',
+					'response'         => sprintf(
+						/* translators: 1: template name, 2: integration slug, 3: trigger key */
+						__( 'No active "%1$s" template found for integration "%2$s" / trigger "%3$s". Go to Captain Funnel → Integrations to create one.', 'captain-funnel' ),
+						$template_label,
+						$this->get_slug(),
+						$trigger_key
+					),
 					'integration_slug' => $this->get_slug(),
 					'trigger_key'      => $trigger_key,
 				)
@@ -287,13 +293,14 @@ abstract class CAPF_Integration_Base {
 	/**
 	 * Replace template variable placeholders with actual values.
 	 *
-	 * @param string $template  Template string with {variable} placeholders.
-	 * @param array  $variables Key-value map: [ '{var}' => 'value' ].
+	 * @param string $template     Template string with {variable} placeholders.
+	 * @param array  $variables    Key-value map: [ '{var}' => 'value' ].
+	 * @param bool   $for_template True when the result is sent as "|" separated template parameters.
 	 * @return string
 	 */
 	protected function parse_variables( string $template, array $variables, bool $for_template = false ): string {
 		// Always inject site name.
-		$variables['{site_name}'] = get_bloginfo( 'name' );
+		$variables['{site_name}'] = CAPF_WhatsApp_API::get_site_name();
 		$variables['{site_url}']  = home_url();
 
 		if ( $for_template ) {
@@ -393,17 +400,17 @@ abstract class CAPF_Integration_Base {
 	 * Third party plugins rename or drop methods between versions. This keeps
 	 * a missing method from becoming a fatal error on the visitor's request.
 	 *
-	 * @param object $object  Third party object.
-	 * @param string $method  Method name.
-	 * @param mixed  $default Value returned when the method is unavailable.
+	 * @param object $target   Third party object.
+	 * @param string $method   Method name.
+	 * @param mixed  $fallback Value returned when the method is unavailable.
 	 * @return mixed
 	 */
-	protected function safe_call( $object, string $method, $default = '' ) {
-		if ( is_object( $object ) && method_exists( $object, $method ) ) {
-			return $object->$method();
+	protected function safe_call( $target, string $method, $fallback = '' ) {
+		if ( is_object( $target ) && method_exists( $target, $method ) ) {
+			return $target->$method();
 		}
 
-		return $default;
+		return $fallback;
 	}
 
 	/**

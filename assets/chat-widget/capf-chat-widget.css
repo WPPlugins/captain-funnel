@@ -1,5 +1,5 @@
 /**
- * Captain Funnel — Floating Chat Widget (front-end only)
+ * Captain Funnel - Floating Chat Widget (front-end only)
  * Colors, size and position come in as CSS variables set inline per-site
  * by class-capf-chat-widget.php, so this file stays purely structural.
  *
@@ -8,25 +8,28 @@
  * properties carry !important. Themes routinely style bare element
  * selectors (button, a, svg, ul li) or reset box-sizing globally, and a
  * single-class selector like ".capf-cw-button" alone loses that fight on
- * specificity. Scoping every rule under the root class — and resetting the
- * properties themes most commonly touch — keeps the widget looking the
+ * specificity. Scoping every rule under the root class - and resetting the
+ * properties themes most commonly touch - keeps the widget looking the
  * same regardless of the active theme.
  */
 
-/* ── Reset — stop the theme's global styles leaking in ─────────────────── */
+/* ── Reset - stop the theme's global styles leaking in ─────────────────── */
 .capf-chat-widget,
 .capf-chat-widget * {
 	box-sizing: border-box !important;
 	margin: 0 !important;
 	padding: 0 !important;
 	border: 0 !important;
-	text-align: left !important;
+	text-align: start !important;
 	list-style: none !important;
 	letter-spacing: normal !important;
 	text-transform: none !important;
 	line-height: 1.4 !important;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
 }
+
+/* A theme rule such as [hidden] { display: block } must not reveal the popup. */
+.capf-chat-widget [hidden] { display: none !important; }
 
 .capf-chat-widget {
 	position: fixed !important;
@@ -115,7 +118,7 @@
 	position: relative !important;
 }
 
-/* "plain" popup style — light header instead of the accent color block. */
+/* "plain" popup style - light header instead of the accent color block. */
 .capf-chat-widget .capf-cw-popup-style-plain .capf-cw-popup-header {
 	background: #f7f9fa !important;
 	color: #111827 !important;
@@ -176,7 +179,7 @@
 .capf-chat-widget .capf-cw-agent-dept { font-size: 11.5px !important; color: #6b7280 !important; display: block !important; }
 
 /* ── Widget style: Minimal Glass ─────────────────────────────────────────
-   Frosted-glass popup — translucent background, blurred backdrop, no solid
+   Frosted-glass popup - translucent background, blurred backdrop, no solid
    accent-color header block. Button itself is unaffected (shape/color are
    controlled separately), only the popup visual theme changes. */
 .capf-chat-widget.capf-cw-style-minimal-glass .capf-cw-popup {
@@ -206,7 +209,7 @@
 }
 
 /* ── Widget style: Team Card ──────────────────────────────────────────────
-   Support-desk feel — stacked agent avatars in the header, a live "online"
+   Support-desk feel - stacked agent avatars in the header, a live "online"
    dot next to the title, and slightly roomier agent rows. */
 .capf-chat-widget.capf-cw-style-team-card .capf-cw-popup {
 	width: 320px !important;

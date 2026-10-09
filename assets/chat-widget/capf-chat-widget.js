@@ -34,6 +34,13 @@
 		}
 	}
 
+	// wp_localize_script() passes numbers as strings. A delay of 0 means
+	// "open right away"; only a missing value falls back to 5 seconds.
+	function popupDelay( value ) {
+		var seconds = parseInt( value, 10 );
+		return isNaN( seconds ) ? 5 : seconds;
+	}
+
 	ready( function () {
 		var widget = document.querySelector( '.capf-chat-widget' );
 		if ( ! widget ) {
@@ -58,11 +65,17 @@
 		function openPopup() {
 			if ( popup ) {
 				popup.hidden = false;
+				if ( button ) {
+					button.setAttribute( 'aria-expanded', 'true' );
+				}
 			}
 		}
 		function closePopup() {
 			if ( popup ) {
 				popup.hidden = true;
+				if ( button ) {
+					button.setAttribute( 'aria-expanded', 'false' );
+				}
 			}
 		}
 
@@ -78,8 +91,11 @@
 				}
 
 				if ( popup ) {
-					var isHidden = popup.hidden;
-					isHidden ? openPopup() : closePopup();
+					if ( popup.hidden ) {
+						openPopup();
+					} else {
+						closePopup();
+					}
 				}
 			} );
 		}
@@ -99,6 +115,16 @@
 			}
 		} );
 
+		// Close popup with the Escape key and return focus to the launcher.
+		document.addEventListener( 'keydown', function ( e ) {
+			if ( 'Escape' === e.key && popup && ! popup.hidden ) {
+				closePopup();
+				if ( button ) {
+					button.focus();
+				}
+			}
+		} );
+
 		// Auto-open after a delay, once per browser session.
 		if ( cfg.popupEnabled && 'delay' === cfg.popupTrigger && popup ) {
 			var shownKey = 'capf_cw_popup_shown';
@@ -107,7 +133,7 @@
 					setTimeout( function () {
 						openPopup();
 						sessionStorage.setItem( shownKey, '1' );
-					}, Math.max( 0, ( cfg.popupDelay || 5 ) * 1000 ) );
+					}, Math.max( 0, popupDelay( cfg.popupDelay ) * 1000 ) );
 				}
 			} catch ( e ) {
 				// sessionStorage unavailable (privacy mode etc) - just skip the auto-open.

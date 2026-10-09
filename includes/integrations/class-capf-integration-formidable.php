@@ -22,11 +22,37 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class CAPF_Integration_Formidable extends CAPF_Integration_Base {
 
-	public function get_slug(): string     { return 'formidable'; }
-	public function get_label(): string    { return 'Formidable Forms'; }
-	public function get_category(): string { return 'Form Submissions'; }
-	public function get_plugin_file(): string { return 'formidable/formidable.php'; }
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_slug(): string {
+		return 'formidable';
+	}
 
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_label(): string {
+		return 'Formidable Forms';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_category(): string {
+		return 'Form Submissions';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_plugin_file(): string {
+		return 'formidable/formidable.php';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
 	public function get_triggers(): array {
 		return array(
 			'frm_form_submitted' => array(
@@ -45,11 +71,20 @@ class CAPF_Integration_Formidable extends CAPF_Integration_Base {
 		);
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	public function register_hooks(): void {
 		// Fires after Formidable finishes saving a new entry.
 		add_action( 'frm_after_create_entry', array( $this, 'on_submit' ), 30, 2 );
 	}
 
+	/**
+	 * Handle the submit event.
+	 *
+	 * @param mixed $entry_id Entry ID.
+	 * @param mixed $form_id  Form ID.
+	 */
 	public function on_submit( $entry_id, $form_id ): void {
 		$entry_id = (int) $entry_id;
 		$form_id  = (int) $form_id;

@@ -16,11 +16,37 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class CAPF_Integration_Amelia extends CAPF_Integration_Base {
 
-	public function get_slug(): string     { return 'amelia'; }
-	public function get_label(): string    { return 'Amelia'; }
-	public function get_category(): string { return 'Booking Systems'; }
-	public function get_plugin_file(): string { return 'ameliabooking/ameliabooking.php'; }
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_slug(): string {
+		return 'amelia';
+	}
 
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_label(): string {
+		return 'Amelia';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_category(): string {
+		return 'Booking Systems';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_plugin_file(): string {
+		return 'ameliabooking/ameliabooking.php';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
 	public function get_triggers(): array {
 		$vars = array(
 			'{customer_name}'  => __( 'Customer full name', 'captain-funnel' ),
@@ -34,20 +60,45 @@ class CAPF_Integration_Amelia extends CAPF_Integration_Base {
 		);
 
 		return array(
-			'amelia_booking_added'     => array( 'label' => __( 'Booking Added', 'captain-funnel' ),     'description' => __( 'Fires when a new Amelia booking is made.', 'captain-funnel' ),           'variables' => $vars ),
-			'amelia_booking_approved'  => array( 'label' => __( 'Booking Approved', 'captain-funnel' ),  'description' => __( 'Fires when Amelia booking is approved.', 'captain-funnel' ),           'variables' => $vars ),
-			'amelia_booking_cancelled' => array( 'label' => __( 'Booking Cancelled', 'captain-funnel' ), 'description' => __( 'Fires when Amelia booking is cancelled.', 'captain-funnel' ),          'variables' => $vars ),
-			'amelia_booking_rejected'  => array( 'label' => __( 'Booking Rejected', 'captain-funnel' ),  'description' => __( 'Fires when Amelia booking is rejected.', 'captain-funnel' ),           'variables' => $vars ),
+			'amelia_booking_added'     => array(
+				'label'       => __( 'Booking Added', 'captain-funnel' ),
+				'description' => __( 'Fires when a new Amelia booking is made.', 'captain-funnel' ),
+				'variables'   => $vars,
+			),
+			'amelia_booking_approved'  => array(
+				'label'       => __( 'Booking Approved', 'captain-funnel' ),
+				'description' => __( 'Fires when Amelia booking is approved.', 'captain-funnel' ),
+				'variables'   => $vars,
+			),
+			'amelia_booking_cancelled' => array(
+				'label'       => __( 'Booking Cancelled', 'captain-funnel' ),
+				'description' => __( 'Fires when Amelia booking is cancelled.', 'captain-funnel' ),
+				'variables'   => $vars,
+			),
+			'amelia_booking_rejected'  => array(
+				'label'       => __( 'Booking Rejected', 'captain-funnel' ),
+				'description' => __( 'Fires when Amelia booking is rejected.', 'captain-funnel' ),
+				'variables'   => $vars,
+			),
 		);
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	public function register_hooks(): void {
-		add_action( 'amelia_booking_added',     array( $this, 'on_booking_event' ), 10, 2 );
-		add_action( 'amelia_booking_approved',  array( $this, 'on_booking_event' ), 10, 2 );
+		add_action( 'amelia_booking_added', array( $this, 'on_booking_event' ), 10, 2 );
+		add_action( 'amelia_booking_approved', array( $this, 'on_booking_event' ), 10, 2 );
 		add_action( 'amelia_booking_cancelled', array( $this, 'on_booking_event' ), 10, 2 );
-		add_action( 'amelia_booking_rejected',  array( $this, 'on_booking_event' ), 10, 2 );
+		add_action( 'amelia_booking_rejected', array( $this, 'on_booking_event' ), 10, 2 );
 	}
 
+	/**
+	 * Handle a booking event.
+	 *
+	 * @param array $booking     Booking.
+	 * @param array $appointment Appointment.
+	 */
 	public function on_booking_event( array $booking, array $appointment ): void {
 		$current_filter = current_filter();
 		$trigger_key    = str_replace( 'amelia_', 'amelia_booking_', '' );

@@ -189,10 +189,10 @@ class CAPF_Activator {
 		// Add integration_slug + trigger_key to capf_logs if missing (fresh installs
 		// before v0.0.1 used an older schema without these columns).
 		$col = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-			$wpdb->prepare( "SHOW COLUMNS FROM %i LIKE 'integration_slug'", $wpdb->prefix . 'capf_logs' )
+			$wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', $wpdb->prefix . 'capf_logs', 'integration_slug' )
 		);
 		if ( empty( $col ) ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
 			$wpdb->query(
 				$wpdb->prepare(
 					'ALTER TABLE %i ADD COLUMN `integration_slug` VARCHAR(50) NOT NULL DEFAULT %s AFTER `response`, ADD COLUMN `trigger_key` VARCHAR(100) NOT NULL DEFAULT %s AFTER `integration_slug`',
@@ -201,14 +201,15 @@ class CAPF_Activator {
 					''
 				)
 			);
+			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
 		}
 
 		// Add integration_slug to capf_funnels if missing.
 		$col2 = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-			$wpdb->prepare( "SHOW COLUMNS FROM %i LIKE 'integration_slug'", $wpdb->prefix . 'capf_funnels' )
+			$wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', $wpdb->prefix . 'capf_funnels', 'integration_slug' )
 		);
 		if ( empty( $col2 ) ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
 			$wpdb->query(
 				$wpdb->prepare(
 					'ALTER TABLE %i ADD COLUMN `integration_slug` VARCHAR(50) NOT NULL DEFAULT %s AFTER `trigger_event`',
@@ -216,6 +217,7 @@ class CAPF_Activator {
 					''
 				)
 			);
+			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
 		}
 
 		// Index used by the log retention cleanup and by date sorting.
@@ -257,9 +259,9 @@ class CAPF_Activator {
 			return; // Fresh install - the table is created with the final schema.
 		}
 
-		$has_label = ! empty(
+		$has_label   = ! empty(
 			$wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-				$wpdb->prepare( "SHOW COLUMNS FROM %i LIKE 'template_label'", $table )
+				$wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', $table, 'template_label' )
 			)
 		);
 		$has_old_key = ! empty(
@@ -273,15 +275,15 @@ class CAPF_Activator {
 		}
 
 		if ( ! $has_label ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
 			$wpdb->query(
 				$wpdb->prepare(
-					"ALTER TABLE %i
+					'ALTER TABLE %i
 						ADD COLUMN `template_label` VARCHAR(100) NOT NULL DEFAULT %s AFTER `trigger_key`,
 						ADD COLUMN `message_type` VARCHAR(10) NOT NULL DEFAULT %s AFTER `template_body`,
 						ADD COLUMN `template_name` VARCHAR(200) NOT NULL DEFAULT %s AFTER `message_type`,
 						ADD COLUMN `template_language` VARCHAR(20) NOT NULL DEFAULT %s AFTER `template_name`,
-						ADD COLUMN `template_no_variables` TINYINT(1) NOT NULL DEFAULT 0 AFTER `template_language`",
+						ADD COLUMN `template_no_variables` TINYINT(1) NOT NULL DEFAULT 0 AFTER `template_language`',
 					$table,
 					'default',
 					'text',
@@ -289,6 +291,7 @@ class CAPF_Activator {
 					'en_US'
 				)
 			);
+			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
 		}
 
 		// Backfill each pre-existing row's message settings from the old
@@ -311,6 +314,7 @@ class CAPF_Activator {
 			}
 
 			$cfg = (array) ( $old_settings[ $row->integration_slug ] ?? array() );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->update(
 				$table,
 				array(

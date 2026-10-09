@@ -3,7 +3,7 @@
  * Plugin Name:       Captain Funnel
  * Plugin URI:        https://wordpress.org/plugins/captain-funnel
  * Description:       Send automated WhatsApp messages to customers for WooCommerce orders and form submissions via the official Meta WhatsApp Cloud API.
- * Version:           1.2.3
+ * Version:           1.2.4
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            devangvachheta
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'CAPF_VERSION', '1.2.3' );
+define( 'CAPF_VERSION', '1.2.4' );
 define( 'CAPF_PLUGIN_FILE', __FILE__ );
 define( 'CAPF_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CAPF_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -60,7 +60,7 @@ function capf_wp_cron_disabled_notice() {
 		return;
 	}
 	?>
-	<div class="notice notice-warning is-dismissible">
+	<div class="notice notice-warning is-dismissible capf-admin-notice">
 		<p><?php esc_html_e( 'WP-Cron is disabled on this site (DISABLE_WP_CRON). Captain Funnel sends WhatsApp messages through WP-Cron, so messages stay pending unless a server cron job calls wp-cron.php regularly.', 'captain-funnel' ); ?></p>
 	</div>
 	<?php
@@ -102,7 +102,7 @@ function capf_missing_plugin_notices() {
 			continue;
 		}
 		?>
-		<div class="notice notice-warning is-dismissible">
+		<div class="notice notice-warning is-dismissible capf-admin-notice">
 			<p>
 				<?php
 				echo wp_kses_post(
@@ -140,7 +140,7 @@ function capf_upgrade_notices_admin_notice() {
 	foreach ( $notices as $key => $notice ) {
 		// Handle a dismiss click for this specific notice.
 		if ( isset( $_GET['capf_dismiss_notice'], $_GET['_wpnonce'] ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			&& $key === sanitize_key( wp_unslash( $_GET['capf_dismiss_notice'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			&& sanitize_key( wp_unslash( $_GET['capf_dismiss_notice'] ) ) === $key // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'capf_dismiss_notice_' . $key )
 		) {
 			update_option( 'capf_notice_dismissed_' . $key, 1 );
@@ -156,7 +156,7 @@ function capf_upgrade_notices_admin_notice() {
 			'capf_dismiss_notice_' . $key
 		);
 		?>
-		<div class="notice notice-warning">
+		<div class="notice notice-warning capf-admin-notice">
 			<p><strong><?php echo esc_html( $notice['title'] ); ?></strong></p>
 			<p><?php echo esc_html( $notice['body'] ); ?></p>
 			<p>
@@ -204,7 +204,7 @@ function capf_init_plugin() {
 	// tables like wp_capf_broadcasts added in a later version wouldn't
 	// otherwise get created for sites already active on an older version.
 	$capf_old_db_version = get_option( 'capf_db_version' );
-	if ( $capf_old_db_version !== CAPF_VERSION ) {
+	if ( CAPF_VERSION !== $capf_old_db_version ) {
 		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-activator.php';
 		CAPF_Activator::activate();
 

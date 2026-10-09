@@ -22,11 +22,37 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class CAPF_Integration_Forminator extends CAPF_Integration_Base {
 
-	public function get_slug(): string     { return 'forminator'; }
-	public function get_label(): string    { return 'Forminator'; }
-	public function get_category(): string { return 'Form Submissions'; }
-	public function get_plugin_file(): string { return 'forminator/forminator.php'; }
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_slug(): string {
+		return 'forminator';
+	}
 
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_label(): string {
+		return 'Forminator';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_category(): string {
+		return 'Form Submissions';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function get_plugin_file(): string {
+		return 'forminator/forminator.php';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
 	public function get_triggers(): array {
 		return array(
 			'forminator_form_submitted' => array(
@@ -45,6 +71,9 @@ class CAPF_Integration_Forminator extends CAPF_Integration_Base {
 		);
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	public function register_hooks(): void {
 		// Fires just before Forminator writes the entry to the DB -
 		// documented in Forminator's own source (front-action.php).
@@ -52,6 +81,8 @@ class CAPF_Integration_Forminator extends CAPF_Integration_Base {
 	}
 
 	/**
+	 * Handle a Forminator form submission.
+	 *
 	 * @param object $entry           Forminator_Form_Entry_Model (entry not yet saved).
 	 * @param int    $form_id         Form ID.
 	 * @param array  $field_data_array Submitted field data, each item shaped
