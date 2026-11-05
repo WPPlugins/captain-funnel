@@ -51,6 +51,7 @@ class CAPF_Loader {
 		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-integration-base.php';
 		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-integration-registry.php';
 		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-privacy.php';
+		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-abilities.php';
 	}
 
 	/**
@@ -93,6 +94,7 @@ class CAPF_Loader {
 		$menu->init();
 
 		require_once CAPF_PLUGIN_DIR . 'admin/wp-menu/class-capf-plugin-links.php';
+			require_once CAPF_PLUGIN_DIR . 'admin/class-capf-media-shield-notice.php';
 		$plugin_links = new CAPF_Plugin_Links();
 		$plugin_links->init();
 	}

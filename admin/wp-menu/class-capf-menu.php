@@ -72,15 +72,17 @@ class CAPF_Menu {
 			69
 		);
 
-		add_submenu_page( 'capf-dashboard', esc_html__( 'Dashboard', 'captain-funnel' ), esc_html__( 'Dashboard', 'captain-funnel' ), 'manage_options', 'capf-dashboard', array( $this, 'render_app_page' ) );
+		add_submenu_page( 'capf-dashboard', esc_html__( 'Integrations', 'captain-funnel' ), esc_html__( 'Integrations', 'captain-funnel' ), 'manage_options', 'capf-dashboard', array( $this, 'render_app_page' ) );
+		add_submenu_page( 'capf-dashboard', esc_html__( 'Chat Widget', 'captain-funnel' ), esc_html__( 'Chat Widget', 'captain-funnel' ), 'manage_options', 'capf-chat-widget', array( $this, 'render_app_page' ) );
 		add_submenu_page( 'capf-dashboard', esc_html__( 'Settings', 'captain-funnel' ), esc_html__( 'Settings', 'captain-funnel' ), 'manage_options', 'capf-settings', array( $this, 'render_app_page' ) );
-		add_submenu_page( 'capf-dashboard', esc_html__( 'Integrations', 'captain-funnel' ), esc_html__( 'Integrations', 'captain-funnel' ), 'manage_options', 'capf-integrations', array( $this, 'render_app_page' ) );
-		add_submenu_page( 'capf-dashboard', esc_html__( 'Templates', 'captain-funnel' ), esc_html__( 'Templates', 'captain-funnel' ), 'manage_options', 'capf-templates', array( $this, 'render_app_page' ) );
-		add_submenu_page( 'capf-dashboard', esc_html__( 'Funnels', 'captain-funnel' ), esc_html__( 'Funnels', 'captain-funnel' ), 'manage_options', 'capf-funnels', array( $this, 'render_app_page' ) );
 		add_submenu_page( 'capf-dashboard', esc_html__( 'Broadcasts', 'captain-funnel' ), esc_html__( 'Broadcasts', 'captain-funnel' ), 'manage_options', 'capf-broadcasts', array( $this, 'render_app_page' ) );
+		add_submenu_page( 'capf-dashboard', esc_html__( 'Funnels', 'captain-funnel' ), esc_html__( 'Funnels', 'captain-funnel' ), 'manage_options', 'capf-funnels', array( $this, 'render_app_page' ) );
+		add_submenu_page( 'capf-dashboard', esc_html__( 'MCP', 'captain-funnel' ), esc_html__( 'MCP', 'captain-funnel' ), 'manage_options', 'capf-mcp', array( $this, 'render_app_page' ) );
 		add_submenu_page( 'capf-dashboard', esc_html__( 'Message Logs', 'captain-funnel' ), esc_html__( 'Logs', 'captain-funnel' ), 'manage_options', 'capf-logs', array( $this, 'render_app_page' ) );
 
-		// Extra Options - Help, Roll Back, Our Products (rendered inside the React app; not shown as their own WP submenu rows).
+		// Extra Options & fallback routes - hidden (no parent menu), so WP hooks these as admin_page_*.
+		add_submenu_page( '', esc_html__( 'Integrations', 'captain-funnel' ), esc_html__( 'Integrations', 'captain-funnel' ), 'manage_options', 'capf-integrations', array( $this, 'render_app_page' ) );
+		add_submenu_page( '', esc_html__( 'Templates', 'captain-funnel' ), esc_html__( 'Templates', 'captain-funnel' ), 'manage_options', 'capf-templates', array( $this, 'render_app_page' ) );
 		add_submenu_page( '', esc_html__( 'Help', 'captain-funnel' ), esc_html__( 'Help', 'captain-funnel' ), 'manage_options', 'capf-help', array( $this, 'render_app_page' ) );
 		add_submenu_page( '', esc_html__( 'Roll Back', 'captain-funnel' ), esc_html__( 'Roll Back', 'captain-funnel' ), 'manage_options', 'capf-rollback', array( $this, 'render_app_page' ) );
 		add_submenu_page( '', esc_html__( 'Our Products', 'captain-funnel' ), esc_html__( 'Our Products', 'captain-funnel' ), 'manage_options', 'capf-our-products', array( $this, 'render_app_page' ) );

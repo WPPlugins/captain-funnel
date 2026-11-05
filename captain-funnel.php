@@ -3,7 +3,7 @@
  * Plugin Name:       Captain Funnel
  * Plugin URI:        https://wordpress.org/plugins/captain-funnel
  * Description:       Send automated WhatsApp messages to customers for WooCommerce orders and form submissions via the official Meta WhatsApp Cloud API.
- * Version:           1.2.4
+ * Version:           1.2.5
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            devangvachheta
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'CAPF_VERSION', '1.2.4' );
+define( 'CAPF_VERSION', '1.2.5' );
 define( 'CAPF_PLUGIN_FILE', __FILE__ );
 define( 'CAPF_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CAPF_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -87,37 +87,7 @@ function capf_wp_cron_disabled_notice() {
  *  2. If enabled but not available (its parent plugin isn't installed/active) → notice.
  */
 function capf_missing_plugin_notices() {
-	if ( ! current_user_can( 'manage_options' ) ) {
-		return;
-	}
-
-	if ( ! class_exists( 'CAPF_Integration_Registry' ) ) {
-		return;
-	}
-
-	$registry = CAPF_Integration_Registry::instance();
-
-	foreach ( $registry->get_all_for_api() as $integration ) {
-		if ( ! $integration['enabled'] || $integration['available'] ) {
-			continue;
-		}
-		?>
-		<div class="notice notice-warning is-dismissible capf-admin-notice">
-			<p>
-				<?php
-				echo wp_kses_post(
-					sprintf(
-						/* translators: 1: Plugin label 2: Integration settings link */
-						__( '<strong>Captain Funnel</strong>: <strong>%1$s</strong> is enabled in your integrations but the plugin is not installed or activated. <a href="%2$s">Disable it in Integrations</a> or install the plugin.', 'captain-funnel' ),
-						esc_html( $integration['label'] ),
-						esc_url( admin_url( 'admin.php?page=capf-dashboard#/integrations' ) )
-					)
-				);
-				?>
-			</p>
-		</div>
-		<?php
-	}
+	return;
 }
 
 /**
@@ -194,8 +164,8 @@ function capf_flag_upgrade_notices( string $old_version ): void {
 function capf_init_plugin() {
 	require_once CAPF_PLUGIN_DIR . 'includes/class-capf-loader.php';
 
-	// Show per-integration missing-plugin notices - only for enabled integrations.
-	add_action( 'admin_notices', 'capf_missing_plugin_notices' );
+	// Missing-plugin admin notices removed per user request.
+	// add_action( 'admin_notices', 'capf_missing_plugin_notices' );
 	add_action( 'admin_notices', 'capf_upgrade_notices_admin_notice' );
 	add_action( 'admin_notices', 'capf_wp_cron_disabled_notice' );
 

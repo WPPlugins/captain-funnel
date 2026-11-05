@@ -23,8 +23,24 @@ class CAPF_Admin {
 		// Menu registration now lives in its own class - see
 		// admin/wp-menu/class-capf-menu.php - instantiated from the loader
 		// alongside this one.
+		add_action( 'admin_init', array( $this, 'maybe_redirect_after_activation' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_action( 'wp_ajax_capf_react_ajax', array( $this, 'handle_react_ajax' ) );
+	}
+
+	/**
+	 * Redirect to Integrations on initial activation.
+	 *
+	 * @return void
+	 */
+	public function maybe_redirect_after_activation() {
+		if ( get_transient( 'capf_activation_redirect' ) ) {
+			delete_transient( 'capf_activation_redirect' );
+			if ( ! isset( $_GET['activate-multi'] ) && current_user_can( 'manage_options' ) ) {
+				wp_safe_redirect( admin_url( 'admin.php?page=capf-dashboard#/integrations' ) );
+				exit;
+			}
+		}
 	}
 
 	/**
@@ -37,12 +53,15 @@ class CAPF_Admin {
 	public function enqueue_assets( string $hook ) {
 		$capf_pages = array(
 			'toplevel_page_capf-dashboard',
+			'capf-dashboard_page_capf-chat-widget',
 			'capf-dashboard_page_capf-settings',
 			'capf-dashboard_page_capf-integrations',
 			'capf-dashboard_page_capf-templates',
 			'capf-dashboard_page_capf-funnels',
 			'capf-dashboard_page_capf-broadcasts',
 			'capf-dashboard_page_capf-logs',
+			'capf-dashboard_page_capf-mcp',
+			'admin_page_capf-mcp',
 			// Extra Options pages - hidden (no parent menu), so WP hooks these as admin_page_*.
 			'admin_page_capf-help',
 			'admin_page_capf-rollback',
@@ -84,7 +103,9 @@ class CAPF_Admin {
 				'home_url'      => home_url(),
 				'wp_version'    => get_bloginfo( 'version' ),
 				'site_timezone' => wp_timezone_string(),
-				'page'          => sanitize_key( $_GET['page'] ?? 'capf-dashboard' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				'page'                => sanitize_key( $_GET['page'] ?? 'capf-dashboard' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended,
+				'abilities_supported' => class_exists( 'WP_Ability' ) || function_exists( 'wp_register_ability' ),
+				'mcp_adapter_active'  => class_exists( 'WP\\MCP\\Core\\McpAdapter' ) || class_exists( 'EasyMCPAI' ) || defined( 'EASY_MCP_AI_VERSION' )
 			)
 		);
 
@@ -226,6 +247,18 @@ class CAPF_Admin {
 				break;
 			case 'save_chat_widget_settings':
 				$this->ajax_save_chat_widget_settings();
+				break;
+			case 'get_products_status':
+				$this->ajax_get_products_status();
+				break;
+			case 'install_activate_product':
+				$this->ajax_install_activate_product();
+				break;
+			case 'get_mcp_settings':
+				$this->ajax_get_mcp_settings();
+				break;
+			case 'save_mcp_setting':
+				$this->ajax_save_mcp_setting();
 				break;
 			default:
 				wp_send_json_error( array( 'message' => esc_html__( 'Unknown request type.', 'captain-funnel' ) ) );
@@ -1588,6 +1621,187 @@ class CAPF_Admin {
 
 		update_option( 'capf_chat_widget_settings', CAPF_Chat_Widget::sanitize_settings( $incoming ) );
 		wp_send_json_success( array( 'message' => esc_html__( 'Chat widget settings saved successfully.', 'captain-funnel' ) ) );
+	}
+
+	/**
+	 * AJAX handler: check install/active status of sibling plugins.
+	 *
+	 * @return void
+	 */
+	private function ajax_get_products_status() {
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Permission denied.', 'captain-funnel' ) ) );
+		}
+
+		$slugs_raw = isset( $_POST['slugs'] ) ? sanitize_text_field( wp_unslash( $_POST['slugs'] ) ) : '';
+		$slugs     = array_filter( array_map( 'sanitize_key', explode( ',', $slugs_raw ) ) );
+
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		$installed = get_plugins();
+		$statuses  = array();
+
+		foreach ( $slugs as $slug ) {
+			$status      = 'not_installed';
+			$plugin_file = '';
+
+			foreach ( array_keys( $installed ) as $file ) {
+				if ( 0 === strpos( $file, $slug . '/' ) ) {
+					$plugin_file = $file;
+					break;
+				}
+			}
+
+			if ( $plugin_file ) {
+				$status = is_plugin_active( $plugin_file ) ? 'active' : 'installed';
+			}
+
+			$statuses[ $slug ] = $status;
+		}
+
+		wp_send_json_success( $statuses );
+	}
+
+	/**
+	 * AJAX handler: get MCP settings.
+	 *
+	 * @return void
+	 */
+	private function ajax_get_mcp_settings() {
+		$settings = get_option( 'capf_mcp_settings', array() );
+		wp_send_json_success( is_array( $settings ) ? $settings : array() );
+	}
+
+	/**
+	 * AJAX handler: save single MCP setting.
+	 *
+	 * @return void
+	 */
+	private function ajax_save_mcp_setting() {
+		$key   = sanitize_key( wp_unslash( $_POST['key'] ?? '' ) );
+		$value = sanitize_text_field( wp_unslash( $_POST['value'] ?? '' ) );
+
+		$allowed = array(
+			'mcp_enabled',
+			'mcp_ability_list_funnels',
+			'mcp_ability_get_funnel',
+			'mcp_ability_create_funnel',
+			'mcp_ability_update_funnel',
+			'mcp_ability_delete_funnel',
+			'mcp_ability_get_stats',
+			'mcp_ability_list_logs',
+			'mcp_ability_list_broadcasts',
+			'mcp_ability_diagnose',
+		);
+
+		if ( ! $key || ! in_array( $key, $allowed, true ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid setting key.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$settings         = (array) get_option( 'capf_mcp_settings', array() );
+		$settings[ $key ] = $value;
+		update_option( 'capf_mcp_settings', $settings );
+
+		wp_send_json_success( array( 'message' => esc_html__( 'Setting saved.', 'captain-funnel' ) ) );
+	}
+
+	/**
+	 * AJAX handler: install (if needed) and activate a sibling plugin from WordPress.org.
+	 *
+	 * @return void
+	 */
+	private function ajax_install_activate_product() {
+		if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'activate_plugins' ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Permission denied.', 'captain-funnel' ) ) );
+		}
+
+		$slug = isset( $_POST['slug'] ) ? sanitize_key( wp_unslash( $_POST['slug'] ) ) : '';
+
+		$allowed_slugs = array(
+			'captain-advance-filter',
+			'captain-widgets-kit',
+			'captain-social-review',
+			'captain-feed-for-youtube',
+			'captain-live-chat',
+			'captain-media-shield',
+		);
+		if ( ! in_array( $slug, $allowed_slugs, true ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid plugin.', 'captain-funnel' ) ) );
+		}
+
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		// Already installed? Just activate it.
+		$installed   = get_plugins();
+		$plugin_file = '';
+		foreach ( array_keys( $installed ) as $file ) {
+			if ( 0 === strpos( $file, $slug . '/' ) ) {
+				$plugin_file = $file;
+				break;
+			}
+		}
+
+		if ( $plugin_file ) {
+			if ( is_plugin_active( $plugin_file ) ) {
+				wp_send_json_success( array( 'status' => 'active', 'message' => esc_html__( 'Plugin is already active.', 'captain-funnel' ) ) );
+			}
+			$activated = activate_plugin( $plugin_file );
+			if ( is_wp_error( $activated ) ) {
+				wp_send_json_error( array( 'message' => $activated->get_error_message() ) );
+			}
+			wp_send_json_success( array( 'status' => 'active', 'message' => esc_html__( 'Plugin activated successfully.', 'captain-funnel' ) ) );
+		}
+
+		// Not installed yet - fetch from WordPress.org and install.
+		if ( ! function_exists( 'plugins_api' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+		}
+		if ( ! function_exists( 'request_filesystem_credentials' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+		if ( ! class_exists( 'Plugin_Upgrader' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+		}
+
+		$api = plugins_api(
+			'plugin_information',
+			array(
+				'slug'   => $slug,
+				'fields' => array( 'sections' => false ),
+			)
+		);
+
+		if ( is_wp_error( $api ) || empty( $api->download_link ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Could not find plugin on WordPress.org.', 'captain-funnel' ) ) );
+		}
+
+		$skin     = new WP_Ajax_Upgrader_Skin();
+		$upgrader = new Plugin_Upgrader( $skin );
+		$result   = $upgrader->install( $api->download_link );
+
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( array( 'message' => $result->get_error_message() ) );
+		}
+		if ( false === $result ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Installation failed. Check file permissions.', 'captain-funnel' ) ) );
+		}
+
+		$plugin_file = $upgrader->plugin_info();
+		if ( ! $plugin_file ) {
+			wp_send_json_success( array( 'status' => 'installed', 'message' => esc_html__( 'Installed, but could not determine plugin file to activate.', 'captain-funnel' ) ) );
+		}
+
+		$activated = activate_plugin( $plugin_file );
+		if ( is_wp_error( $activated ) ) {
+			wp_send_json_success( array( 'status' => 'installed', 'message' => $activated->get_error_message() ) );
+		}
+
+		wp_send_json_success( array( 'status' => 'active', 'message' => esc_html__( 'Plugin installed and activated successfully.', 'captain-funnel' ) ) );
 	}
 
 	// phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching

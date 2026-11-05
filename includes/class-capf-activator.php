@@ -28,6 +28,9 @@ class CAPF_Activator {
 		self::create_tables();
 		self::maybe_upgrade_tables();
 		self::schedule_cron();
+
+		// Set transient to redirect to Integrations page on activation.
+		set_transient( 'capf_activation_redirect', true, 30 );
 	}
 
 	/**

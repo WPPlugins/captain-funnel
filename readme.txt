@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, automation, notifications, whatsapp cloud api
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,10 +19,6 @@ Captain Funnel is built for store owners, WooCommerce sellers, course creators, 
 <strong>This plugin is a free, open source tool. Every feature described on this page is fully available with no paywalls, upsells, or locked functionality.</strong>
 
 [YouTube Tutorials](https://www.youtube.com/@captaininfokit) | [Facebook Community](https://www.facebook.com/captaininfokit/) | [Free Support](https://wordpress.org/support/plugin/captain-funnel/)
-
-https://www.youtube.com/watch?v=zpi1CsV61rs&t=15s
-
-https://www.youtube.com/watch?v=PKXrctAwJWg&t=25s
 
 <strong>Automated WooCommerce Order Notifications</strong>
 
@@ -291,6 +287,11 @@ The full source code, including build tools, is included in the plugin package u
 
 == Changelog ==
 
+= 1.2.5 (05/11/2026) =
+
+* New : Integrations Default Screen : Integrations is now the primary landing screen upon installation and activation, making it quick and intuitive to connect apps right away.
+* Fix: Minor bug fixes and overall improvements for better stability and performance.
+
 = 1.2.4 (08/10/2026) =
 
 * Fix : Plugin Notices On Captain Funnel Screens : The "WP-Cron is disabled" warning and the "enabled integration plugin is missing" warning were hidden on the plugin's own screens; they are now shown at the top of the page content, clear of the sidebar, and follow the light and dark theme.
@@ -421,6 +422,9 @@ The full source code, including build tools, is included in the plugin package u
 * New: Our Products page to explore other plugins by the author.
 
 == Upgrade Notice ==
+
+= 1.2.5 =
+Sets Integrations as the primary landing screen, moves video tutorials to the Help page, disables the chat widget stepper while paused, and updates Our Products.
 
 = 1.2.4 =
 Shows the plugin's own warnings on its screens again, sends the site name as plain text in WhatsApp messages, and includes broadcast, chat widget, accessibility, and security fixes.

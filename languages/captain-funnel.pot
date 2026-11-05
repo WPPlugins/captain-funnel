@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Captain Funnel 1.2.4\n"
+"Project-Id-Version: Captain Funnel 1.2.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/captain-funnel\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-08T05:11:23+00:00\n"
+"POT-Creation-Date: 2026-11-05T05:38:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: captain-funnel\n"
@@ -18,8 +18,9 @@ msgstr ""
 #: captain-funnel.php
 #: admin/wp-menu/class-capf-menu.php:62
 #: admin/wp-menu/class-capf-menu.php:63
+#: includes/class-capf-abilities.php:85
 #: build/capf-react-app.js:2
-#: build/our-products.js:1
+#: build/our-products.35435ae1.js:1
 msgid "Captain Funnel"
 msgstr ""
 
@@ -43,221 +44,294 @@ msgstr ""
 msgid "https://profiles.wordpress.org/devangvachheta/"
 msgstr ""
 
-#: admin/class-capf-admin.php:106
+#: admin/class-capf-admin.php:127
+#: admin/class-capf-admin.php:1633
+#: admin/class-capf-admin.php:1718
 msgid "Permission denied."
 msgstr ""
 
-#: admin/class-capf-admin.php:231
+#: admin/class-capf-admin.php:264
 msgid "Unknown request type."
 msgstr ""
 
-#: admin/class-capf-admin.php:331
-#: admin/class-capf-admin.php:1585
+#: admin/class-capf-admin.php:364
+#: admin/class-capf-admin.php:1618
 msgid "Invalid settings data."
 msgstr ""
 
-#: admin/class-capf-admin.php:361
+#: admin/class-capf-admin.php:394
 msgid "Settings saved successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:372
+#: admin/class-capf-admin.php:405
 msgid "Please enter an Admin WhatsApp Number in Settings first."
 msgstr ""
 
 #. translators: %s: site name
-#: admin/class-capf-admin.php:379
+#: admin/class-capf-admin.php:412
 #, php-format
 msgid "Hello from %s. Your WhatsApp notifications are working correctly. This is a test message from Captain Funnel."
 msgstr ""
 
-#: admin/class-capf-admin.php:386
+#: admin/class-capf-admin.php:419
 msgid "Test message sent successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:388
+#: admin/class-capf-admin.php:421
 msgid "Failed to send test message."
 msgstr ""
 
-#: admin/class-capf-admin.php:454
+#: admin/class-capf-admin.php:487
 msgid "Invalid template data."
 msgstr ""
 
-#: admin/class-capf-admin.php:468
+#: admin/class-capf-admin.php:501
 msgid "Templates saved successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:500
+#: admin/class-capf-admin.php:533
+#: includes/class-capf-abilities.php:321
 msgid "Funnel name and trigger are required."
 msgstr ""
 
-#: admin/class-capf-admin.php:592
+#: admin/class-capf-admin.php:625
 msgid "Funnel saved successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:609
+#: admin/class-capf-admin.php:642
+#: includes/class-capf-abilities.php:241
+#: includes/class-capf-abilities.php:405
+#: includes/class-capf-abilities.php:488
 msgid "Invalid funnel ID."
 msgstr ""
 
-#: admin/class-capf-admin.php:616
+#: admin/class-capf-admin.php:649
+#: includes/class-capf-abilities.php:499
 msgid "Funnel deleted."
 msgstr ""
 
-#: admin/class-capf-admin.php:654
+#: admin/class-capf-admin.php:687
 msgid "Unknown"
 msgstr ""
 
-#: admin/class-capf-admin.php:690
+#: admin/class-capf-admin.php:723
 msgid "Please enter a valid number of days."
 msgstr ""
 
-#: admin/class-capf-admin.php:699
+#: admin/class-capf-admin.php:732
 msgid "Failed to clear logs. Please try again."
 msgstr ""
 
-#: admin/class-capf-admin.php:705
+#: admin/class-capf-admin.php:738
 msgid "Logs cleared successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:733
-#: admin/class-capf-admin.php:765
+#: admin/class-capf-admin.php:766
+#: admin/class-capf-admin.php:798
 msgid "Invalid data."
 msgstr ""
 
-#: admin/class-capf-admin.php:741
+#: admin/class-capf-admin.php:774
 msgid "Integrations saved."
 msgstr ""
 
-#: admin/class-capf-admin.php:784
+#: admin/class-capf-admin.php:817
 msgid "Integration message settings saved."
 msgstr ""
 
-#: admin/class-capf-admin.php:822
+#: admin/class-capf-admin.php:855
 msgid "Integration slug and trigger key are required."
 msgstr ""
 
-#: admin/class-capf-admin.php:867
-#: admin/class-capf-admin.php:934
+#: admin/class-capf-admin.php:900
+#: admin/class-capf-admin.php:967
 msgid "Template saved."
 msgstr ""
 
-#: admin/class-capf-admin.php:903
+#: admin/class-capf-admin.php:936
 msgid "Integration, trigger, and a template name are required."
 msgstr ""
 
-#: admin/class-capf-admin.php:921
+#: admin/class-capf-admin.php:954
 msgid "A template with this name already exists for this trigger. Choose a different name."
 msgstr ""
 
-#: admin/class-capf-admin.php:948
+#: admin/class-capf-admin.php:981
 msgid "Missing template id."
 msgstr ""
 
-#: admin/class-capf-admin.php:954
+#: admin/class-capf-admin.php:987
 msgid "Template deleted."
 msgstr ""
 
-#: admin/class-capf-admin.php:972
+#: admin/class-capf-admin.php:1005
 msgid "You are not allowed to install plugins."
 msgstr ""
 
-#: admin/class-capf-admin.php:977
+#: admin/class-capf-admin.php:1010
 msgid "File modifications are disabled on this site (DISALLOW_FILE_MODS)."
 msgstr ""
 
-#: admin/class-capf-admin.php:984
+#: admin/class-capf-admin.php:1017
 msgid "Invalid version."
 msgstr ""
 
-#: admin/class-capf-admin.php:1016
+#: admin/class-capf-admin.php:1049
 msgid "Installation failed. Check that WordPress has direct filesystem write access."
 msgstr ""
 
-#: admin/class-capf-admin.php:1023
+#: admin/class-capf-admin.php:1056
 msgid "Version installed, but re-activation failed. Please activate it manually from the Plugins page."
 msgstr ""
 
 #. translators: %s: plugin version number.
-#: admin/class-capf-admin.php:1031
+#: admin/class-capf-admin.php:1064
 #, php-format
 msgid "Version %s installed and activated successfully."
 msgstr ""
 
-#: admin/class-capf-admin.php:1071
-#: admin/class-capf-admin.php:1190
-#: admin/class-capf-admin.php:1311
-#: admin/class-capf-admin.php:1343
-#: admin/class-capf-admin.php:1384
-#: admin/class-capf-admin.php:1429
-#: admin/class-capf-admin.php:1453
+#: admin/class-capf-admin.php:1104
+#: admin/class-capf-admin.php:1223
+#: admin/class-capf-admin.php:1344
+#: admin/class-capf-admin.php:1376
+#: admin/class-capf-admin.php:1417
+#: admin/class-capf-admin.php:1462
+#: admin/class-capf-admin.php:1486
 msgid "Invalid broadcast."
 msgstr ""
 
-#: admin/class-capf-admin.php:1080
-#: admin/class-capf-admin.php:1358
-#: admin/class-capf-admin.php:1405
+#: admin/class-capf-admin.php:1113
+#: admin/class-capf-admin.php:1391
+#: admin/class-capf-admin.php:1438
 #: includes/class-capf-broadcast-runner.php:147
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Broadcast not found."
 msgstr ""
 
-#: admin/class-capf-admin.php:1113
+#: admin/class-capf-admin.php:1146
 msgid "Broadcast name is required."
 msgstr ""
 
-#: admin/class-capf-admin.php:1133
+#: admin/class-capf-admin.php:1166
 msgid "Please enter a valid date and time for the schedule."
 msgstr ""
 
-#: admin/class-capf-admin.php:1212
+#: admin/class-capf-admin.php:1245
 msgid "No numbers to add."
 msgstr ""
 
-#: admin/class-capf-admin.php:1279
+#: admin/class-capf-admin.php:1312
 msgid "Invalid contact."
 msgstr ""
 
-#: admin/class-capf-admin.php:1590
+#: admin/class-capf-admin.php:1623
 msgid "Chat widget settings saved successfully."
 msgstr ""
 
+#: admin/class-capf-admin.php:1700
+msgid "Invalid setting key."
+msgstr ""
+
+#: admin/class-capf-admin.php:1708
+msgid "Setting saved."
+msgstr ""
+
+#: admin/class-capf-admin.php:1732
+msgid "Invalid plugin."
+msgstr ""
+
+#: admin/class-capf-admin.php:1751
+msgid "Plugin is already active."
+msgstr ""
+
+#: admin/class-capf-admin.php:1757
+msgid "Plugin activated successfully."
+msgstr ""
+
+#: admin/class-capf-admin.php:1780
+msgid "Could not find plugin on WordPress.org."
+msgstr ""
+
+#: admin/class-capf-admin.php:1791
+msgid "Installation failed. Check file permissions."
+msgstr ""
+
+#: admin/class-capf-admin.php:1796
+msgid "Installed, but could not determine plugin file to activate."
+msgstr ""
+
+#: admin/class-capf-admin.php:1804
+msgid "Plugin installed and activated successfully."
+msgstr ""
+
+#: admin/class-capf-media-shield-notice.php:117
+msgid "Activate Captain Media Shield"
+msgstr ""
+
+#: admin/class-capf-media-shield-notice.php:120
+msgid "Install & Activate Free"
+msgstr ""
+
+#: admin/class-capf-media-shield-notice.php:138
+msgid "Speed Up Your Website with Next Generation WebP Images & Video Optimization"
+msgstr ""
+
+#: admin/class-capf-media-shield-notice.php:141
+msgid "Automatically convert your uploaded media to next generation WebP & AVIF formats, compress images & videos, and save up to 80% server storage with Captain Media Shield - 100% Free."
+msgstr ""
+
+#: admin/class-capf-media-shield-notice.php:148
+msgid "No thanks"
+msgstr ""
+
+#: admin/class-capf-media-shield-notice.php:152
+msgid "Dismiss this notice"
+msgstr ""
+
+#: admin/class-capf-media-shield-notice.php:152
+msgid "Dismiss"
+msgstr ""
+
 #: admin/wp-menu/class-capf-menu.php:75
+#: admin/wp-menu/class-capf-menu.php:84
 #: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Dashboard"
-msgstr ""
-
-#: admin/wp-menu/class-capf-menu.php:76
-#: admin/wp-menu/class-capf-plugin-links.php:47
-#: build/capf-react-app.js:2
-#: build/integrations.js:1
-msgid "Settings"
-msgstr ""
-
-#: admin/wp-menu/class-capf-menu.php:77
-#: build/capf-react-app.js:2
-#: build/integrations.js:1
 msgid "Integrations"
 msgstr ""
 
-#: admin/wp-menu/class-capf-menu.php:78
-msgid "Templates"
-msgstr ""
-
-#: admin/wp-menu/class-capf-menu.php:79
+#: admin/wp-menu/class-capf-menu.php:76
 #: build/capf-react-app.js:2
-#: build/funnels.js:1
-msgid "Funnels"
+#: build/chat-widget.e2dc81b8.js:1
+msgid "Chat Widget"
 msgstr ""
 
-#: admin/wp-menu/class-capf-menu.php:80
-#: build/broadcasts.js:1
+#: admin/wp-menu/class-capf-menu.php:77
+#: admin/wp-menu/class-capf-plugin-links.php:47
+#: build/capf-react-app.js:2
+msgid "Settings"
+msgstr ""
+
+#: admin/wp-menu/class-capf-menu.php:78
+#: build/broadcasts.a9aca5d0.js:1
 #: build/capf-react-app.js:2
 msgid "Broadcasts"
 msgstr ""
 
+#: admin/wp-menu/class-capf-menu.php:79
+#: build/capf-react-app.js:2
+#: build/funnels.8cc801ef.js:1
+msgid "Funnels"
+msgstr ""
+
+#: admin/wp-menu/class-capf-menu.php:80
+#: build/capf-react-app.js:2
+#: build/mcp.adfff2f0.js:1
+msgid "MCP"
+msgstr ""
+
 #: admin/wp-menu/class-capf-menu.php:81
 #: build/capf-react-app.js:2
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
+#: build/mcp.adfff2f0.js:1
 msgid "Message Logs"
 msgstr ""
 
@@ -265,18 +339,22 @@ msgstr ""
 msgid "Logs"
 msgstr ""
 
-#: admin/wp-menu/class-capf-menu.php:84
-#: build/capf-react-app.js:2
-msgid "Help"
-msgstr ""
-
 #: admin/wp-menu/class-capf-menu.php:85
-msgid "Roll Back"
+msgid "Templates"
 msgstr ""
 
 #: admin/wp-menu/class-capf-menu.php:86
 #: build/capf-react-app.js:2
-#: build/our-products.js:1
+msgid "Help"
+msgstr ""
+
+#: admin/wp-menu/class-capf-menu.php:87
+msgid "Roll Back"
+msgstr ""
+
+#: admin/wp-menu/class-capf-menu.php:88
+#: build/capf-react-app.js:2
+#: build/our-products.35435ae1.js:1
 msgid "Our Products"
 msgstr ""
 
@@ -296,18 +374,137 @@ msgstr ""
 msgid "WP-Cron is disabled on this site (DISABLE_WP_CRON). Captain Funnel sends WhatsApp messages through WP-Cron, so messages stay pending unless a server cron job calls wp-cron.php regularly."
 msgstr ""
 
-#. translators: 1: Plugin label 2: Integration settings link
-#: captain-funnel.php:111
-#, php-format
-msgid "<strong>Captain Funnel</strong>: <strong>%1$s</strong> is enabled in your integrations but the plugin is not installed or activated. <a href=\"%2$s\">Disable it in Integrations</a> or install the plugin."
-msgstr ""
-
-#: captain-funnel.php:163
+#: captain-funnel.php:133
 msgid "See how"
 msgstr ""
 
-#: captain-funnel.php:164
+#: captain-funnel.php:134
 msgid "Got it, dismiss"
+msgstr ""
+
+#: includes/class-capf-abilities.php:86
+msgid "WhatsApp automation sequences, funnels, broadcasts, and message delivery stats."
+msgstr ""
+
+#: includes/class-capf-abilities.php:146
+#: build/mcp.adfff2f0.js:1
+msgid "List WhatsApp Funnels"
+msgstr ""
+
+#: includes/class-capf-abilities.php:147
+msgid "Lists all automated WhatsApp funnels with their IDs, names, trigger events, and active statuses."
+msgstr ""
+
+#: includes/class-capf-abilities.php:210
+msgid "Get WhatsApp Funnel"
+msgstr ""
+
+#: includes/class-capf-abilities.php:211
+msgid "Fetch full details of a specific WhatsApp funnel including all message steps and delay values."
+msgstr ""
+
+#: includes/class-capf-abilities.php:224
+msgid "ID of the funnel to fetch."
+msgstr ""
+
+#: includes/class-capf-abilities.php:254
+msgid "Funnel not found."
+msgstr ""
+
+#: includes/class-capf-abilities.php:276
+msgid "Create WhatsApp Funnel"
+msgstr ""
+
+#: includes/class-capf-abilities.php:277
+msgid "Create a new automated WhatsApp message sequence with triggers and delay steps."
+msgstr ""
+
+#: includes/class-capf-abilities.php:288
+msgid "Name of the funnel."
+msgstr ""
+
+#: includes/class-capf-abilities.php:289
+msgid "Trigger key (e.g. order_completed, cf7_submit)."
+msgstr ""
+
+#: includes/class-capf-abilities.php:293
+msgid "List of message steps with delay_value, delay_unit (minutes/hours/days/weeks), and message_template."
+msgstr ""
+
+#: includes/class-capf-abilities.php:337
+msgid "Database insert failed."
+msgstr ""
+
+#: includes/class-capf-abilities.php:364
+msgid "Funnel created successfully."
+msgstr ""
+
+#: includes/class-capf-abilities.php:374
+msgid "Update WhatsApp Funnel"
+msgstr ""
+
+#: includes/class-capf-abilities.php:375
+msgid "Update an existing automated WhatsApp sequence name, status, trigger event, or message steps."
+msgstr ""
+
+#: includes/class-capf-abilities.php:452
+msgid "Funnel updated successfully."
+msgstr ""
+
+#: includes/class-capf-abilities.php:461
+msgid "Delete WhatsApp Funnel"
+msgstr ""
+
+#: includes/class-capf-abilities.php:462
+msgid "Permanently delete a WhatsApp automation funnel and its steps. Cannot be undone."
+msgstr ""
+
+#: includes/class-capf-abilities.php:473
+msgid "ID of the funnel to delete."
+msgstr ""
+
+#: includes/class-capf-abilities.php:508
+msgid "Get WhatsApp Delivery Stats"
+msgstr ""
+
+#: includes/class-capf-abilities.php:509
+msgid "Get message delivery counts (sent, failed, pending) from Captain Funnel."
+msgstr ""
+
+#: includes/class-capf-abilities.php:539
+msgid "List WhatsApp Message Logs"
+msgstr ""
+
+#: includes/class-capf-abilities.php:540
+msgid "View recent WhatsApp notification message delivery logs, phone numbers, and status history."
+msgstr ""
+
+#: includes/class-capf-abilities.php:587
+msgid "List WhatsApp Broadcasts"
+msgstr ""
+
+#: includes/class-capf-abilities.php:588
+msgid "List bulk WhatsApp campaigns, recipient counts, and delivery progress."
+msgstr ""
+
+#: includes/class-capf-abilities.php:615
+msgid "Diagnose WhatsApp Connection"
+msgstr ""
+
+#: includes/class-capf-abilities.php:616
+msgid "Check WhatsApp Cloud API credentials, phone number ID, access token, and webhook configuration."
+msgstr ""
+
+#: includes/class-capf-abilities.php:643
+msgid "WhatsApp Permanent Access Token is missing. Add it in Settings."
+msgstr ""
+
+#: includes/class-capf-abilities.php:646
+msgid "Phone Number ID is missing. Add it in Settings."
+msgstr ""
+
+#: includes/class-capf-abilities.php:649
+msgid "WhatsApp Business Account ID (WABA ID) is missing."
 msgstr ""
 
 #: includes/class-capf-broadcast-runner.php:201
@@ -322,17 +519,17 @@ msgid "Broadcast \"%1$s\" stopped: %2$s"
 msgstr ""
 
 #: includes/class-capf-chat-widget.php:87
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Chat with us"
 msgstr ""
 
 #: includes/class-capf-chat-widget.php:88
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "We typically reply within a few minutes"
 msgstr ""
 
 #: includes/class-capf-chat-widget.php:89
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Hi! I'd like to know more."
 msgstr ""
 
@@ -341,18 +538,19 @@ msgid "We're offline right now. Leave us a message and we'll reply as soon as we
 msgstr ""
 
 #: includes/class-capf-chat-widget.php:464
-#: build/funnels.js:1
-#: build/logs.js:1
+#: build/funnels.8cc801ef.js:1
+#: build/logs.bc892d8a.js:1
+#: build/mcp.adfff2f0.js:1
 msgid "Close"
 msgstr ""
 
 #: includes/class-capf-chat-widget.php:482
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Online"
 msgstr ""
 
 #: includes/class-capf-chat-widget.php:482
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Offline"
 msgstr ""
 
@@ -366,7 +564,7 @@ msgstr ""
 #: includes/class-capf-chat-widget.php:502
 #: includes/class-capf-chat-widget.php:547
 #: includes/class-capf-chat-widget.php:561
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Chat on WhatsApp"
 msgstr ""
 
@@ -376,11 +574,11 @@ msgstr ""
 msgid "No active \"%1$s\" template found for integration \"%2$s\" / trigger \"%3$s\". Go to Captain Funnel → Integrations to create one."
 msgstr ""
 
-#: includes/class-capf-loader.php:110
+#: includes/class-capf-loader.php:112
 msgid "Phone Number"
 msgstr ""
 
-#: includes/class-capf-loader.php:111
+#: includes/class-capf-loader.php:113
 msgid "e.g. 919876543210 (with country code)"
 msgstr ""
 
@@ -413,24 +611,20 @@ msgid "Captain Funnel WhatsApp messages"
 msgstr ""
 
 #: includes/class-capf-privacy.php:126
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Phone number"
 msgstr ""
 
 #: includes/class-capf-privacy.php:130
-#: build/broadcast-detail.js:1
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/docs.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/docs.d903f987.js:1
 msgid "Message"
 msgstr ""
 
 #: includes/class-capf-privacy.php:134
 #: includes/integrations/class-capf-fluentforms-provider.php:189
-#: build/broadcast-detail.js:1
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/funnels.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Status"
 msgstr ""
 
@@ -440,19 +634,15 @@ msgstr ""
 
 #: includes/class-capf-whatsapp-api.php:312
 #: includes/class-capf-whatsapp-api.php:597
-#: build/broadcast-detail.js:1
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/settings.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/settings.4250648a.js:1
 msgid "Access Token"
 msgstr ""
 
 #: includes/class-capf-whatsapp-api.php:312
 #: includes/class-capf-whatsapp-api.php:597
-#: build/broadcast-detail.js:1
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/settings.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/settings.4250648a.js:1
 msgid "Phone Number ID"
 msgstr ""
 
@@ -588,9 +778,9 @@ msgstr ""
 #: includes/integrations/class-capf-fluentforms-provider.php:181
 #: includes/integrations/class-capf-integration-cf7.php:137
 #: includes/integrations/class-capf-integration-gravity-forms.php:138
-#: build/broadcast-detail.js:1
-#: build/docs.js:1
-#: build/integration-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/docs.d903f987.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Template"
 msgstr ""
 
@@ -620,7 +810,7 @@ msgstr ""
 
 #: includes/integrations/class-capf-fluentforms-provider.php:77
 #: includes/integrations/class-capf-integration-gravity-forms.php:156
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Save Settings"
 msgstr ""
 
@@ -805,7 +995,7 @@ msgstr ""
 #: includes/integrations/class-capf-integration-gravity-forms.php:56
 #: includes/integrations/class-capf-integration-ninja-forms.php:63
 #: includes/integrations/class-capf-integration-wpforms.php:123
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Form title"
 msgstr ""
 
@@ -848,7 +1038,7 @@ msgstr ""
 #: includes/integrations/class-capf-integration-cf7.php:105
 #: includes/integrations/class-capf-integration-gravity-forms.php:94
 #: includes/integrations/class-capf-integration-wpforms.php:84
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "WhatsApp"
 msgstr ""
 
@@ -1045,12 +1235,12 @@ msgid "Form name (set in Elementor form widget)"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-elementor.php:57
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Elementor form widget ID"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-elementor.php:58
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Title of the page containing the form"
 msgstr ""
 
@@ -1093,7 +1283,7 @@ msgstr ""
 #: includes/integrations/class-capf-integration-formidable.php:64
 #: includes/integrations/class-capf-integration-forminator.php:64
 #: includes/integrations/class-capf-integration-gravity-forms.php:58
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Entry ID"
 msgstr ""
 
@@ -1529,7 +1719,7 @@ msgid "New user registered: %1$s (%2$s)"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:54
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Order Pending"
 msgstr ""
 
@@ -1538,7 +1728,7 @@ msgid "Order placed, awaiting payment."
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:59
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Order Processing"
 msgstr ""
 
@@ -1547,7 +1737,7 @@ msgid "Payment received, order processing."
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:64
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Order On Hold"
 msgstr ""
 
@@ -1556,7 +1746,7 @@ msgid "Order on hold, awaiting action."
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:69
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Order Completed"
 msgstr ""
 
@@ -1565,7 +1755,7 @@ msgid "Order fulfilled and complete."
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:74
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Order Cancelled"
 msgstr ""
 
@@ -1574,7 +1764,7 @@ msgid "Order cancelled by admin or customer."
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:79
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Order Refunded"
 msgstr ""
 
@@ -1583,7 +1773,7 @@ msgid "Order fully refunded."
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:84
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Order Failed"
 msgstr ""
 
@@ -1596,17 +1786,17 @@ msgid "Full customer name"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:342
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "WooCommerce order number"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:343
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Formatted order total with currency"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:344
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Current order status label"
 msgstr ""
 
@@ -1615,12 +1805,12 @@ msgid "Customer billing phone"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:346
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Customer email address"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:347
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Applied coupon codes"
 msgstr ""
 
@@ -1633,12 +1823,12 @@ msgid "Delivery date (if set)"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:350
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Formatted billing address"
 msgstr ""
 
 #: includes/integrations/class-capf-integration-woocommerce.php:351
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Your website name"
 msgstr ""
 
@@ -1647,7 +1837,7 @@ msgid "Fires when any WPForms form is submitted. Add a dedicated Phone field (ty
 msgstr ""
 
 #: includes/integrations/class-capf-integration-wpforms.php:125
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Submission entry ID"
 msgstr ""
 
@@ -1663,805 +1853,791 @@ msgstr ""
 msgid "Submitter phone. Requires a Phone-type field in the form."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "WhatsApp Credentials"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Import Contacts"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Send & History"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Today"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "This Week"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "This Month"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "All Time"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Network error loading this broadcast."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 #, js-format
 msgid "Time zone: %s (set in Settings → General). The broadcast is sent at this local time, not in your browser time zone."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Please give this broadcast a name."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Failed to save broadcast."
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/funnels.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Network error. Please try again."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Send this broadcast to all pending contacts now?"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Broadcast Editor"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Back to Broadcasts"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Broadcast setup steps"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "(completed)"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/capf-react-app.js:2
-#: build/chat-widget.js:1
-#: build/dashboard.js:1
-#: build/funnels.js:1
-#: build/integration-detail.js:1
-#: build/settings.js:1
-#: build/templates.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/chat-widget.e2dc81b8.js:1
+#: build/funnels.8cc801ef.js:1
+#: build/integration-detail.dc7c5dcf.js:1
+#: build/settings.4250648a.js:1
+#: build/templates.58fd69ae.js:1
 msgid "Saving…"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 #: build/capf-react-app.js:2
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Back"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Broadcast Name"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "e.g. Black Friday Sale, Monthly Offer"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/settings.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/settings.4250648a.js:1
 msgid "WhatsApp Cloud API Credentials"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Use Global Settings"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Use a Separate WhatsApp App"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Pick \"Use a Separate WhatsApp App\" if this campaign should send from a different WhatsApp Business number/app, with its own Meta billing, kept independent of your main Captain Funnel Settings."
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/settings.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/settings.4250648a.js:1
 msgid "Hide access token"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/settings.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/settings.4250648a.js:1
 msgid "Show access token"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Permanent access token from Meta Business Manager for this app."
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/settings.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/settings.4250648a.js:1
 msgid "Business Account ID"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Network error while testing."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Testing connection…"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/settings.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/settings.4250648a.js:1
 msgid "Testing…"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/settings.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/settings.4250648a.js:1
 msgid "Test Connection"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Next: Template"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/docs.js:1
-#: build/integration-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/docs.d903f987.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Text"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/integration-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Template Name"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/integration-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Exact name from Meta Business Manager."
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/integration-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Template Language"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/integration-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "e.g. en_US, hi, en"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/integration-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "No Variables"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Enable if your template has zero placeholders (e.g. hello_world)."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Text messages only deliver to a customer who has messaged you in the last 24 hours. Most bulk broadcasts should use Template."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "One value per template variable, separated by | (for example {name}|50% for a template with {{1}} {{2}})."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "The exact text message every contact will receive."
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/integration-detail.js:1
-#: build/templates.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/integration-detail.dc7c5dcf.js:1
+#: build/templates.58fd69ae.js:1
 msgid "Click to insert variable:"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Click a chip to insert it at your cursor. Add a space between two chips, e.g. {name} {phone}, so values don't run together."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Contact's saved name"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Contact's phone number"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Hi {name}, flat 50% OFF today only, use code SALE50!"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Next: Import Contacts"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Save this broadcast first, then you can import phone numbers."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Contacts"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Configure recipients for your campaign broadcast"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "WhatsApp API Ready"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Add one contact"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Quick Add Single Contact"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/broadcasts.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "Manual"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Format: Country code + phone number without special characters"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Phone (e.g. 911234567890)"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Contact name"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Name (optional)"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Could not add contact."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Add Contact"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Tip: Format: Country code + phone without special chars"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Bulk import contacts"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Bulk Import: Paste numbers, one per line"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "(CSV or Comma separated list)"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "CountryCode + Number [, Name]"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "One number per line, with country code, no + or spaces. Optionally add"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid ", Name"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "after the number."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "added"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "skipped (invalid or duplicate)"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "No new numbers added: all were invalid or already in the list."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Import failed."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Network error during import."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Importing…"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Import Numbers"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Contacts in this broadcast"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "contacts loaded"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/logs.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/logs.bc892d8a.js:1
 msgid "total"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Ready to queue for dispatch"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Search contacts"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Search contacts…"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Remove all contacts from this broadcast?"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Remove all contacts"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Clear All"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Select all contacts on this page"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/docs.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/docs.d903f987.js:1
 msgid "Phone"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/chat-widget.js:1
-#: build/docs.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/chat-widget.e2dc81b8.js:1
+#: build/docs.d903f987.js:1
 msgid "Name"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Actions"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/chat-widget.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Select"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "(No name provided)"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/logs.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Sent"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Ready"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/funnels.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Remove"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "No contacts match your search."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Showing"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/chat-widget.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "to"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/logs.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/logs.bc892d8a.js:1
 msgid "of"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "contacts"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Contacts pagination"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/logs.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Previous page"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/logs.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Next page"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Next: Send & History"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "When to Send"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Choose whether to dispatch immediately or schedule for a future date and time"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Dispatch Mode"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "When to send"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Manual: I'll click Send"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Automatic: schedule it"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Repeat"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Does not repeat, send once"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Every month, on the 1st"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Every month, on the last day"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Send at"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Time of day"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Last executed:"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/settings.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/settings.4250648a.js:1
 msgid "Completed"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Ran"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Schedule Active"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Next run:"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Save this broadcast first, then you can send it."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Current Execution Status"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Live progress report and queue telemetry"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Completed via"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Scheduled CRON"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Manual Send"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Total Queue"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Sent Successfully"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/logs.js:1
-#: build/settings.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/logs.bc892d8a.js:1
+#: build/settings.4250648a.js:1
 msgid "Failed"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "In Progress"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Delivered"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Send progress"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "All queued contacts are processed via the official WhatsApp Cloud API."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Resend to the contacts that failed?"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Resend to Failed"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Reschedule Campaign"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Resend this broadcast to all contacts again?"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Sending broadcast…"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/settings.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/settings.4250648a.js:1
 msgid "Sending…"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Resend All"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Available in"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Send Now"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Past Execution History for this Broadcast"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Inspect historical dispatch logs and delivery percentages"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Loading run history…"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "No sends recorded yet for this period."
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Broadcast send history"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Date & Timestamp"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Dispatch Type"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Recipients"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Success Rate"
 msgstr ""
 
-#: build/broadcast-detail.js:1
-#: build/logs.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
+#: build/logs.bc892d8a.js:1
 msgid "ID"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Cron Schedule"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "Manual Instant"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "runs for this period"
 msgstr ""
 
-#: build/broadcast-detail.js:1
+#: build/broadcast-detail.4bd1dd89.js:1
 msgid "View all message logs"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "Not set"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid " (repeats: start of month)"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid " (repeats: end of month)"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "Failed to load broadcasts."
 msgstr ""
 
-#: build/broadcasts.js:1
-#: build/funnels.js:1
+#: build/broadcasts.a9aca5d0.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Network error. Please refresh and try again."
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "Send one WhatsApp message to many customers at once: sale announcements, monthly reminders, or any one-off campaign."
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "NAME"
 msgstr ""
 
-#: build/broadcasts.js:1
-#: build/funnels.js:1
-#: build/logs.js:1
+#: build/broadcasts.a9aca5d0.js:1
+#: build/funnels.8cc801ef.js:1
+#: build/logs.bc892d8a.js:1
 msgid "STATUS"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "SCHEDULE"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "PROGRESS"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "CREDENTIALS"
 msgstr ""
 
-#: build/broadcasts.js:1
-#: build/funnels.js:1
+#: build/broadcasts.a9aca5d0.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "ACTIONS"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "Loading broadcasts…"
 msgstr ""
 
-#: build/broadcasts.js:1
-#: build/funnels.js:1
+#: build/broadcasts.a9aca5d0.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Retry"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "New Broadcast"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "No broadcasts yet"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "Create a broadcast to send a bulk WhatsApp message, e.g. a sale announcement to 100-200 customers at once."
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "+ New Broadcast"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "Your WhatsApp broadcast campaigns"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "(untitled)"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "sent"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "failed"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "Custom app"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "Global settings"
 msgstr ""
 
-#: build/broadcasts.js:1
-#: build/docs.js:1
+#: build/broadcasts.a9aca5d0.js:1
+#: build/docs.d903f987.js:1
 msgid "Open"
 msgstr ""
 
-#: build/broadcasts.js:1
+#: build/broadcasts.a9aca5d0.js:1
 msgid "Delete this broadcast and all its contacts? This cannot be undone."
 msgstr ""
 
-#: build/broadcasts.js:1
-#: build/funnels.js:1
+#: build/broadcasts.a9aca5d0.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Delete"
 msgstr ""
 
@@ -2470,285 +2646,82 @@ msgid "Loading…"
 msgstr ""
 
 #: build/capf-react-app.js:2
-msgid "How to Get Your WhatsApp Cloud API Credentials"
+msgid "Failed to load integrations."
 msgstr ""
 
 #: build/capf-react-app.js:2
-msgid "Elementor Form to WhatsApp Automation in 2 Minutes"
+msgid "Network error. Please refresh."
 msgstr ""
 
 #: build/capf-react-app.js:2
-msgid "Contact Form 7 to WhatsApp Automation in 3 Minutes"
+msgid "Manage your app connections and automated triggers. Click ⚙ Settings to configure message templates."
 msgstr ""
 
 #: build/capf-react-app.js:2
-msgid "Gravity Forms to WhatsApp Automation in 2 Minutes"
+msgid "Loading integrations…"
 msgstr ""
 
 #: build/capf-react-app.js:2
-msgid "WPForms to WhatsApp Automation"
+msgid "Search integrations…"
 msgstr ""
 
 #: build/capf-react-app.js:2
-msgid "Fluent Forms to WhatsApp Automation in 3 Minutes"
+msgid "Search integrations"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Connect WhatsApp API"
+msgid "No integrations found"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Create your first template"
+#, js-format
+msgid "Nothing matches \"%s\". Try a different search."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Set up an automation funnel"
+#, js-format
+msgid "%d integrations"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Network error. Please refresh the page."
+msgid "Installed"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/settings.js:1
-msgid "WhatsApp Settings"
+msgid "Plugin not installed"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Configure API credentials and connections."
+msgid "Could not save. Try again."
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Manage Funnels"
+msgid "Message Settings & Templates"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Create and edit automation sequences."
+msgid "Turn the integration on to manage its settings"
 msgstr ""
 
 #: build/capf-react-app.js:2
-msgid "Send a bulk WhatsApp campaign."
+msgid "Install the plugin to manage its settings"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/docs.js:1
-msgid "View Logs"
+msgid "Watch tutorial"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Check detailed message activity history."
+msgid "Tutorial video coming soon"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Send automated WhatsApp messages for every order, form & funnel event."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Loading dashboard…"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Loading"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "WHATSAPP ACTIVE"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Manage"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "WhatsApp Disconnected"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Connect Now"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Quick Connect - WhatsApp Cloud API"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Paste the 3 credentials from your Meta App's API Setup page."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/settings.js:1
-msgid "📖 How to get credentials?"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Saved! You can Test Connection now."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/integration-detail.js:1
-#: build/templates.js:1
-msgid "Failed to save."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/rollback.js:1
-#: build/settings.js:1
-msgid "Network error."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Save"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/funnels.js:1
-#: build/logs.js:1
-msgid "Cancel"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "This saves the same settings used on the WhatsApp Settings page - order status rules, admin notifications, etc. can be fine-tuned there anytime."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Messages Sent"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Failed Messages"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Pending Messages"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Quick Actions"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Recent Messages"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "View All"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "No messages yet"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Automated messages appear here."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Create Funnel"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Most recent WhatsApp messages sent"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Order"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Sent At"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Getting Started"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Complete these steps to start automating your WhatsApp communication."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid " (completed)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid " (not completed)"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-#: build/help.js:1
-msgid "Documentation & Guides"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "Learn how to get the most out of Captain Funnel with our detailed guides and tutorials."
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/dashboard.js:1
-msgid "View Documentation"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "Watch & Learn"
-msgstr ""
-
-#: build/capf-react-app.js:2
-msgid "All Tutorials"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/chat-widget.js:1
-msgid "Chat Widget"
-msgstr ""
-
-#: build/capf-react-app.js:2
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Documentation"
 msgstr ""
 
 #: build/capf-react-app.js:2
-#: build/rollback.js:1
+#: build/rollback.3a7700fa.js:1
 msgid "Rollback"
 msgstr ""
 
@@ -2777,7 +2750,7 @@ msgid "Main navigation"
 msgstr ""
 
 #: build/capf-react-app.js:2
-msgid "Automation"
+msgid "AI & Automation"
 msgstr ""
 
 #: build/capf-react-app.js:2
@@ -2849,6 +2822,7 @@ msgid "Quick Support"
 msgstr ""
 
 #: build/capf-react-app.js:2
+#: build/our-products.35435ae1.js:1
 msgid "Free"
 msgstr ""
 
@@ -2924,2858 +2898,3198 @@ msgstr ""
 msgid "Contact Captain Support"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Monday"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Tuesday"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Wednesday"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Thursday"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Friday"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Saturday"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Sunday"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Classic"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "The original card popup with a solid accent-color header."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Minimal Glass"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Frosted-glass popup with a translucent, blurred background."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Team Card"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Stacked agent avatars and an online indicator in the header."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Message Card"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Large agent photo, a chat-bubble greeting, and a bold Chat on WhatsApp button."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Widget Style"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Appearance"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Welcome Popup"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Visibility"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Widget Settings"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Bubble Outline"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Bubble Filled"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Chat Dots"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Custom"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "URL"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Failed to load chat widget settings."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Network error loading chat widget settings."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "A floating WhatsApp button for your site's front-end. Set it up once, and it applies automatically everywhere the visibility rules allow."
 msgstr ""
 
-#: build/chat-widget.js:1
-#: build/settings.js:1
+#: build/chat-widget.e2dc81b8.js:1
+#: build/settings.4250648a.js:1
 msgid "Saved!"
 msgstr ""
 
-#: build/chat-widget.js:1
-#: build/settings.js:1
+#: build/chat-widget.e2dc81b8.js:1
+#: build/settings.4250648a.js:1
 msgid "Failed."
 msgstr ""
 
-#: build/chat-widget.js:1
-#: build/integration-detail.js:1
+#: build/chat-widget.e2dc81b8.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Save Changes"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Show the floating WhatsApp button on your site"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Turn this off anytime to immediately hide the widget everywhere without losing your configurations, triggers, or customized agent profiles."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Widget State"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Visible to visitors"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Hidden from visitors"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Add at least one agent phone number in the Welcome Popup step before the button will appear."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Chat widget setup steps"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
+msgid "Widget is currently paused. Enable the widget to edit settings."
+msgstr ""
+
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Widget is currently paused"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "The WhatsApp button is hidden on your website. Turn the switch above back on to re-enable editing and make the widget live."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Enable Widget"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Choose a popup style"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "This controls the look of the greeting popup. You can still customize colors, icon and layout in the next step."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "✓ Selected"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Accent Color"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "↺ Reset Default"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Icon Color"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Launcher Icon"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Custom Icon URL"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Layout"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Position"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Bottom Left"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Bottom Right"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Size"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Small"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Medium"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Large"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Shape"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Circle"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Rounded Square"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Animation"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "None"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Pulse"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Bounce"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Horizontal Offset (px)"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Vertical Offset (px)"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Greeting Message"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Define what message starts the interaction automatically."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Pre-filled WhatsApp message"
 msgstr ""
 
-#: build/chat-widget.js:1
-#: build/integration-detail.js:1
-#: build/templates.js:1
+#: build/chat-widget.e2dc81b8.js:1
+#: build/integration-detail.dc7c5dcf.js:1
+#: build/templates.58fd69ae.js:1
 msgid "characters"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "This text appears already typed in WhatsApp when a visitor taps the button, so they just need to hit send."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Insert variables:"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Popup Card"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Show a popup card instead of chatting directly"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "When off (and only one agent is set up), the button opens WhatsApp straight away."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Popup Style"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Colored Header"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Plain Header"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Popup Title"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Popup Subtitle"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Show the popup"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Only when the button is clicked"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Automatically, after a delay"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Delay (seconds)"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Shown once per browser session so returning visitors aren’t interrupted on every page."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Agents"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Add one or more WhatsApp numbers. With a single agent, the button opens the chat directly. With more than one, visitors pick who to talk to."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Agent Name"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Department"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Support Team"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "WhatsApp Number"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Department (optional)"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Sales"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Photo URL (optional)"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Paste an image URL to replace the letter avatar with a photo."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Remove Agent"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "+ Add Agent"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Business Hours"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Only show the button during business hours"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Outside these hours, the widget can hide completely or show an \"we’re offline\" message instead."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Timezone"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Uses a standard timezone name, e.g. Asia/Kolkata or America/New_York."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "When offline"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Hide the button completely"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Show it with an offline message"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Offline Message"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Where the Button Appears"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Pages"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Show on every page"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Show only on selected pages"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Show everywhere except selected pages"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Select Pages"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "No pages found."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Show on mobile?"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Yes - desktop & mobile"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "No - desktop only"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Mobile only"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Visitors"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Everyone"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Logged-in users only"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Logged-out visitors only"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Analytics"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Total Clicks"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Send a Google Analytics event on click"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Fires a \"capf_chat_widget_click\" event via your site’s existing gtag.js, if present. No extra tracking code is added."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Advanced"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Custom CSS Class"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Added to the widget wrapper so your theme can target it in its own stylesheet."
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "← Back"
 msgstr ""
 
-#: build/chat-widget.js:1
-#: build/docs.js:1
+#: build/chat-widget.e2dc81b8.js:1
+#: build/docs.d903f987.js:1
 msgid "Next"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Live Preview"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Interactive"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Disabled"
 msgstr ""
 
-#: build/chat-widget.js:1
+#: build/chat-widget.e2dc81b8.js:1
 msgid "Rough visual preview. Save and view your live site for the exact result."
 msgstr ""
 
-#: build/dashboard.js:1
-msgid "Quick Connect — WhatsApp Cloud API"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "This saves the same settings used on the WhatsApp Settings page — order status rules, admin notifications, etc. can be fine-tuned there anytime."
-msgstr ""
-
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "WhatsApp Cloud API"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "WhatsApp Cloud API - Setup Guide"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Complete step-by-step guide to create your Meta App, get API credentials, and connect the plugin."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Overview"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Captain Funnel uses the official WhatsApp Cloud API by Meta to send messages. You need three credentials from Meta to connect the plugin."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "How to Get Your WhatsApp Cloud API Credentials - video walkthrough"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Authenticates your API calls - created via System User"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "ID of your WhatsApp business phone number"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Your WhatsApp Business Account (WABA) ID"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Meta offers 1,000 free service conversations per month. After that, pricing is per conversation by country ($0.005-$0.09). See the Pricing link in the sidebar."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Prerequisites"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Before you begin, make sure you have:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "A Facebook account (personal account is fine)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "A Meta Business Account (free - business.facebook.com)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "A phone number NOT already registered on WhatsApp personal or business app"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Business details ready - name, address, website (for verification later)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "The phone number used for WhatsApp Business API must NOT be active on any WhatsApp app. Adding it here will deregister it from the app permanently. Use a dedicated business SIM or virtual number."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Step 1: Create a Meta Business Account"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Go to Meta Business Suite"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "and log in with your Facebook account."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Create a Business Account"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "If you don't have a Business Account, click \"Create Account\". Enter your business name, your name, and business email."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Note your Business Account ID"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Go to Business Settings → Business Info. Your Business Account ID is shown there. Keep it handy."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Step 2: Create a Meta Developer App"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Open Meta Developers Portal"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Go to"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "and log in."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Create a New App"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Click \"My Apps\" → \"Create App\". Select:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Use case:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid " Other"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "App type:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid " Business"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "App name:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid " e.g. \"My Store WhatsApp\""
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Connect to Business Account"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Select the Meta Business Account from Step 1. Click \"Create App\"."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Step 3: Add WhatsApp to Your App"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Add WhatsApp Product"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "On the App Dashboard, scroll to find the \"WhatsApp\" product card. Click \"Set up\"."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Connect a WhatsApp Business Account"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Select \"Create new WhatsApp Business Account\" or connect an existing one. Meta will create a WABA automatically."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "WABA (WhatsApp Business Account) is specifically for WhatsApp messaging - it is different from your Meta Business Account."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "WhatsApp Quickstart"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "You'll land on the WhatsApp Quickstart page with a free Meta test number. Use this to test the connection initially."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Step 4: Get Your Credentials"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "On the WhatsApp API Setup page (App Dashboard → WhatsApp → API Setup), find:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Testing only - expires in 24 hours. Create permanent token in Step 6."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Select your phone number in \"From\" section → the numeric ID appears below the dropdown"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Listed on the same API Setup page"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Phone Number ID and WABA ID are numeric only (no letters). Access Token starts with \"EAA\". Copy them carefully."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Step 5: Add Your Business Phone Number"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "The default Meta test number can only message 5 pre-approved contacts. Add your own business number to message real customers."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Go to WhatsApp → Phone Numbers → Add Phone Number"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Display name:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid " Your business name (needs Meta approval)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Category:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid " e.g. Retail, E-commerce"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Description:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid " Brief business description"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Verify Your Phone Number"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Enter the phone number → receive OTP via SMS or voice → enter OTP to verify."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "This number will be DEREGISTERED from WhatsApp app after adding here. Use a dedicated business number."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Copy the New Phone Number ID"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Go to WhatsApp → API Setup → select your new number from \"From\" dropdown → copy the Phone Number ID shown below."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Step 6: Create a Permanent Access Token"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "The temporary token from the Quickstart page expires every 24 hours. You must create a permanent token for the plugin to keep working."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Permanent tokens are created in Meta Business Suite via a System User - NOT from the App Dashboard. This is where most people get confused."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Token Creation Flow"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Go to Meta Business Suite → Settings"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "URL:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Create a System User"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Click \"Add\" to create a new System User:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "System User Name"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "e.g. \"WhatsApp Bot\" or \"WA Automation\""
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Role"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Admin (required)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Click \"Create System User\"."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Assign Your WhatsApp App to the System User"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Click \"Add Assets\" button on the System User page:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "If you don't see your app in the list, make sure you connected it to your Business Account when creating it in Step 2."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Generate the Permanent Token"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Click \"Generate New Token\" on the System User row. A dialog will open:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Token Configuration"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Select App"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Choose your WhatsApp app from the dropdown"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Token Expiration"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Select \"Never\""
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid " - If you choose any other option, the token will expire and your plugin will stop sending messages."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Permissions"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Enable all three of these:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Send & receive WhatsApp messages"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Manage WhatsApp business settings"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Access business account info"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Click \"Generate Token\"."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Copy Your Token - Shown Only Once!"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Your token will look like this:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Copy the entire token immediately"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Store it in a password manager (1Password, Bitwarden, etc.) or secure notes"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "If you close this dialog without copying, you must generate a NEW token"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "This token is shown ONLY ONCE. Meta will never show it again. If lost, you must generate a new one from the System User page."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Step 7: Enter Credentials in the Plugin"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Go to Captain Funnel → Settings"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "In your WordPress admin, go to Captain Funnel → Settings in the left sidebar."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Fill in the Three Fields"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Paste your permanent token (EAA...)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Paste the numeric Phone Number ID"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Paste your WABA ID"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Click \"Save Settings\""
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Click the green \"Save Settings\" button. Your credentials are now stored securely in your WordPress database."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Step 8: Test the Connection"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Click \"Test Connection\" on the Settings page"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "The plugin calls the Meta API with your credentials and verifies them in real time."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Connection successful!"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Your credentials are correct. The plugin is ready to send WhatsApp messages."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Connection failed"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Check that your Access Token is the permanent one (not the 24h token), and the Phone Number ID matches the token's assigned number."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Going Live (Production)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "In Development mode you can only message 5 manually added test contacts. To send to any real customer number:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Complete Business Verification"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Meta Business Suite → Security Center → Start Verification. Upload business documents."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Get Display Name Approved"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Your WhatsApp business display name needs Meta review - usually 1-3 business days."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Submit App for Review"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "App Dashboard → App Review → Request \"whatsapp_business_messaging\" permission. Describe your use case."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Switch to Live Mode"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "After approval, toggle your app from Development to Live in the App Dashboard top bar."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "In Development mode you can add up to 5 test recipient numbers for free - useful for testing before going live."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Troubleshooting"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Test Connection says \"Connection failed\""
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Use the permanent token (not the 24-hour temporary token from Quickstart)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Verify the Phone Number ID matches the number selected in API Setup"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Ensure the System User has whatsapp_business_messaging permission"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Check the app is not suspended in App Dashboard"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Messages are not being received"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "In Development mode, add recipient in Meta Developers → WhatsApp → API Setup → \"To\" section"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Phone must be E.164 format - country code + number, no +, no spaces (e.g. 919876543210)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Check the Logs page in the plugin for the API response and exact error"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Token expired / stopped working"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "You used the temporary token - create a permanent one via System User (Step 6)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "When generating token, set expiry to \"Never\" - other options cause expiry"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Error: \"Recipient phone number not in allowed list\""
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "App is in Development mode - add test recipients in API Setup, or complete business verification and go Live"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Order notifications not firing"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Settings → Order Status Notifications → enable the relevant statuses"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Integrations page → WooCommerce must be enabled"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Customer order must have a billing phone number"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Check Logs page - if status is \"failed\", the response shows the exact error"
 msgstr ""
 
-#: build/docs.js:1
-#: build/help.js:1
+#: build/docs.d903f987.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Frequently Asked Questions"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Is WhatsApp Cloud API free?"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Meta offers 1,000 free service conversations per month. After that, pricing is per conversation by country - typically $0.005-$0.09. Marketing messages cost more than utility messages."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Can I use my personal WhatsApp number?"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "No. Adding a number to WhatsApp Business API deregisters it from the WhatsApp app permanently. Use a dedicated business SIM or virtual number (Twilio, etc.)."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Do I need WhatsApp message templates?"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Only for marketing messages outside a 24-hour customer window. WooCommerce order notifications are utility messages and can be sent as free-form text without pre-approved templates."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "What phone number format is needed?"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "E.164 format - country code + number, digits only, no +, no spaces. Example: 919876543210 for India (+91 98765 43210). The plugin strips non-numeric characters automatically."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Why is my display name \"Pending\"?"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "WhatsApp display names require Meta review (1-3 business days). Messages still send during this time - the phone number shows instead of the business name until approved."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Can one Meta App serve multiple stores?"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Yes - add multiple phone numbers to one WABA. Each store uses a different Phone Number ID but can share the same Access Token and WABA ID."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Official Links"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Video Tutorial"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Integrations Overview"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "What Is the Integrations Page"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "How enabling an integration works, and how to use the Integration Editor."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Each card on the Integrations page represents a plugin or event source - WooCommerce, Elementor Forms, Contact Form 7, WPForms, LearnDash, and more. Turn a card ON to start listening for that plugin's native event (e.g. \"form submitted\", \"order placed\") and automatically send a WhatsApp message."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Click the ⚙ gear icon on an enabled card to open its Integration Editor, where you configure exactly what message gets sent and when."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Template vs Text Mode"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "The toggle at the top of the Integration Editor picks how the message is sent:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Sends a pre-approved WhatsApp Template from Meta Business Manager. Not limited to a 24-hour window - recommended for reliability."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Sends a plain free-form message. Only delivers if the customer messaged your number in the last 24 hours (Meta's session-window rule)."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "In Template mode you also fill in:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Template Name - must exactly match the approved template name in Meta Business Manager (e.g. hello_world)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Template Language - e.g. en_US, hi, en"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "No Variables toggle - turn ON only if the approved template has zero {{1}} {{2}}... placeholders"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Text mode does not support variables at all - switch to Template mode if you need dynamic data like the customer's name."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Triggers & Message Templates"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "The left sidebar lists every trigger (event) this integration can fire on. Select one, write the message body on the right, and use the variable chips above the textarea to insert dynamic data at your cursor. \"Save Changes\" saves the Template/Text settings and the message body for the currently selected trigger together - switch triggers and save again for each one you use."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Related"
 msgstr ""
 
-#: build/docs.js:1
-#: build/templates.js:1
+#: build/docs.d903f987.js:1
+#: build/templates.58fd69ae.js:1
 msgid "Go to Integrations"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
+msgid "View Logs"
+msgstr ""
+
+#: build/docs.d903f987.js:1
 msgid "Forms Integrations"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Forms Integrations - Elementor, CF7, WPForms & More"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Field detection rules and the #1 mistake that stops visitor messages: missing country code on phone numbers."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Elementor Forms"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Elementor Forms - video walkthrough"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Elementor connects per-form, not site-wide. Open the form you want connected in the Elementor editor, go to Content → Actions After Submit → Add Action, and choose \"WhatsApp (Captain Funnel)\". Only forms with this action added will send WhatsApp messages - every other form on the site is left alone."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Once added, the \"Form Submitted\" trigger fires for that form. The plugin auto-detects each field by TYPE first, then by Field ID / Label as a fallback:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Field type \"Tel\" (preferred), else ID/Label: phone, whatsapp, mobile, tel, phone_number"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "ID/Label: name, full_name, your_name, fname"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Email"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Field type \"Email\", else ID/Label: email"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Field type \"Textarea\", else ID/Label: message, comments"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "If no phone number is detected on a submission, only the site admin is notified - the visitor does not receive a WhatsApp message."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Gravity Forms"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Gravity Forms - video walkthrough"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Gravity Forms has no per-field \"Add Action\" step like Elementor - instead, the WhatsApp option lives on each form's own Settings page. Setup has two parts:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "1. Create a template (Captain Funnel → Integrations → Gravity Forms)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Open the Integration Editor for Gravity Forms, select the \"Form Submitted\" trigger, and write your message. If you use more than one named template (e.g. \"Welcome\", \"Follow-up\"), each form picks which one to use in step 2."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "2. Turn it on for a specific form (Gravity Forms → your form → Settings → WhatsApp)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Open the form in Gravity Forms, click Settings, then the WhatsApp tab. Tick \"Enabled for this form\" and choose which template it should send."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Field detection works the same \"by TYPE\" rule as Elementor:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Must be a Phone-type field (Standard or International format) - a plain Single Line Text field will not be detected"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "A Name-type field - uses its First + Last inputs"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "An Email-type field"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Both Phone field formats work automatically - Standard, and International (the one with a country flag dropdown). The country code is captured correctly either way, no extra setup needed."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Available variables"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Gravity Forms form ID"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Gravity Forms entry ID"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Detected Name field value"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Detected Email field value"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Detected Phone field value"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "WPForms"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "WPForms - video walkthrough"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Same two-part pattern as Gravity Forms - WPForms also has no per-field \"Add Action\" step, so the WhatsApp option lives on the form's own Settings panel instead."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "1. Create a template (Captain Funnel → Integrations → WPForms)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Open the Integration Editor for WPForms, select the \"Form Submitted\" trigger, and write your message. If you use more than one named template (e.g. \"Welcome\", \"Follow-up\"), each form picks which one to use in step 2."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "2. Turn it on for a specific form (WPForms builder → Settings → WhatsApp)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Open the form in the WPForms builder, click Settings in the left panel, then the WhatsApp tab. Tick \"Send WhatsApp notification\" and choose which template it should send."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Field detection:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Must be a Phone-type field"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Field name/slug: name, first-name, or full-name"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Field name/slug: email"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "WPForms form ID"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Fluent Forms"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Fluent Forms - video walkthrough"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Fluent Forms has its own native \"Integration Feed\" system - the same mechanism its Mailchimp and CRM add-ons use. Connect per form from inside that form's own builder, no separate Captain Funnel settings tab needed."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "1. Create a template (Captain Funnel → Integrations → Fluent Forms)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Open the Integration Editor for Fluent Forms, select the \"Form Submitted\" trigger, and write your message."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "2. Add the feed to a specific form (Fluent Forms builder → Settings → Integrations)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Open the form, go to Settings → Integrations, click Add New Integration, and choose \"WhatsApp (Captain Funnel)\". Give the feed a name, pick which template it should send, and make sure Status is enabled."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Set the field's Name/Slug to phone, phone_number, or mobile"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Field slug \"name\", or a Name-type field (uses its first_name)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Field slug \"email\""
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Fluent Forms form ID"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Contact Form 7"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Contact Form 7 - video walkthrough"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Same two-part pattern as Gravity Forms and WPForms. Works with the free version of the plugin, no Pro add-on required."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "1. Create a template (Captain Funnel → Integrations → Contact Form 7)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Open the Integration Editor for Contact Form 7, select the \"Form Submitted (Mail Sent)\" trigger, and write your message. This trigger fires whenever CF7 successfully sends its mail after a submission."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "2. Turn it on for a specific form (Contact Form 7's own editor → WhatsApp tab)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Open the form in Contact Form 7's own editor - a new \"WhatsApp\" tab appears next to Form, Mail, Messages, and Additional Settings. Tick \"Send WhatsApp notification\" and choose which template it should send. The same template also covers the Mail Failed case, so there's nothing extra to set up there."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Field detection (by field name, not type):"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Name the field: your-phone, phone, tel, mobile, whatsapp, or phone-number (e.g. [tel* your-phone])"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "If the field name doesn't match, Captain Funnel can't find the number - only the site admin is notified, the visitor does not receive a WhatsApp message."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "⚠ Country Code Requirement"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "WhatsApp Cloud API requires the full international number - country code first, no leading 0, no +, no spaces. The plugin only strips non-numeric characters from whatever the visitor typed; it does NOT add a country code for you."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Correct"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "91 = India country code + 10-digit number"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Wrong"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "No country code - message will not deliver"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Leading 0 - message will not deliver"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "This applies to every country, not just India - always the country calling code + local number, digits only."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "How to make sure it's captured correctly:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Best: set the phone field's type to \"Tel\" - most form builders show visitors a country picker and prefix the code automatically."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Otherwise: add placeholder text on the phone field, e.g. \"Enter number with country code, e.g. +91 98765 43210\", so visitors type it themselves."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Always test with your own number first, then check the Logs page for the exact digits the plugin received."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Variables Reference (Elementor Forms)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Form name set in the Elementor form widget"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Detected Message / textarea field value"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Add a space between two variables, e.g. {sender_name} {sender_phone}, so values don't run together in the message."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Visitor never gets a WhatsApp message"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Check the phone field type is \"Tel\", or its Field ID/Label matches one of the accepted names"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Confirm the number visitors submit includes the country code (see the Country Code section above)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Open the Logs page and check the exact number and API response for that submission"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Only the admin gets notified, not the visitor"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "This means no phone number was detected on that submission - recheck the field type/name."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Message sends but variables show literally as {sender_name}"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "You are in Template mode with \"No Variables\" turned ON but your template body still has placeholders - turn the toggle off, or switch to Text mode"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "For Template mode, variables must be pre-approved in Meta Business Manager, not typed freely"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "WooCommerce Integration"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Order status triggers, where the phone number comes from, and variables you can use."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Order Status Triggers"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Enable WooCommerce on the Integrations page, then open its Integration Editor. Each order status is its own trigger with its own message:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Order placed, awaiting payment"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Payment received, order processing"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Order on hold, awaiting action"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Order fulfilled and complete"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Order cancelled by admin or customer"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Order fully refunded"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Payment failed or declined"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Works with classic checkout, block/Store API checkout, and HPOS (High-Performance Order Storage) - no extra setup needed."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "⚠ Where the Phone Number Comes From"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "The message is sent to the customer's WooCommerce billing phone field - whatever they typed at checkout, with non-numeric characters stripped. Same rule as every other integration: the plugin does NOT add a country code for you."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "If your checkout's phone field does not force a country code, many customers will type only the local number (e.g. 9876543210 for India) and the WhatsApp message will not deliver."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Recommended checkout field setup:"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Use a phone field/plugin that shows a country-code dropdown at checkout"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Or add a note near the phone field: \"Include country code, e.g. +91 98765 43210\""
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "If all your customers are from one country, enforce the format at checkout via a checkout-field validation plugin"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Test a real order with your own number first, then check the Logs page for the exact digits the plugin received."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Variables Reference"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Full customer name (billing first + last)"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Customer billing phone, as entered"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Shipment tracking number, if set by a shipping plugin"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Delivery date, if set by a delivery-date plugin"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Order notifications not firing at all"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Integrations page - WooCommerce card must be enabled"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Open the Integration Editor and confirm the relevant order status trigger has a saved message"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Customer doesn't get the message but logs show it sent"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Billing phone is missing the country code - see the section above"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Check the Logs page for the exact number and the API's error response"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "{tracking_number} or {delivery_date} is always empty"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "These read from post meta set by a separate shipping/delivery-date plugin - if you don't use one, these variables stay blank."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
+msgid "AI Assistants & MCP"
+msgstr ""
+
+#: build/docs.d903f987.js:1
+#: build/mcp.adfff2f0.js:1
+msgid "Connecting AI Assistants (MCP)"
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Let Claude, Cursor, or ChatGPT manage WhatsApp funnels and stats via Model Context Protocol."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "How It Works"
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Requirements"
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Bridge Plugins (Easy MCP AI)"
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Available Abilities & Security"
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Connecting Claude & Cursor"
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Captain Funnel allows AI assistants like Claude Desktop, Cursor, or ChatGPT to interact with your WhatsApp funnels and analytics through natural language, using the Model Context Protocol (MCP) and the native WordPress Abilities API."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Captain Funnel does not run its own separate server or require custom daemon processes. Instead, it registers its capabilities as standard WordPress Abilities. A general-purpose bridge plugin translates these abilities into the standard MCP protocol so your AI client can discover and execute them securely."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "This entire feature is 100% optional. If you never connect an AI assistant, it consumes zero extra resources and does not affect your WhatsApp messaging in any way."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "The Abilities API is built into WordPress core starting in version 6.9."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "A bridge plugin such as Easy MCP AI connects external AI clients to your site's abilities."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Every ability strictly enforces manage_options permissions. AI assistants can never perform actions without admin authentication."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Which Bridge Plugin to Use?"
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Any bridge plugin supporting the WordPress Abilities API will automatically detect Captain Funnel. Two common choices:"
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Available directly in the WordPress.org plugin directory. Features one-click OAuth authorization and simple setup."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "The official open-source adapter created by the WordPress core team, available on GitHub Releases."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "You have granular control over what AI assistants are allowed to do on your site from the MCP page:"
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Read-Only Abilities"
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Enabled by default once master switch is on: List WhatsApp Funnels, Get Funnel Details, Message Delivery Stats, Delivery Logs, List Broadcasts, and Diagnose Connection."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Write Abilities"
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Disabled by default: Create Funnel and Update Funnel. Enable these only if you want AI to generate or tweak sequences."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Destructive Abilities"
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Disabled by default: Delete Funnel. Requires explicit toggle on the MCP page."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "The master toggle \"Enable AI Abilities\" overrides everything. Turning it off completely cuts off all AI assistant access instantly."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "How to Connect Claude Desktop & Cursor"
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Go to Plugins → Add New in WordPress admin, search for \"Easy MCP AI\", and activate it."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "In Captain Funnel → MCP, switch on \"Enable AI Abilities\" and verify the abilities you want active."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Open Easy MCP AI → Dashboard, copy your site's MCP Server URL."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "In Claude Desktop or Cursor MCP settings, add your WordPress site endpoint. Log in with your admin account to grant access."
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Open MCP Settings"
+msgstr ""
+
+#: build/docs.d903f987.js:1
+msgid "Manage Funnels"
+msgstr ""
+
+#: build/docs.d903f987.js:1
+#: build/settings.4250648a.js:1
+msgid "WhatsApp Settings"
+msgstr ""
+
+#: build/docs.d903f987.js:1
 msgid "Everything you need to set up and use Captain Funnel."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "All Guides"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Download this category as a .txt file - share with ChatGPT or Claude for help"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Downloaded!"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Download This Guide"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "File downloaded."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Confused about any step? Download the current category and share the .txt file with "
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "or"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid " - they can walk you through it in your language."
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Other Guides"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Other guides"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Previous"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Copy a direct link to this step"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Link copied"
 msgstr ""
 
-#: build/docs.js:1
+#: build/docs.d903f987.js:1
 msgid "Copy link to this step"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Edit Funnel"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "New Funnel"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Funnel Name"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "e.g. Post-Purchase Follow-up"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
+#: build/our-products.35435ae1.js:1
 msgid "Active"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Inactive"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Trigger Event"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Select a trigger"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "WooCommerce not showing? Enable it in Integrations first."
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Message Steps"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Add one or more messages. Each step fires after the delay."
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Step"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Send after"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Delay unit"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Minutes"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Hours"
 msgstr ""
 
-#: build/funnels.js:1
-#: build/logs.js:1
+#: build/funnels.8cc801ef.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Days"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Weeks"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "message"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Write your WhatsApp message… Use {customer_name}, {order_total}, {site_name} etc."
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Add Another Step"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
+#: build/logs.bc892d8a.js:1
+msgid "Cancel"
+msgstr ""
+
+#: build/funnels.8cc801ef.js:1
 msgid "Save Funnel"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Failed to load funnels."
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Auto-send WhatsApp messages after order events. Each funnel uses the message from the Templates page."
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "FUNNEL NAME"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "TRIGGER"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "CREATED"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Loading funnels…"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Add New Funnel"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "No funnels yet"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Create a funnel to auto-send WhatsApp messages when an order status changes. The message from Templates page will be sent."
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "+ Add New Funnel"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Your WhatsApp funnels"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Click to edit"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Edit"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Are you sure you want to delete this funnel?"
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Failed to save funnel."
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Please select a trigger event."
 msgstr ""
 
-#: build/funnels.js:1
+#: build/funnels.8cc801ef.js:1
 msgid "Funnel name is required."
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
+msgid "How to Get Your WhatsApp Cloud API Credentials"
+msgstr ""
+
+#: build/help.e6ef0c72.js:1
+msgid "Elementor Form to WhatsApp Automation in 2 Minutes"
+msgstr ""
+
+#: build/help.e6ef0c72.js:1
+msgid "Contact Form 7 to WhatsApp Automation in 3 Minutes"
+msgstr ""
+
+#: build/help.e6ef0c72.js:1
+msgid "Gravity Forms to WhatsApp Automation in 2 Minutes"
+msgstr ""
+
+#: build/help.e6ef0c72.js:1
+msgid "WPForms to WhatsApp Automation"
+msgstr ""
+
+#: build/help.e6ef0c72.js:1
+msgid "Fluent Forms to WhatsApp Automation in 3 Minutes"
+msgstr ""
+
+#: build/help.e6ef0c72.js:1
 msgid "All Questions"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Setup & Connection"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Integrations & Templates"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Funnels & Broadcasts"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Logs & Troubleshooting"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "How do I connect my WhatsApp Cloud API account?"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Go to Settings and enter your Access Token, Phone Number ID, and Business Account ID from Meta Business Manager. Click \"Test Connection\" to confirm they work, then Save Settings."
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Where do I get my WhatsApp Cloud API credentials?"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Visit the Documentation page in the sidebar for a step-by-step guide to creating an app in Meta Business Manager and generating a permanent access token."
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "How do triggers and templates work?"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Enable an integration (WooCommerce, a form plugin, an LMS, etc.) on the Integrations page, then set a message template for each trigger from that integration’s own Settings screen. Placeholders like the customer name or order total are filled in automatically when a message sends."
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Why is an integration showing a \"plugin not installed\" notice?"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "That integration is enabled in Integrations but its parent plugin (WooCommerce, Contact Form 7, etc.) isn’t active on this site. Either install/activate that plugin or disable the integration."
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "What are Funnels for?"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "A funnel sends a sequence of follow-up WhatsApp messages after a trigger fires — for example a reminder a day after checkout, then a discount code two days later. Build the steps on the Funnels page."
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "A message shows as \"Failed\" in Logs — what do I check?"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Open Message Logs and click the row to see the API response — it usually shows the exact reason from the WhatsApp Cloud API (an expired token, an unverified recipient number, or a template outside the 24-hour session window are the most common causes)."
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Help & Support"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Find answers to common questions and get started quickly."
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Official Support & Documentation"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Dedicated resources for setup, bug reports, and user guides"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Official Forum"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "WordPress Support Forum"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Post questions, report bugs, or get technical support directly from our plugin developers."
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Ask on WordPress.org"
 msgstr ""
 
-#: build/help.js:1
-#: build/our-products.js:1
+#: build/help.e6ef0c72.js:1
 msgid "opens in a new tab"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Rate & Review Us"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Loving Captain Funnel? Support future development by leaving a 5-star review on WordPress.org!"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Leave a 5-Star Review"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "User Manual"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
+msgid "Documentation & Guides"
+msgstr ""
+
+#: build/help.e6ef0c72.js:1
 msgid "Explore comprehensive guides for WhatsApp setup, triggers, templates, and funnels."
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Browse Documentation"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
+msgid "Watch & Learn"
+msgstr ""
+
+#: build/help.e6ef0c72.js:1
+msgid "Step-by-step video tutorials to help you configure Captain Funnel and WhatsApp automations"
+msgstr ""
+
+#: build/help.e6ef0c72.js:1
+msgid "All Tutorials"
+msgstr ""
+
+#: build/help.e6ef0c72.js:1
 msgid "Community & Social Channels"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Join fellow store owners, watch video tutorials, and follow developer updates"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "DISCORD COMMUNITY"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Chat with Developers"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Join our Discord server to discuss features, get live help, and share feedback with creators."
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Join Discord"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "YouTube Video Tutorials"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Watch step-by-step visual setup tutorials, feature tours, and WhatsApp automation walkthroughs."
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Watch on YouTube"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Follow Developer on X"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Get immediate updates on upcoming releases, development roadmaps, and tips."
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Follow on X"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "CAPTAIN INFOKIT"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Facebook Page"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Follow Captain InfoKit on Facebook for announcements, news, and community discussions."
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Visit Facebook Page"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "Quick answers to common questions about setup and WhatsApp automation"
 msgstr ""
 
-#: build/help.js:1
+#: build/help.e6ef0c72.js:1
 msgid "FAQ categories"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Could not load the webhook details."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Webhook API"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Send a POST request to this address to trigger the Webhook Trigger template. Include the API key in the request header."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Endpoint"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Header name"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Body fields: phone (with country code) and message."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "API key"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Copied"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Copy"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Copy this key now. It is not shown again."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "A key is set. It cannot be shown again. Create a new key if you lost it."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "No key is set, so the endpoint rejects all requests."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Create a new key? The current key stops working immediately."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Could not create the key."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Working…"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Create new key"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Create key"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Integration not found or not enabled."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Network error loading this integration."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Integration Editor"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Loading integration…"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Back to Integrations"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Enable if your template has zero placeholders (e.g. hello_world)"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Text messages only deliver if the customer messaged you in the last 24 hours. Use Template for guaranteed delivery."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "This integration has no triggers available."
 msgstr ""
 
-#: build/integration-detail.js:1
-#: build/templates.js:1
+#: build/integration-detail.dc7c5dcf.js:1
+#: build/templates.58fd69ae.js:1
 msgid "Triggers"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Has templates"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Templates for this trigger - pick one per form in that form's own settings:"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "New template"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "(unsaved)"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "e.g. follow_up"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Add"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "New Template"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Click a chip to insert it at your cursor. Hover a chip to see what it fills in. Add a space between two chips, e.g. {sender_name} {sender_phone}, so values don't run together."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Message Body"
 msgstr ""
 
-#: build/integration-detail.js:1
-#: build/templates.js:1
+#: build/integration-detail.dc7c5dcf.js:1
+#: build/templates.58fd69ae.js:1
 msgid "Write your WhatsApp message here. Use variables above to insert dynamic data."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Type your message here..."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "No variables needed for this template."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Variables are not supported for simple text messages. Use the Template option if you need dynamic data."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
+#: build/templates.58fd69ae.js:1
+msgid "Failed to save."
+msgstr ""
+
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Give this template a name first."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Delete this template? Forms using it will stop sending until you pick a different one."
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Delete Template"
 msgstr ""
 
-#: build/integration-detail.js:1
+#: build/integration-detail.dc7c5dcf.js:1
 msgid "Draft"
 msgstr ""
 
-#: build/integration-detail.js:1
-#: build/templates.js:1
+#: build/integration-detail.dc7c5dcf.js:1
+#: build/templates.58fd69ae.js:1
 msgid "Saved"
 msgstr ""
 
-#: build/integration-detail.js:1
-#: build/templates.js:1
+#: build/integration-detail.dc7c5dcf.js:1
+#: build/templates.58fd69ae.js:1
 msgid "Select a trigger from the list to edit its template."
 msgstr ""
 
-#: build/integrations.js:1
-msgid "Failed to load integrations."
-msgstr ""
-
-#: build/integrations.js:1
-msgid "Network error. Please refresh."
-msgstr ""
-
-#: build/integrations.js:1
-msgid "Manage your app connections and automated triggers. Click ⚙ Settings to configure message templates."
-msgstr ""
-
-#: build/integrations.js:1
-msgid "Loading integrations…"
-msgstr ""
-
-#: build/integrations.js:1
-msgid "Search integrations…"
-msgstr ""
-
-#: build/integrations.js:1
-msgid "Search integrations"
-msgstr ""
-
-#: build/integrations.js:1
-msgid "No integrations found"
-msgstr ""
-
-#: build/integrations.js:1
-#, js-format
-msgid "Nothing matches \"%s\". Try a different search."
-msgstr ""
-
-#: build/integrations.js:1
-#, js-format
-msgid "%d integrations"
-msgstr ""
-
-#: build/integrations.js:1
-msgid "Installed"
-msgstr ""
-
-#: build/integrations.js:1
-msgid "Plugin not installed"
-msgstr ""
-
-#: build/integrations.js:1
-msgid "Could not save. Try again."
-msgstr ""
-
-#: build/integrations.js:1
-msgid "Message Settings & Templates"
-msgstr ""
-
-#: build/integrations.js:1
-msgid "Turn the integration on to manage its settings"
-msgstr ""
-
-#: build/integrations.js:1
-msgid "Install the plugin to manage its settings"
-msgstr ""
-
-#: build/integrations.js:1
-msgid "Watch tutorial"
-msgstr ""
-
-#: build/integrations.js:1
-msgid "Tutorial video coming soon"
-msgstr ""
-
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Message Preview"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Source:"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Phone:"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Status:"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Sent At:"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "API Response"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Clear Logs"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "What to clear"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Clear all logs"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Older than…"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Logs older than this many days will be permanently deleted."
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "This action cannot be undone."
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Clearing…"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "All"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Pending"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Full history of WhatsApp messages sent by your store."
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Refresh"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Filter by status"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "WhatsApp message log"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "ORDER"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "SOURCE"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "PHONE"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "MESSAGE"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "SENT AT"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Loading message logs…"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "No messages logged yet"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "WhatsApp messages sent by your store will appear here."
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "(opens order in a new tab)"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Preview message"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Log pages"
 msgstr ""
 
-#: build/logs.js:1
+#: build/logs.bc892d8a.js:1
 msgid "Page"
 msgstr ""
 
-#: build/our-products.js:1
+#: build/mcp.adfff2f0.js:1
+msgid "See every automation sequence and funnel configured on this site. Read-only."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Get Funnel Details"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Inspect an individual funnel's delay steps, message templates, and triggers. Read-only."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Create Funnel"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Create a brand new WhatsApp automation sequence with message delay steps."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Update Funnel"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Modify an existing funnel's name, trigger event, status, or message steps."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Delete Funnel"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Permanently remove an automation sequence. Cannot be undone."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Delivery Stats"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Check total sent, failed, and pending WhatsApp messages. Read-only."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Inspect recent WhatsApp notification logs, order IDs, and recipient statuses. Read-only."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "List Broadcasts"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "View bulk WhatsApp marketing and broadcast campaigns. Read-only."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Diagnose Connection"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Check WhatsApp Cloud API credentials, access token, and webhook health. Read-only."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Turn on Enable AI Abilities first to unlock individual abilities."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Let AI assistants like Claude, Cursor, or ChatGPT create and manage your WhatsApp funnels and campaigns through natural language, via the WordPress Abilities API."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Read full guide"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "MCP active"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "The MCP Adapter is installed. Any connected AI client can already use the abilities enabled below."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Abilities are registered and ready."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "To connect Claude, Cursor, or another AI client, install an MCP bridge plugin. The easiest option, "
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Easy MCP AI"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid ", installs directly from the WordPress.org plugin directory and connects to any registered abilities. Alternatively, the official "
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "WordPress MCP Adapter"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid " is available on GitHub Releases."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Requires WordPress 6.9 or newer."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "This site's WordPress version doesn't include the core Abilities API yet. Update WordPress to use MCP. All other features in Captain Funnel work as normal."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "AI Access"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Master switch for every ability below. Turn this off to fully block AI clients from this plugin."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Enable AI Abilities"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Only logged-in users with the \"manage_options\" administrator capability can ever be acted on behalf of."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Abilities"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Turn individual abilities on or off. Read-only abilities are on by default once master access is enabled. Write and Destructive abilities default to off."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Read-only"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Write"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Destructive"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Captain Funnel lets AI assistants like Claude Desktop, Cursor, or ChatGPT manage WhatsApp automation funnels, check message delivery stats, and monitor logs using the standard WordPress Model Context Protocol (MCP)."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Install an MCP Bridge Plugin"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Install the free "
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid " plugin from Plugins → Add New in your WordPress admin. It bridges WordPress core abilities to external AI clients."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Enable AI Abilities on this page"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Switch on the \"Enable AI Abilities\" master toggle above, and select which abilities (funnels, logs, stats) you want the AI assistant to access."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Connect Claude Desktop / Cursor"
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "In Easy MCP AI → Dashboard, copy your site's MCP endpoint URL and authorize Claude or Cursor with your WordPress administrator credentials."
+msgstr ""
+
+#: build/mcp.adfff2f0.js:1
+msgid "Got it"
+msgstr ""
+
+#: build/our-products.35435ae1.js:1
 msgid "Automate WhatsApp order notifications, form-submission alerts, and multi-step follow-up funnels for your WordPress site."
 msgstr ""
 
-#: build/our-products.js:1
+#: build/our-products.35435ae1.js:1
+msgid "Captain Live Chat"
+msgstr ""
+
+#: build/our-products.35435ae1.js:1
+msgid "Lightweight, self-hosted live chat for WordPress. No monthly subscription, no external servers - 100% your database."
+msgstr ""
+
+#: build/our-products.35435ae1.js:1
+msgid "Captain Media Shield"
+msgstr ""
+
+#: build/our-products.35435ae1.js:1
+msgid "All-in-one free Image & Video Optimizer, WebP/AVIF Converter, Video Compressor, and Server Storage Saver."
+msgstr ""
+
+#: build/our-products.35435ae1.js:1
 msgid "Captain Widgets Kit"
 msgstr ""
 
-#: build/our-products.js:1
+#: build/our-products.35435ae1.js:1
 msgid "A powerful Elementor addon with 50+ creative widgets to build stunning WordPress websites without coding."
 msgstr ""
 
-#: build/our-products.js:1
+#: build/our-products.35435ae1.js:1
 msgid "Captain Feed for YouTube"
 msgstr ""
 
-#: build/our-products.js:1
+#: build/our-products.35435ae1.js:1
 msgid "Display highly customizable YouTube video feeds, channels, and playlists on your WordPress website."
 msgstr ""
 
-#: build/our-products.js:1
-msgid "Captain Advance Filter"
-msgstr ""
-
-#: build/our-products.js:1
-msgid "Add powerful advanced filtering to your WordPress site so visitors can quickly narrow down products, posts, or listings."
-msgstr ""
-
-#: build/our-products.js:1
+#: build/our-products.35435ae1.js:1
 msgid "Captain Social Review"
 msgstr ""
 
-#: build/our-products.js:1
-msgid "Aggregate and display reviews from Google, Facebook, Yelp, Tripadvisor and 15+ platforms on your WordPress website."
+#: build/our-products.35435ae1.js:1
+msgid "Display stunning social reviews from Google, Facebook, Yelp, Trustpilot, Tripadvisor, and 6 more platforms, fetched live via official APIs."
 msgstr ""
 
-#: build/our-products.js:1
-msgid "Explore our collection of free WordPress plugins."
+#: build/our-products.35435ae1.js:1
+msgid "Captain Advance Filter"
 msgstr ""
 
-#: build/our-products.js:1
-msgid "ACTIVE"
+#: build/our-products.35435ae1.js:1
+msgid "Add powerful multi-condition filtering (search, tags, categories, price range and more) to any WordPress list or archive."
 msgstr ""
 
-#: build/our-products.js:1
-msgid "FREE"
+#: build/our-products.35435ae1.js:1
+msgid "Checking…"
 msgstr ""
 
-#: build/our-products.js:1
-msgid "View on WordPress.org"
-msgstr ""
-
-#: build/our-products.js:1
-msgid "Rate Plugin"
-msgstr ""
-
-#: build/our-products.js:1
-msgid "Need Help?"
-msgstr ""
-
-#: build/our-products.js:1
-msgid "Open a support ticket on WordPress.org and our team will get back to you quickly."
-msgstr ""
-
-#: build/our-products.js:1
-msgid "Get Support"
-msgstr ""
-
-#: build/rollback.js:1
-msgid "NEW"
-msgstr ""
-
-#: build/rollback.js:1
-msgid "Could not load version data."
-msgstr ""
-
-#: build/rollback.js:1
-msgid "Failed to load versions."
-msgstr ""
-
-#: build/rollback.js:1
-msgid "Downgrade or re-install a previous version of Captain Funnel. Your funnels, templates, integrations, and logs will remain intact."
-msgstr ""
-
-#: build/rollback.js:1
-msgid "Currently installed:"
-msgstr ""
-
-#: build/rollback.js:1
-msgid "Rolling back will replace the current plugin files. We recommend creating a backup before proceeding."
-msgstr ""
-
-#: build/rollback.js:1
-msgid "AVAILABLE VERSIONS"
-msgstr ""
-
-#: build/rollback.js:1
-msgid "Loading versions…"
-msgstr ""
-
-#: build/rollback.js:1
-msgid "No versions found."
-msgstr ""
-
-#: build/rollback.js:1
-msgid "LATEST"
-msgstr ""
-
-#: build/rollback.js:1
-msgid "INSTALLED"
-msgstr ""
-
-#: build/rollback.js:1
-msgid "Are you sure you want to install version"
-msgstr ""
-
-#: build/rollback.js:1
-msgid "This will replace the current plugin files."
-msgstr ""
-
-#: build/rollback.js:1
-msgid "installed & activated successfully. Reloading…"
-msgstr ""
-
-#: build/rollback.js:1
-msgid "Installation failed."
-msgstr ""
-
-#: build/rollback.js:1
-msgid "Re-install"
-msgstr ""
-
-#: build/rollback.js:1
-msgid "Install & Activate"
-msgstr ""
-
-#: build/rollback.js:1
+#: build/our-products.35435ae1.js:1
+#: build/rollback.3a7700fa.js:1
 msgid "Installing…"
 msgstr ""
 
-#: build/settings.js:1
+#: build/our-products.35435ae1.js:1
+msgid "Activate"
+msgstr ""
+
+#: build/our-products.35435ae1.js:1
+msgid "Failed, Try Again"
+msgstr ""
+
+#: build/our-products.35435ae1.js:1
+msgid "Install Plugin"
+msgstr ""
+
+#: build/our-products.35435ae1.js:1
+msgid "Explore our collection of free WordPress plugins."
+msgstr ""
+
+#: build/our-products.35435ae1.js:1
+msgid "View on WordPress.org"
+msgstr ""
+
+#: build/our-products.35435ae1.js:1
+msgid "Rate Plugin"
+msgstr ""
+
+#: build/our-products.35435ae1.js:1
+msgid "Need Help?"
+msgstr ""
+
+#: build/our-products.35435ae1.js:1
+msgid "Open a support ticket on WordPress.org and our team will get back to you quickly."
+msgstr ""
+
+#: build/our-products.35435ae1.js:1
+msgid "Get Support"
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "NEW"
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "Could not load version data."
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "Failed to load versions."
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "Downgrade or re-install a previous version of Captain Funnel. Your funnels, templates, integrations, and logs will remain intact."
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "Currently installed:"
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "Rolling back will replace the current plugin files. We recommend creating a backup before proceeding."
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "AVAILABLE VERSIONS"
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "Loading versions…"
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "No versions found."
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "LATEST"
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "INSTALLED"
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "Are you sure you want to install version"
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "This will replace the current plugin files."
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "installed & activated successfully. Reloading…"
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "Installation failed."
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+#: build/settings.4250648a.js:1
+msgid "Network error."
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "Re-install"
+msgstr ""
+
+#: build/rollback.3a7700fa.js:1
+msgid "Install & Activate"
+msgstr ""
+
+#: build/settings.4250648a.js:1
 msgid "Pending Payment"
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Processing"
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "On Hold"
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Cancelled"
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Refunded"
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Failed to load settings."
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Network error loading settings."
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Configure your WhatsApp Cloud API credentials."
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
+msgid "📖 How to get credentials?"
+msgstr ""
+
+#: build/settings.4250648a.js:1
 msgid "Watch Setup Video"
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Saved token is hidden for security. Type a new one to change it."
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "A token is already saved and hidden for security. Type a new one here to replace it."
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Enter your permanent access token from Meta Business Manager."
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Admin Notifications"
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Admin WhatsApp Number"
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "The test message is sent as free-form text, which WhatsApp only delivers if this number has messaged your WhatsApp Business number within the last 24 hours. If nothing arrives, send any message to your business number first, then try again."
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Test message sent!"
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Failed to send."
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Send Test Message"
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Receive notifications for new, failed, and high-value orders. Use E.164 format (country code + number)."
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Phone Numbers"
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Default Country Code"
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Added to numbers that have no country code, such as 9876543210 or 09876543210. Numbers that start with + or 00 are left as entered. Leave empty to send numbers exactly as they are."
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "WooCommerce Settings"
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Order Status Notifications"
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Select which order statuses trigger a WhatsApp notification to the customer."
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Checkout Phone"
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Require phone number at checkout"
 msgstr ""
 
-#: build/settings.js:1
+#: build/settings.4250648a.js:1
 msgid "Make billing phone mandatory so WhatsApp messages can be delivered. Recommended."
 msgstr ""
 
-#: build/templates.js:1
+#: build/templates.58fd69ae.js:1
 msgid "No active integrations found. Please enable integrations first."
 msgstr ""
 
-#: build/templates.js:1
+#: build/templates.58fd69ae.js:1
 msgid "Network error loading templates."
 msgstr ""
 
-#: build/templates.js:1
+#: build/templates.58fd69ae.js:1
 msgid "Message Templates"
 msgstr ""
 
-#: build/templates.js:1
+#: build/templates.58fd69ae.js:1
 msgid "Set the WhatsApp message for each trigger. Only enabled integrations are shown."
 msgstr ""
 
-#: build/templates.js:1
+#: build/templates.58fd69ae.js:1
 msgid "Loading triggers…"
 msgstr ""
 
-#: build/templates.js:1
+#: build/templates.58fd69ae.js:1
 msgid "No templates saved yet. Select a trigger, write your message, and click Save."
 msgstr ""
 
-#: build/templates.js:1
+#: build/templates.58fd69ae.js:1
 msgid "Template saved"
 msgstr ""
 
-#: build/templates.js:1
+#: build/templates.58fd69ae.js:1
 msgid "(template saved)"
 msgstr ""
 
-#: build/templates.js:1
+#: build/templates.58fd69ae.js:1
 msgid "Template saved!"
 msgstr ""
 
-#: build/templates.js:1
+#: build/templates.58fd69ae.js:1
 msgid "Save Template"
 msgstr ""
