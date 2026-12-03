@@ -3,7 +3,7 @@
  * Plugin Name:       Captain Funnel
  * Plugin URI:        https://wordpress.org/plugins/captain-funnel
  * Description:       Send automated WhatsApp messages to customers for WooCommerce orders and form submissions via the official Meta WhatsApp Cloud API.
- * Version:           1.2.5
+ * Version:           1.2.6
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            devangvachheta
@@ -26,11 +26,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'CAPF_VERSION', '1.2.5' );
+define( 'CAPF_VERSION', '1.2.6' );
 define( 'CAPF_PLUGIN_FILE', __FILE__ );
 define( 'CAPF_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CAPF_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'CAPF_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
+define( 'CAPF_API_BASE', 'https://captain-data-4o8w.onrender.com/api/' );
 
 /**
  * Declare compatibility with WooCommerce High-Performance Order Storage.
@@ -188,6 +189,17 @@ function capf_init_plugin() {
 
 	$loader = new CAPF_Loader();
 	$loader->run();
+
+	if ( is_admin() ) {
+		require_once CAPF_PLUGIN_DIR . 'admin/class-capf-deactivate-feedback.php';
+		require_once CAPF_PLUGIN_DIR . 'admin/class-capf-deactivate-ajax.php';
+		require_once CAPF_PLUGIN_DIR . 'admin/class-capf-rating-prompt.php';
+		require_once CAPF_PLUGIN_DIR . 'admin/class-capf-rating-ajax.php';
+		Capf_Deactivate_Feedback::get_instance();
+		Capf_Deactivate_Ajax::get_instance();
+		Capf_Rating_Prompt::get_instance();
+		Capf_Rating_Ajax::get_instance();
+	}
 
 	// Re-create the recurring event if it went missing (for example after a
 	// cron option reset or a migration). Without it nothing is dispatched.

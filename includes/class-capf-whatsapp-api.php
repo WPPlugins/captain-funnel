@@ -26,12 +26,105 @@ class CAPF_WhatsApp_API {
 	const API_BASE = 'https://graph.facebook.com/v25.0/';
 
 	/**
+	 * Active send source ('inbox', 'broadcast', 'funnel', 'integration').
+	 *
+	 * @var string
+	 */
+	public static $current_source = '';
+
+	/**
+	 * Determine the source of an outbound send.
+	 *
+	 * @return string
+	 */
+	public static function determine_current_source(): string {
+		if ( ! empty( self::$current_source ) ) {
+			return self::$current_source;
+		}
+		if ( function_exists( 'doing_action' ) && doing_action( 'capf_send_funnel_step' ) ) {
+			return 'funnel';
+		}
+		return 'integration';
+	}
+
+	/**
+	 * Encrypt a token using AES-256-CBC and WordPress auth salt.
+	 *
+	 * @param string $plaintext Token to encrypt.
+	 * @return string
+	 */
+	public static function encrypt_token( string $plaintext ): string {
+		if ( empty( $plaintext ) ) {
+			return '';
+		}
+		if ( 0 === strpos( $plaintext, 'capf_enc:' ) ) {
+			return $plaintext;
+		}
+		if ( ! extension_loaded( 'openssl' ) ) {
+			return $plaintext;
+		}
+		$salt = defined( 'AUTH_KEY' ) && '' !== AUTH_KEY ? AUTH_KEY : ( function_exists( 'wp_salt' ) ? wp_salt( 'auth' ) : 'capf-fallback-salt' );
+		$key  = hash( 'sha256', $salt, true );
+		$iv   = openssl_random_pseudo_bytes( 16 );
+		$raw  = openssl_encrypt( $plaintext, 'AES-256-CBC', $key, OPENSSL_RAW_DATA, $iv );
+		if ( false === $raw ) {
+			return $plaintext;
+		}
+		return 'capf_enc:' . base64_encode( $iv . $raw );
+	}
+
+	/**
+	 * Decrypt a token using AES-256-CBC and WordPress auth salt.
+	 *
+	 * @param string $ciphertext Encrypted token (or plaintext if not yet encrypted).
+	 * @return string
+	 */
+	public static function decrypt_token( string $ciphertext ): string {
+		if ( empty( $ciphertext ) ) {
+			return '';
+		}
+		if ( 0 !== strpos( $ciphertext, 'capf_enc:' ) ) {
+			return $ciphertext; // Plaintext token (backwards compatible).
+		}
+		if ( ! extension_loaded( 'openssl' ) ) {
+			return '';
+		}
+		$data = base64_decode( substr( $ciphertext, 9 ), true );
+		if ( false === $data || strlen( $data ) <= 16 ) {
+			if ( function_exists( 'set_transient' ) ) {
+				set_transient( 'capf_token_decryption_failed', 1, DAY_IN_SECONDS );
+			}
+			return '';
+		}
+		$salt  = defined( 'AUTH_KEY' ) && '' !== AUTH_KEY ? AUTH_KEY : ( function_exists( 'wp_salt' ) ? wp_salt( 'auth' ) : 'capf-fallback-salt' );
+		$key   = hash( 'sha256', $salt, true );
+		$iv    = substr( $data, 0, 16 );
+		$raw   = substr( $data, 16 );
+		$plain = openssl_decrypt( $raw, 'AES-256-CBC', $key, OPENSSL_RAW_DATA, $iv );
+		if ( false === $plain ) {
+			if ( function_exists( 'set_transient' ) ) {
+				set_transient( 'capf_token_decryption_failed', 1, DAY_IN_SECONDS );
+			}
+			error_log( 'Captain Funnel: WhatsApp access token decryption failed. AUTH_KEY or salt may have changed.' );
+			return '';
+		}
+		return $plain;
+	}
+
+	/**
 	 * Get plugin settings.
 	 *
 	 * @return array
 	 */
-	private static function get_settings(): array {
-		return (array) get_option( 'capf_settings', array() );
+	public static function get_settings(): array {
+		$settings = (array) get_option( 'capf_settings', array() );
+		if ( ! empty( $settings['access_token'] ) ) {
+			$settings['access_token'] = self::decrypt_token( (string) $settings['access_token'] );
+		}
+		if ( ! empty( $settings['app_secret'] ) ) {
+			$settings['app_secret'] = self::decrypt_token( (string) $settings['app_secret'] );
+		}
+		return $settings;
 	}
 
 	/**
@@ -491,9 +584,54 @@ class CAPF_WhatsApp_API {
 
 			// Success.
 			if ( 200 === $code ) {
+				$decoded = json_decode( $response_body, true );
+				$wamid   = (string) ( $decoded['messages'][0]['id'] ?? '' );
+
+				// Dispatch single hook in the shared sender for recording outbound messages.
+				try {
+					$req_body = json_decode( $body, true );
+					$to_num   = (string) ( $req_body['to'] ?? '' );
+					$type_val = (string) ( $req_body['type'] ?? 'text' );
+					$preview  = '';
+
+					if ( 'text' === $type_val ) {
+						$preview = (string) ( $req_body['text']['body'] ?? '' );
+					} elseif ( 'template' === $type_val ) {
+						$tmpl_name = (string) ( $req_body['template']['name'] ?? '' );
+						$params    = array();
+						if ( ! empty( $req_body['template']['components'] ) ) {
+							foreach ( (array) $req_body['template']['components'] as $comp ) {
+								if ( 'body' === ( $comp['type'] ?? '' ) && ! empty( $comp['parameters'] ) ) {
+									foreach ( (array) $comp['parameters'] as $p ) {
+										$params[] = $p['text'] ?? '';
+									}
+								}
+							}
+						}
+						$preview = $params ? implode( ' | ', $params ) : '[Template: ' . $tmpl_name . ']';
+					}
+
+					$source = self::determine_current_source();
+
+					do_action(
+						'capf_whatsapp_message_dispatched',
+						array(
+							'to'       => $to_num,
+							'body'     => $preview,
+							'msg_type' => $type_val,
+							'wamid'    => $wamid,
+							'source'   => $source,
+							'status'   => 'sent',
+						)
+					);
+				} catch ( \Throwable $e ) {
+					// Failure to record must never break or delay a send.
+				}
+
 				return array(
 					'success'  => true,
 					'response' => $response_body,
+					'wamid'    => $wamid,
 				);
 			}
 
@@ -619,18 +757,23 @@ class CAPF_WhatsApp_API {
 
 		$message_type = ( 'text' === ( $creds['message_type'] ?? 'template' ) ) ? 'text' : 'template';
 
-		if ( 'text' === $message_type ) {
-			return self::send_text_message( $to, $message, $token, $phone_number_id, $notify_expiry );
-		}
+		self::$current_source = 'broadcast';
+		try {
+			if ( 'text' === $message_type ) {
+				return self::send_text_message( $to, $message, $token, $phone_number_id, $notify_expiry );
+			}
 
-		if ( '' === trim( (string) ( $creds['template_name'] ?? '' ) ) ) {
-			return array(
-				'success'  => false,
-				'response' => __( 'No Template Name configured for this broadcast.', 'captain-funnel' ),
-			);
-		}
+			if ( '' === trim( (string) ( $creds['template_name'] ?? '' ) ) ) {
+				return array(
+					'success'  => false,
+					'response' => __( 'No Template Name configured for this broadcast.', 'captain-funnel' ),
+				);
+			}
 
-		return self::send_template_message_with_settings( $to, $message, $token, $phone_number_id, $creds, $notify_expiry );
+			return self::send_template_message_with_settings( $to, $message, $token, $phone_number_id, $creds, $notify_expiry );
+		} finally {
+			self::$current_source = '';
+		}
 	}
 
 	/**
@@ -673,16 +816,16 @@ class CAPF_WhatsApp_API {
 		}
 
 		// ── Step 1: Check token expiry via Meta debug endpoint ───────────────────
-		// The calling token goes in the Authorization header so it is not part of
-		// the request URL. Only the token being inspected is a query parameter.
-		$debug_endpoint = self::API_BASE . 'debug_token?input_token=' . rawurlencode( $token );
-		$debug_response = wp_remote_get(
-			$debug_endpoint,
+		// Use POST exclusively so token is never exposed in URL query parameters or access logs.
+		$debug_response = wp_remote_post(
+			self::API_BASE . 'debug_token',
 			array(
 				'headers' => array( 'Authorization' => 'Bearer ' . $token ),
+				'body'    => array( 'input_token' => $token ),
 				'timeout' => 10,
 			)
 		);
+
 		$token_info     = array(
 			'expires_at' => 0,
 			'is_valid'   => true,
@@ -797,5 +940,100 @@ class CAPF_WhatsApp_API {
 			'success' => false,
 			'message' => $message,
 		);
+	}
+
+	/**
+	 * Send a free-form text message from the Inbox using global credentials.
+	 *
+	 * Returns array with success, response, and wamid.
+	 *
+	 * @param string $to      Recipient phone number.
+	 * @param string $message Text message body.
+	 * @return array
+	 */
+	public static function send_inbox_text( string $to, string $message ): array {
+		self::$current_source = 'inbox';
+		try {
+			return self::send_with_settings(
+				$to,
+				$message,
+				array(
+					'message_type'          => 'text',
+					'template_name'         => '',
+					'template_language'     => 'en_US',
+					'template_no_variables' => true,
+				)
+			);
+		} finally {
+			self::$current_source = '';
+		}
+	}
+
+	/**
+	 * Alias for send_inbox_text.
+	 *
+	 * @param string $to      Recipient phone number.
+	 * @param string $message Text message body.
+	 * @return array
+	 */
+	public static function send_freeform_text( string $to, string $message ): array {
+		return self::send_inbox_text( $to, $message );
+	}
+
+	/**
+	 * Send an approved template message from the Inbox using global credentials.
+	 *
+	 * Returns array with success, response, and wamid.
+	 *
+	 * @param string       $to            Recipient phone number.
+	 * @param string       $template_name Name of the Meta-approved template.
+	 * @param string       $language      Template language code (e.g. 'en_US').
+	 * @param string|array $variables     Parameters as array or comma/pipe separated string.
+	 * @return array
+	 */
+	public static function send_inbox_template( string $to, string $template_name, string $language = 'en_US', $variables = '' ): array {
+		self::$current_source = 'inbox';
+
+		$vars_string = '';
+		if ( is_array( $variables ) ) {
+			$vars_string = implode( '|', array_map( 'strval', $variables ) );
+		} else {
+			$vars_string = trim( (string) $variables );
+			// If comma-separated without pipes, convert to pipe format for parameter splitting.
+			if ( false !== strpos( $vars_string, ',' ) && false === strpos( $vars_string, '|' ) ) {
+				$parts       = array_map( 'trim', explode( ',', $vars_string ) );
+				$vars_string = implode( '|', $parts );
+			}
+		}
+
+		$no_vars = ( '' === trim( $vars_string ) );
+
+		try {
+			return self::send_with_settings(
+				$to,
+				$vars_string,
+				array(
+					'message_type'          => 'template',
+					'template_name'         => sanitize_text_field( $template_name ),
+					'template_language'     => sanitize_text_field( $language ? $language : 'en_US' ),
+					'template_no_variables' => $no_vars,
+				)
+			);
+		} finally {
+			self::$current_source = '';
+		}
+	}
+
+	/**
+	 * Alias for send_inbox_template.
+	 *
+	 * @param string       $to            Recipient phone.
+	 * @param string       $template_name Template name.
+	 * @param string       $language      Language code.
+	 * @param string|array $variables     Variables.
+	 * @return array
+	 */
+	public static function send_template( string $to, string $template_name, string $language = 'en_US', $variables = '' ): array {
+		return self::send_inbox_template( $to, $template_name, $language, $variables );
 	}
 }

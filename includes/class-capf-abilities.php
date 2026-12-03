@@ -169,8 +169,8 @@ if ( ! class_exists( 'CAPF_Abilities' ) ) {
 							),
 						),
 					),
-					'permission'    => $this->permission( 'list_funnels' ),
-					'callback'      => function () {
+					'permission_callback' => $this->permission( 'list_funnels' ),
+					'execute_callback'    => function () {
 						global $wpdb;
 						$table_funnels = $wpdb->prefix . 'capf_funnels';
 						$table_steps   = $wpdb->prefix . 'capf_funnel_steps';
@@ -233,8 +233,8 @@ if ( ! class_exists( 'CAPF_Abilities' ) ) {
 							'steps'  => array( 'type' => 'array' ),
 						),
 					),
-					'permission'    => $this->permission( 'get_funnel' ),
-					'callback'      => function ( $args = array() ) {
+					'permission_callback' => $this->permission( 'get_funnel' ),
+					'execute_callback'    => function ( $args = array() ) {
 						global $wpdb;
 						$funnel_id = isset( $args['funnel_id'] ) ? absint( $args['funnel_id'] ) : 0;
 						if ( ! $funnel_id ) {
@@ -310,8 +310,8 @@ if ( ! class_exists( 'CAPF_Abilities' ) ) {
 							'message'   => array( 'type' => 'string' ),
 						),
 					),
-					'permission'    => $this->permission( 'create_funnel' ),
-					'callback'      => function ( $args = array() ) {
+					'permission_callback' => $this->permission( 'create_funnel' ),
+					'execute_callback'    => function ( $args = array() ) {
 						global $wpdb;
 						$name    = isset( $args['funnel_name'] ) ? sanitize_text_field( $args['funnel_name'] ) : '';
 						$trigger = isset( $args['trigger_event'] ) ? sanitize_key( $args['trigger_event'] ) : '';
@@ -397,8 +397,8 @@ if ( ! class_exists( 'CAPF_Abilities' ) ) {
 							'message' => array( 'type' => 'string' ),
 						),
 					),
-					'permission'    => $this->permission( 'update_funnel' ),
-					'callback'      => function ( $args = array() ) {
+					'permission_callback' => $this->permission( 'update_funnel' ),
+					'execute_callback'    => function ( $args = array() ) {
 						global $wpdb;
 						$funnel_id = isset( $args['funnel_id'] ) ? absint( $args['funnel_id'] ) : 0;
 						if ( ! $funnel_id ) {
@@ -480,8 +480,8 @@ if ( ! class_exists( 'CAPF_Abilities' ) ) {
 							'message' => array( 'type' => 'string' ),
 						),
 					),
-					'permission'    => $this->permission( 'delete_funnel' ),
-					'callback'      => function ( $args = array() ) {
+					'permission_callback' => $this->permission( 'delete_funnel' ),
+					'execute_callback'    => function ( $args = array() ) {
 						global $wpdb;
 						$funnel_id = isset( $args['funnel_id'] ) ? absint( $args['funnel_id'] ) : 0;
 						if ( ! $funnel_id ) {
@@ -522,8 +522,8 @@ if ( ! class_exists( 'CAPF_Abilities' ) ) {
 							'pending' => array( 'type' => 'integer' ),
 						),
 					),
-					'permission'    => $this->permission( 'get_stats' ),
-					'callback'      => function () {
+					'permission_callback' => $this->permission( 'get_stats' ),
+					'execute_callback'    => function () {
 						if ( class_exists( 'CAPF_Logger' ) ) {
 							return CAPF_Logger::get_stats();
 						}
@@ -555,8 +555,8 @@ if ( ! class_exists( 'CAPF_Abilities' ) ) {
 						'type'  => 'array',
 						'items' => array( 'type' => 'object' ),
 					),
-					'permission'    => $this->permission( 'list_logs' ),
-					'callback'      => function ( $args = array() ) {
+					'permission_callback' => $this->permission( 'list_logs' ),
+					'execute_callback'    => function ( $args = array() ) {
 						global $wpdb;
 						$limit  = isset( $args['limit'] ) ? min( 100, max( 1, absint( $args['limit'] ) ) ) : 20;
 						$status = isset( $args['status'] ) ? sanitize_key( $args['status'] ) : '';
@@ -594,8 +594,8 @@ if ( ! class_exists( 'CAPF_Abilities' ) ) {
 					),
 					'input_schema'  => array( 'type' => 'object', 'properties' => array() ),
 					'output_schema' => array( 'type' => 'array', 'items' => array( 'type' => 'object' ) ),
-					'permission'    => $this->permission( 'list_broadcasts' ),
-					'callback'      => function () {
+					'permission_callback' => $this->permission( 'list_broadcasts' ),
+					'execute_callback'    => function () {
 						global $wpdb;
 						$table = $wpdb->prefix . 'capf_broadcasts';
 						// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
@@ -630,8 +630,8 @@ if ( ! class_exists( 'CAPF_Abilities' ) ) {
 							'issues'      => array( 'type' => 'array', 'items' => array( 'type' => 'string' ) ),
 						),
 					),
-					'permission'    => $this->permission( 'diagnose' ),
-					'callback'      => function () {
+					'permission_callback' => $this->permission( 'diagnose' ),
+					'execute_callback'    => function () {
 						$settings = (array) get_option( 'capf_settings', array() );
 						$issues   = array();
 

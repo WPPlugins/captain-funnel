@@ -31,6 +31,15 @@ class CAPF_Loader {
 		// Delete log entries past the retention period (checked once a day).
 		add_action( 'capf_process_scheduled_messages', array( 'CAPF_Logger', 'purge_expired' ) );
 
+		// Delete inbox messages past the retention period (checked once a day).
+		add_action( 'capf_process_scheduled_messages', array( 'CAPF_Inbox', 'purge_expired' ) );
+
+		// Register 2-way WhatsApp Webhook REST routes.
+		add_action( 'rest_api_init', array( 'CAPF_Webhook', 'register_routes' ) );
+
+		// Record outbound messages sent by any feature into Inbox conversations.
+		add_action( 'capf_whatsapp_message_dispatched', array( 'CAPF_Inbox', 'record_outbound_message' ) );
+
 		// Fix: the "Require phone at checkout" toggle (Settings → require_phone)
 		// was saved and read but never actually applied to the checkout form.
 		add_filter( 'woocommerce_billing_fields', array( $this, 'maybe_require_phone' ) );
@@ -46,6 +55,8 @@ class CAPF_Loader {
 	private function load_core_classes() {
 		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-logger.php';
 		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-whatsapp-api.php';
+		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-inbox.php';
+		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-webhook.php';
 		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-funnel-runner.php';
 		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-broadcast-runner.php';
 		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-integration-base.php';
@@ -94,7 +105,7 @@ class CAPF_Loader {
 		$menu->init();
 
 		require_once CAPF_PLUGIN_DIR . 'admin/wp-menu/class-capf-plugin-links.php';
-			require_once CAPF_PLUGIN_DIR . 'admin/class-capf-media-shield-notice.php';
+		require_once CAPF_PLUGIN_DIR . 'admin/class-capf-media-shield-notice.php';
 		$plugin_links = new CAPF_Plugin_Links();
 		$plugin_links->init();
 	}

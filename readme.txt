@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, automation, notifications, whatsapp cloud api
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -217,6 +217,15 @@ Yes. Use <strong>Funnels</strong> to build a multi step automation sequence. Eac
 
 Captain Funnel integrates with WooCommerce, Easy Digital Downloads, Elementor Forms, WPForms, Contact Form 7, Gravity Forms, Fluent Forms, Ninja Forms, Formidable Forms, Forminator, LearnDash, Tutor LMS, LifterLMS, MemberPress, Paid Memberships Pro, Restrict Content Pro, Amelia, Bookly, MotoPress Booking, and User Registration, plus a Custom Automation option for your own events.
 
+= How do I connect the WhatsApp webhook for the Inbox? =
+
+To receive customer WhatsApp replies in your WordPress Inbox:
+1. In WordPress admin, go to Captain Funnel → Settings, turn on the "Enable WhatsApp Inbox" toggle, enter your Meta App Secret, and click "Save Settings". (Note: The toggle must be enabled and saved FIRST before Meta can verify the webhook, as the webhook endpoint responds with 403 when inbox is disabled).
+2. Copy the Callback URL and Verify Token from Settings.
+3. In your Meta App Dashboard, navigate to WhatsApp → Configuration.
+4. Under the Webhook section, click Edit, paste the Callback URL and Verify Token, then click "Verify and save".
+5. Click "Manage webhook fields" and subscribe to the "messages" field.
+
 = Does this plugin store customer data? =
 
 The plugin logs message delivery status, including phone number, message content, status, and timestamp, in a local WordPress database table. This data is only used to display the Logs screen and is removed when the plugin is uninstalled.
@@ -255,37 +264,56 @@ WhatsApp is a trademark of Meta Platforms, Inc. This plugin is not affiliated wi
 
 == External Services ==
 
-This plugin sends data to the <strong>Meta WhatsApp Cloud API</strong> (graph.facebook.com) to deliver WhatsApp messages to your customers. This connection is required for the plugin to function.
+This plugin integrates with the following external services:
 
+1. <strong>Meta WhatsApp Cloud API (graph.facebook.com)</strong>
+This connection is required to deliver automated WhatsApp notifications to your customers.
 * Service: Meta WhatsApp Cloud API
 * URL: https://graph.facebook.com/
 * Terms of Service: https://www.whatsapp.com/legal/business-policy/
 * Privacy Policy: https://www.whatsapp.com/legal/privacy-policy-eea
+* Data sent: Customer phone number (to deliver the WhatsApp message) and message content configured by the administrator in Templates, Funnels, or Broadcasts. Messages are only sent when explicitly triggered by configured site events (orders, form submissions, or broadcasts).
 
-By installing and configuring this plugin, you agree to the Meta WhatsApp Business Policy. Messages are only sent when explicitly triggered by site events, such as an order status change, a form submission, a funnel step, or a broadcast campaign you create. No data is sent without the site admin's own configuration and intent.
-
-<strong>Data sent to the Meta WhatsApp Cloud API:</strong>
-
-* <strong>Customer phone number</strong> : Used to deliver the WhatsApp message
-* <strong>Message content</strong> : The message text configured by the site admin in Templates, Funnels, or Broadcasts
-
-<strong>Visitor Privacy:</strong>
-
-No data is collected, stored, or shared by the plugin author. All API credentials are stored locally in your own WordPress database. A transient is used to throttle token expiry notification emails to a maximum of once per day. No external tracking or analytics are performed by this plugin.
-
-<strong>YouTube (admin screens only):</strong>
-
-The plugin's Dashboard shows tutorial video thumbnails loaded from img.youtube.com, and the Documentation screen embeds tutorial videos from youtube-nocookie.com (YouTube's privacy-enhanced mode). These requests are made by the site admin's browser while viewing those screens; site visitors are never affected. No site or customer data is sent.
-
+2. <strong>YouTube (Google LLC) - Admin screens only</strong>
+The plugin admin Dashboard displays tutorial video thumbnails loaded from img.youtube.com, and the Documentation screen embeds tutorial videos via youtube-nocookie.com (YouTube's privacy-enhanced mode).
 * Service: YouTube (Google LLC)
 * Terms of Service: https://www.youtube.com/t/terms
 * Privacy Policy: https://policies.google.com/privacy
+* Data sent: Requests are made solely by the administrator's browser when viewing the admin Dashboard or Documentation screen. Site visitors are never affected.
+
+3. <strong>Optional Feedback & Rating API (captain-data-4o8w.onrender.com) - Admin screens only</strong>
+When an administrator voluntarily submits an optional star rating or deactivation feedback:
+* Service: Captain Plugin Feedback API
+* URL: https://captain-data-4o8w.onrender.com/api/
+* Data sent on voluntary deactivation feedback: Selected feedback reason, optional message, site URL, WordPress & PHP version, and browser name. If the administrator chooses "Skip & Deactivate", no data is collected or sent.
+* Data sent on voluntary rating submission: Star rating (1-5) and optional message. If the administrator explicitly checks the consent checkbox, site URL, admin email, WordPress & PHP version are also sent.
+
+<strong>Visitor Privacy:</strong>
+
+No visitor or customer tracking is performed by this plugin. No tracking or analytics scripts are loaded on the front-end. All WhatsApp Cloud API credentials and customer records remain strictly in your local WordPress database.
 
 <strong>Source Code:</strong>
 
 The full source code, including build tools, is included in the plugin package under the `src/` directory. Build instructions are provided in `package.json`.
 
 == Changelog ==
+
+= 1.2.6 (03/12/2026) =
+
+* New : Two-Way WhatsApp Inbox : Receive incoming customer messages and reply directly from WordPress admin.
+* New : Meta Webhook Endpoint : Added public REST route capf/v1/webhook with hub verification (GET) and HMAC-SHA256 signature verification (POST).
+* New : 24-Hour Customer Service Window : Automatically enforced on free-form replies with approved template fallback.
+* New : Outbound Message Tracking : Automatically record broadcasts, funnels, and integration messages in matching conversation threads with real-time delivery and read receipts.
+* New : Inbox Retention : Added configurable message retention period (default 90 days, 0 = keep forever) purged daily.
+* Privacy & GDPR : Added personal data export and erasure integration for inbox conversations and messages.
+* Improved : Brand Logo : Updated Captain Funnel logo across the WordPress admin menu, navigation sidebar, Our Products, and Quick Support.
+* Fix : AI Abilities (MCP) Registration : Updated ability registration to use standard `permission_callback` and `execute_callback` keys for full compatibility with WordPress 6.9+ Abilities API.
+* Security : Token Encryption At Rest : Meta WhatsApp access tokens are now encrypted in the database using AES-256-CBC, and the debug token verification uses POST body parameters.
+* Security : REST Trigger Rate Limiting : Added brute-force protection, rate limiting, and 16-character minimum key requirement to the custom trigger webhook.
+* Security : Removed Debug Parameters : Removed unauthenticated `capf_reset_rating` and `capf_preview_rating` debug parameter handlers.
+* Privacy : External Services Disclosure : Added clear disclosure of external services in documentation, and ensured clicking "Skip & Deactivate" sends zero data.
+* Fix : Uninstall Cleanup : Added complete cleanup for all plugin options, transients, and user metadata upon uninstallation.
+* Performance : Chat Widget Click Tracker : Added global rate limiting to the chat widget click counter to prevent bot floods and transient bloat.
 
 = 1.2.5 (05/11/2026) =
 
@@ -423,11 +451,5 @@ The full source code, including build tools, is included in the plugin package u
 
 == Upgrade Notice ==
 
-= 1.2.5 =
-Sets Integrations as the primary landing screen, moves video tutorials to the Help page, disables the chat widget stepper while paused, and updates Our Products.
-
-= 1.2.4 =
-Shows the plugin's own warnings on its screens again, sends the site name as plain text in WhatsApp messages, and includes broadcast, chat widget, accessibility, and security fixes.
-
-= 1.2.3 =
-Fixes fatal errors and double sends in Custom Automation and Broadcasts, repairs the templates upgrade for sites coming from older versions, and adds a Default Country Code setting. Back up the database before updating.
+= 1.2.6 =
+Adds the Two-Way WhatsApp Inbox with Meta webhook support, updates the brand logo, updates AI Abilities (MCP) registration for WP 6.9+ compatibility, adds token encryption at rest, strengthens webhook security with rate limiting, improves uninstall cleanup, and optimizes chat widget tracking.

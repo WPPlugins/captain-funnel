@@ -26,6 +26,38 @@ class CAPF_Admin {
 		add_action( 'admin_init', array( $this, 'maybe_redirect_after_activation' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_action( 'wp_ajax_capf_react_ajax', array( $this, 'handle_react_ajax' ) );
+		add_action( 'admin_notices', array( $this, 'maybe_render_token_decryption_warning' ) );
+	}
+
+	/**
+	 * Display warning notice if stored WhatsApp token could not be decrypted.
+	 *
+	 * Occurs when WordPress AUTH_KEY / salt changes, invalidating AES ciphertext.
+	 *
+	 * @return void
+	 */
+	public function maybe_render_token_decryption_warning() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		if ( ! get_transient( 'capf_token_decryption_failed' ) ) {
+			return;
+		}
+		$settings_url = admin_url( 'admin.php?page=capf-dashboard#/settings' );
+		?>
+		<div class="notice notice-error is-dismissible">
+			<p>
+				<strong><?php esc_html_e( 'Captain Funnel Notice:', 'captain-funnel' ); ?></strong>
+				<?php
+				printf(
+					/* translators: %s: link to Captain Funnel Settings */
+					esc_html__( 'The saved WhatsApp Access Token could not be decrypted because your WordPress security keys (AUTH_KEY) have changed. Please %s to resume WhatsApp automations.', 'captain-funnel' ),
+					'<a href="' . esc_url( $settings_url ) . '">' . esc_html__( 're-enter and save your token in Settings', 'captain-funnel' ) . '</a>'
+				);
+				?>
+			</p>
+		</div>
+		<?php
 	}
 
 	/**
@@ -53,6 +85,7 @@ class CAPF_Admin {
 	public function enqueue_assets( string $hook ) {
 		$capf_pages = array(
 			'toplevel_page_capf-dashboard',
+			'capf-dashboard_page_capf-inbox',
 			'capf-dashboard_page_capf-chat-widget',
 			'capf-dashboard_page_capf-settings',
 			'capf-dashboard_page_capf-integrations',
@@ -102,10 +135,16 @@ class CAPF_Admin {
 				'version'       => CAPF_VERSION,
 				'home_url'      => home_url(),
 				'wp_version'    => get_bloginfo( 'version' ),
-				'site_timezone' => wp_timezone_string(),
+				'site_timezone'       => wp_timezone_string(),
 				'page'                => sanitize_key( $_GET['page'] ?? 'capf-dashboard' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended,
 				'abilities_supported' => class_exists( 'WP_Ability' ) || function_exists( 'wp_register_ability' ),
-				'mcp_adapter_active'  => class_exists( 'WP\\MCP\\Core\\McpAdapter' ) || class_exists( 'EasyMCPAI' ) || defined( 'EASY_MCP_AI_VERSION' )
+				'mcp_adapter_active'  => class_exists( 'WP\\MCP\\Core\\McpAdapter' ) || class_exists( 'EasyMCPAI' ) || defined( 'EASY_MCP_AI_VERSION' ),
+				'site_name'           => get_bloginfo( 'name' ),
+				'rest_url'            => rest_url(),
+				'server_url'          => class_exists( 'Elementor\MCP\Composer\Mcp\Registry' ) ? rest_url( 'elementor/mcp/' ) : rest_url(),
+				'server_name'         => ( sanitize_title( get_bloginfo( 'name' ) ) ? sanitize_title( get_bloginfo( 'name' ) ) . '-captain-funnel' : 'captain-funnel' ),
+				'has_elementor_mcp'   => class_exists( 'Elementor\MCP\Composer\Mcp\Registry' ),
+				'current_user_login'  => wp_get_current_user() && wp_get_current_user()->exists() ? wp_get_current_user()->user_login : '',
 			)
 		);
 
@@ -200,6 +239,21 @@ class CAPF_Admin {
 			case 'rollback_install':
 				$this->ajax_rollback_install();
 				break;
+			case 'inbox_get_conversations':
+				$this->ajax_inbox_get_conversations();
+				break;
+			case 'inbox_get_messages':
+				$this->ajax_inbox_get_messages();
+				break;
+			case 'inbox_mark_read':
+				$this->ajax_inbox_mark_read();
+				break;
+			case 'inbox_send_reply':
+				$this->ajax_inbox_send_reply();
+				break;
+			case 'inbox_regenerate_verify_token':
+				$this->ajax_inbox_regenerate_verify_token();
+				break;
 			case 'get_broadcasts':
 				$this->ajax_get_broadcasts();
 				break;
@@ -260,6 +314,12 @@ class CAPF_Admin {
 			case 'save_mcp_setting':
 				$this->ajax_save_mcp_setting();
 				break;
+			case 'generate_mcp_credentials':
+				$this->ajax_generate_mcp_credentials();
+				break;
+			case 'validate_mcp_response':
+				$this->ajax_validate_mcp_response();
+				break;
 			default:
 				wp_send_json_error( array( 'message' => esc_html__( 'Unknown request type.', 'captain-funnel' ) ) );
 		}
@@ -315,8 +375,16 @@ class CAPF_Admin {
 	 * @return void
 	 */
 	private function ajax_get_settings() {
-		$settings = (array) get_option( 'capf_settings', array() );
-		$token    = sanitize_text_field( $settings['access_token'] ?? '' );
+		$settings   = (array) get_option( 'capf_settings', array() );
+		$token      = CAPF_WhatsApp_API::decrypt_token( sanitize_text_field( $settings['access_token'] ?? '' ) );
+		$app_secret = CAPF_WhatsApp_API::decrypt_token( sanitize_text_field( $settings['app_secret'] ?? '' ) );
+
+		$verify_token = sanitize_text_field( $settings['webhook_verify_token'] ?? '' );
+		if ( empty( $verify_token ) ) {
+			$verify_token = wp_generate_password( 32, false );
+			$settings['webhook_verify_token'] = $verify_token;
+			update_option( 'capf_settings', $settings );
+		}
 
 		// WooCommerce-only sections (order status notifications, checkout phone
 		// requirement) should only show when WooCommerce is actually active.
@@ -330,6 +398,12 @@ class CAPF_Admin {
 				// The React UI shows this for UX confirmation; actual token stays server-side.
 				'access_token'          => $this->mask_token( $token ),
 				'access_token_is_set'   => ! empty( $token ),
+				'app_secret'            => $this->mask_token( $app_secret ),
+				'app_secret_is_set'     => ! empty( $app_secret ),
+				'inbox_enabled'         => ! empty( $settings['inbox_enabled'] ),
+				'webhook_verify_token'  => $verify_token,
+				'webhook_callback_url'  => rest_url( 'capf/v1/webhook' ),
+				'inbox_retention_days'  => isset( $settings['inbox_retention_days'] ) ? (int) $settings['inbox_retention_days'] : 90,
 				'phone_number_id'       => sanitize_text_field( $settings['phone_number_id'] ?? '' ),
 				'business_account_id'   => sanitize_text_field( $settings['business_account_id'] ?? '' ),
 				'admin_phone'           => sanitize_text_field( $settings['admin_phone'] ?? '' ),
@@ -371,7 +445,20 @@ class CAPF_Admin {
 		// Fix #4: If the React UI sends back the masked placeholder (starts with '***'),
 		// the user did not change the token - preserve the existing stored value.
 		if ( ! empty( $incoming_token ) && strpos( $incoming_token, '***' ) !== 0 ) {
-			$settings['access_token'] = $incoming_token;
+			$settings['access_token'] = CAPF_WhatsApp_API::encrypt_token( $incoming_token );
+		}
+
+		// App Secret (stored encrypted like the access token, never returned to browser in full).
+		$incoming_secret = sanitize_text_field( $incoming['app_secret'] ?? '' );
+		if ( ! empty( $incoming_secret ) && strpos( $incoming_secret, '***' ) !== 0 ) {
+			$settings['app_secret'] = CAPF_WhatsApp_API::encrypt_token( $incoming_secret );
+		}
+
+		$settings['inbox_enabled']        = ! empty( $incoming['inbox_enabled'] );
+		$settings['inbox_retention_days'] = isset( $incoming['inbox_retention_days'] ) ? max( 0, (int) $incoming['inbox_retention_days'] ) : 90;
+
+		if ( ! empty( $incoming['webhook_verify_token'] ) ) {
+			$settings['webhook_verify_token'] = sanitize_text_field( $incoming['webhook_verify_token'] );
 		}
 
 		$settings['phone_number_id']     = sanitize_text_field( $incoming['phone_number_id'] ?? '' );
@@ -391,6 +478,7 @@ class CAPF_Admin {
 		$settings['template_no_variables'] = ! empty( $incoming['template_no_variables'] );
 
 		update_option( 'capf_settings', $settings );
+		delete_transient( 'capf_token_decryption_failed' );
 		wp_send_json_success( array( 'message' => esc_html__( 'Settings saved successfully.', 'captain-funnel' ) ) );
 	}
 
@@ -439,7 +527,7 @@ class CAPF_Admin {
 		// If React sent back the masked placeholder, use the real saved token.
 		$token = ( ! empty( $live_token ) && strpos( $live_token, '***' ) !== 0 )
 			? $live_token
-			: $saved_token;
+			: CAPF_WhatsApp_API::decrypt_token( $saved_token );
 
 		// Phone: prefer live form value, fall back to saved.
 		$phone = ! empty( $live_phone )
@@ -1115,8 +1203,9 @@ class CAPF_Admin {
 		}
 
 		// Never send the raw custom token to the browser - mask it, same as Settings.
-		$broadcast->access_token        = $this->mask_token( (string) $broadcast->access_token );
-		$broadcast->access_token_is_set = ! empty( $broadcast->access_token );
+		$decrypted_token                = CAPF_WhatsApp_API::decrypt_token( (string) $broadcast->access_token );
+		$broadcast->access_token        = $this->mask_token( $decrypted_token );
+		$broadcast->access_token_is_set = ! empty( $decrypted_token );
 
 		$contacts = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare( 'SELECT id, phone, name, status, response, sent_at FROM %i WHERE broadcast_id = %d ORDER BY id ASC LIMIT 1000', $c_table, $id )
@@ -1188,7 +1277,7 @@ class CAPF_Admin {
 		// so a masked string coming back means "unchanged, keep the real one".
 		$incoming_token = isset( $data['access_token'] ) ? sanitize_text_field( $data['access_token'] ) : '';
 		if ( 'custom' === $creds_mode && '' !== $incoming_token && false === strpos( $incoming_token, '*' ) ) {
-			$fields['access_token'] = $incoming_token;
+			$fields['access_token'] = CAPF_WhatsApp_API::encrypt_token( $incoming_token );
 		}
 
 		if ( $id ) {
@@ -1533,12 +1622,12 @@ class CAPF_Admin {
 
 		// Fall back to the plugin's global Settings connection if this broadcast uses it.
 		if ( '' === $token || '' === $phone_number_id ) {
-			$settings        = (array) get_option( 'capf_settings', array() );
+			$settings        = CAPF_WhatsApp_API::get_settings();
 			$token           = '' !== $token ? $token : sanitize_text_field( $settings['access_token'] ?? '' );
 			$phone_number_id = '' !== $phone_number_id ? $phone_number_id : sanitize_text_field( $settings['phone_number_id'] ?? '' );
 		}
 
-		$result = CAPF_WhatsApp_API::test_connection_with( $token, $phone_number_id );
+		$result = CAPF_WhatsApp_API::test_connection_with( CAPF_WhatsApp_API::decrypt_token( $token ), $phone_number_id );
 
 		if ( $result['success'] ) {
 			wp_send_json_success( array( 'message' => $result['message'] ) );
@@ -1671,7 +1760,144 @@ class CAPF_Admin {
 	 */
 	private function ajax_get_mcp_settings() {
 		$settings = get_option( 'capf_mcp_settings', array() );
-		wp_send_json_success( is_array( $settings ) ? $settings : array() );
+		$settings = is_array( $settings ) ? $settings : array();
+
+		$user_id   = get_current_user_id();
+		$user      = wp_get_current_user();
+		$site_name = get_bloginfo( 'name' );
+
+		$can_app_pwd     = class_exists( 'WP_Application_Passwords' );
+		$app_pwd_warning = null;
+		if ( ! $can_app_pwd ) {
+			$app_pwd_warning = __( 'Application passwords are not available on this site.', 'captain-funnel' );
+		} elseif ( function_exists( 'wp_is_application_passwords_available' ) && ! wp_is_application_passwords_available() ) {
+			$can_app_pwd     = false;
+			$app_pwd_warning = __( 'Application passwords are not available on this site. Your site may require HTTPS, or a plugin may have disabled them.', 'captain-funnel' );
+		} elseif ( $user && function_exists( 'wp_is_application_password_available_for_user' ) && ! wp_is_application_password_available_for_user( $user ) ) {
+			$can_app_pwd     = false;
+			$app_pwd_warning = __( 'Application passwords are turned off for your user account. Enable them on your profile page before connecting.', 'captain-funnel' );
+		}
+
+		$test_completed = get_user_meta( $user_id, 'capf_mcp_test_completed', true );
+		$server_url     = class_exists( 'Elementor\MCP\Composer\Mcp\Registry' ) ? rest_url( 'elementor/mcp/' ) : rest_url();
+		$server_name    = ( sanitize_title( $site_name ) ? sanitize_title( $site_name ) . '-captain-funnel' : 'captain-funnel' );
+
+		$data = array(
+			'settings'                          => $settings,
+			'site_name'                         => $site_name,
+			'site_url'                          => site_url(),
+			'rest_url'                          => rest_url(),
+			'server_url'                        => $server_url,
+			'server_name'                       => $server_name,
+			'has_elementor_mcp'                 => class_exists( 'Elementor\MCP\Composer\Mcp\Registry' ),
+			'current_user_login'                => $user && $user->exists() ? $user->user_login : '',
+			'test_completed'                    => ! empty( $test_completed ) ? $test_completed : null,
+			'can_generate_application_password' => $can_app_pwd,
+			'application_password_warning'      => $app_pwd_warning,
+		);
+
+		wp_send_json_success( $data );
+	}
+
+	/**
+	 * AJAX handler: generate MCP Application Password credentials.
+	 *
+	 * @return void
+	 */
+	private function ajax_generate_mcp_credentials() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'You are not allowed to generate credentials.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$user = wp_get_current_user();
+		if ( ! $user || ! $user->exists() ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Could not determine the current user.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		if ( ! class_exists( 'WP_Application_Passwords' ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Application passwords are not available on this site.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$client = ! empty( $_POST['client'] ) ? sanitize_text_field( wp_unslash( $_POST['client'] ) ) : 'cursor';
+
+		$created = WP_Application_Passwords::create_new_application_password(
+			$user->ID,
+			array(
+				'name' => sprintf(
+					'Captain Funnel MCP - %s (%s)',
+					ucwords( str_replace( '-', ' ', $client ) ),
+					gmdate( 'Y-m-d H:i:s' )
+				),
+			)
+		);
+
+		if ( is_wp_error( $created ) ) {
+			wp_send_json_error( array( 'message' => $created->get_error_message() ) );
+			return;
+		}
+
+		list( $password ) = $created;
+		$site_name        = get_bloginfo( 'name' );
+		$username         = $user->user_login;
+		$chunked_pwd      = WP_Application_Passwords::chunk_password( $password );
+		$server_url       = class_exists( 'Elementor\MCP\Composer\Mcp\Registry' ) ? rest_url( 'elementor/mcp/' ) : rest_url();
+		$server_name      = ( sanitize_title( $site_name ) ? sanitize_title( $site_name ) . '-captain-funnel' : 'captain-funnel' );
+		$encoded_creds    = base64_encode( $username . ':' . $password );
+
+		wp_send_json_success(
+			array(
+				'username'           => $username,
+				'password'           => $chunked_pwd,
+				'serverUrl'          => $server_url,
+				'serverName'         => $server_name,
+				'encodedCredentials' => $encoded_creds,
+				'client'             => $client,
+			)
+		);
+	}
+
+	/**
+	 * AJAX handler: validate client test response.
+	 *
+	 * @return void
+	 */
+	private function ajax_validate_mcp_response() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Permission denied.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$response_raw = isset( $_POST['response'] ) ? wp_unslash( $_POST['response'] ) : '';
+		$trimmed      = trim( (string) $response_raw );
+
+		if ( '' === $trimmed ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Please paste the response from your AI client.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$candidate = $trimmed;
+		if ( preg_match( '/```(?:json)?\s*(.*?)```/is', $trimmed, $matches ) ) {
+			$candidate = trim( $matches[1] );
+		}
+
+		$decoded = json_decode( $candidate, true );
+		if ( null === $decoded && ( 0 === strpos( $candidate, '{' ) || 0 === strpos( $candidate, '[' ) ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'The pasted response could not be parsed as valid JSON.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$user_id   = get_current_user_id();
+		$test_data = array(
+			'completed' => true,
+			'timestamp' => time(),
+		);
+
+		update_user_meta( $user_id, 'capf_mcp_test_completed', $test_data );
+
+		wp_send_json_success( $test_data );
 	}
 
 	/**
@@ -1802,6 +2028,168 @@ class CAPF_Admin {
 		}
 
 		wp_send_json_success( array( 'status' => 'active', 'message' => esc_html__( 'Plugin installed and activated successfully.', 'captain-funnel' ) ) );
+	}
+
+	/**
+	 * AJAX: Get paginated conversations for WhatsApp Inbox.
+	 */
+	private function ajax_inbox_get_conversations(): void {
+		$search      = sanitize_text_field( wp_unslash( $_POST['search'] ?? '' ) );
+		$unread_only = ! empty( $_POST['unread_only'] ) && 'false' !== $_POST['unread_only'];
+		$paged       = max( 1, (int) ( $_POST['page'] ?? 1 ) );
+		$per_page    = max( 1, min( 100, (int) ( $_POST['per_page'] ?? 20 ) ) );
+
+		$result = CAPF_Inbox::get_conversations(
+			array(
+				'search'      => $search,
+				'unread_only' => $unread_only,
+				'paged'       => $paged,
+				'per_page'    => $per_page,
+			)
+		);
+
+		wp_send_json_success( $result );
+	}
+
+	/**
+	 * AJAX: Get messages for one conversation.
+	 */
+	private function ajax_inbox_get_messages(): void {
+		$conversation_id = absint( $_POST['conversation_id'] ?? 0 );
+		if ( ! $conversation_id ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid conversation ID.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$since_id = absint( $_POST['since_id'] ?? 0 );
+		$paged    = max( 1, (int) ( $_POST['page'] ?? 1 ) );
+		$per_page = max( 1, min( 200, (int) ( $_POST['per_page'] ?? 50 ) ) );
+
+		$result = CAPF_Inbox::get_messages(
+			$conversation_id,
+			array(
+				'since_id' => $since_id,
+				'paged'    => $paged,
+				'per_page' => $per_page,
+			)
+		);
+
+		wp_send_json_success( $result );
+	}
+
+	/**
+	 * AJAX: Mark conversation as read.
+	 */
+	private function ajax_inbox_mark_read(): void {
+		$conversation_id = absint( $_POST['conversation_id'] ?? 0 );
+		if ( ! $conversation_id ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid conversation ID.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		CAPF_Inbox::mark_as_read( $conversation_id );
+		wp_send_json_success( array( 'message' => esc_html__( 'Marked as read.', 'captain-funnel' ) ) );
+	}
+
+	/**
+	 * AJAX: Send reply from WhatsApp Inbox.
+	 */
+	private function ajax_inbox_send_reply(): void {
+		$conversation_id = absint( $_POST['conversation_id'] ?? 0 );
+		if ( ! $conversation_id ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Invalid conversation ID.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		global $wpdb;
+		$conv_table = CAPF_Inbox::get_conversations_table();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$conv = $wpdb->get_row(
+			$wpdb->prepare( 'SELECT * FROM %i WHERE id = %d LIMIT 1', $conv_table, $conversation_id )
+		);
+
+		if ( ! $conv ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Conversation not found.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$reply_type = sanitize_key( wp_unslash( $_POST['reply_type'] ?? 'text' ) );
+
+		if ( 'template' === $reply_type ) {
+			$template_name = sanitize_text_field( wp_unslash( $_POST['template_name'] ?? '' ) );
+			$language      = sanitize_text_field( wp_unslash( $_POST['template_language'] ?? 'en_US' ) );
+			$variables     = sanitize_text_field( wp_unslash( $_POST['variables'] ?? '' ) );
+
+			if ( empty( $template_name ) ) {
+				wp_send_json_error( array( 'message' => esc_html__( 'Template name is required.', 'captain-funnel' ) ) );
+				return;
+			}
+
+			$result = CAPF_WhatsApp_API::send_inbox_template( $conv->wa_id, $template_name, $language, $variables );
+
+			if ( ! $result['success'] ) {
+				wp_send_json_error( array( 'message' => $result['response'] ?? esc_html__( 'Failed to send template message.', 'captain-funnel' ) ) );
+				return;
+			}
+
+			wp_send_json_success(
+				array(
+					'message' => esc_html__( 'Template message sent successfully.', 'captain-funnel' ),
+					'wamid'   => $result['wamid'] ?? '',
+				)
+			);
+			return;
+		}
+
+		// Free-form text reply - enforce 24-hour customer service window rule.
+		$window = CAPF_Inbox::get_window_status( $conv->last_inbound_at );
+
+		if ( ! $window['window_open'] ) {
+			wp_send_json_error(
+				array(
+					'code'    => 'window_closed',
+					'message' => esc_html__( '24-hour window closed. You can only send an approved template.', 'captain-funnel' ),
+				)
+			);
+			return;
+		}
+
+		$message = sanitize_textarea_field( wp_unslash( $_POST['message'] ?? '' ) );
+		if ( '' === trim( $message ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Message body cannot be empty.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		$result = CAPF_WhatsApp_API::send_inbox_text( $conv->wa_id, $message );
+
+		if ( ! $result['success'] ) {
+			wp_send_json_error( array( 'message' => $result['response'] ?? esc_html__( 'Failed to send WhatsApp message.', 'captain-funnel' ) ) );
+			return;
+		}
+
+		wp_send_json_success(
+			array(
+				'message' => esc_html__( 'Message sent successfully.', 'captain-funnel' ),
+				'wamid'   => $result['wamid'] ?? '',
+			)
+		);
+	}
+
+	/**
+	 * AJAX: Regenerate webhook verify token.
+	 */
+	private function ajax_inbox_regenerate_verify_token(): void {
+		$new_token = wp_generate_password( 32, false );
+		$settings  = (array) get_option( 'capf_settings', array() );
+		$settings['webhook_verify_token'] = $new_token;
+		update_option( 'capf_settings', $settings );
+
+		wp_send_json_success(
+			array(
+				'webhook_verify_token' => $new_token,
+				'message'              => esc_html__( 'Verify token regenerated.', 'captain-funnel' ),
+			)
+		);
 	}
 
 	// phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching

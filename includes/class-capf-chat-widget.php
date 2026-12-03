@@ -608,15 +608,27 @@ class CAPF_Chat_Widget {
 	 * "clicks" number shown in the admin UI. Runs for logged-out visitors too.
 	 */
 	public function ajax_track_click(): void {
-		// No nonce here on purpose. The widget is printed into pages that are
-		// often cached, and a cached nonce expires after 12 to 24 hours, which
-		// made the counter fail for visitors. The endpoint only increments a
-		// number, so it is limited per visitor instead.
-		$ip_hash = md5( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' );
+		$settings = self::get_settings();
+		if ( empty( $settings['enabled'] ) ) {
+			wp_send_json_error( array( 'message' => 'Widget is disabled.' ), 400 );
+			return;
+		}
+
+		// Global safety ceiling to prevent options table bloat from distributed bot attacks (max 120/min).
+		$global_key   = 'capf_cw_global_rate';
+		$global_count = (int) get_transient( $global_key );
+		if ( $global_count >= 120 ) {
+			wp_send_json_error( array( 'message' => 'Rate limit exceeded.' ), 429 );
+			return;
+		}
+		set_transient( $global_key, $global_count + 1, MINUTE_IN_SECONDS );
+
+		$ip      = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1' ) );
+		$ip_hash = md5( $ip );
 		$limit   = 'capf_cw_click_' . $ip_hash;
 
 		if ( false === get_transient( $limit ) ) {
-			set_transient( $limit, 1, 5 );
+			set_transient( $limit, 1, 10 );
 
 			// A separate non-autoloaded option, not the settings array.
 			update_option( self::CLICKS_OPTION_KEY, self::get_click_count() + 1, false );

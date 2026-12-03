@@ -11,7 +11,7 @@
  *
  * @package    captain-funnel
  * @subpackage captain-funnel
- * @since      1.4.3
+ * @since      1.2.6
  */
 
 // Exit if accessed directly.
@@ -45,6 +45,7 @@ if ( ! class_exists( 'Capf_Media_Shield_Notice' ) ) {
 		 * Constructor.
 		 */
 		public function __construct() {
+			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 			add_action( 'admin_notices', array( $this, 'display_notice' ) );
 			add_action( 'wp_ajax_captain_dismiss_media_shield_promo', array( $this, 'ajax_dismiss' ) );
 		}
@@ -100,7 +101,41 @@ if ( ! class_exists( 'Capf_Media_Shield_Notice' ) ) {
 		}
 
 		/**
-		 * Render the promotional admin notice.
+		 * Enqueue notice styles and dismiss script cleanly via WordPress APIs.
+		 */
+		public function enqueue_assets() {
+			if ( ! $this->should_display() ) {
+				return;
+			}
+
+			$css = '.notice.captain-promo-media-shield-notice{background:#fff!important;border:1px solid #c3c4c7!important;border-left:4px solid #2563eb!important;box-shadow:0 1px 1px rgba(0,0,0,.04)!important;margin:15px 0!important;padding:16px 20px!important;position:relative!important;box-sizing:border-box!important}'
+				. '.captain-promo-inner{display:flex;align-items:flex-start;gap:16px;position:relative;box-sizing:border-box}'
+				. '.captain-promo-icon-col{flex-shrink:0;padding-top:1px}'
+				. '.captain-promo-icon-badge{width:40px;height:40px;border-radius:8px;background:#fff;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.05)}'
+				. '.captain-promo-body{flex:1;min-width:0;padding-right:32px}'
+				. '.captain-promo-title{margin:0 0 5px 0!important;padding:0!important;font-size:14.5px!important;font-weight:700!important;color:#1e293b!important;line-height:1.35!important;letter-spacing:-.01em!important}'
+				. '.captain-promo-desc{margin:0 0 14px 0!important;padding:0!important;font-size:13px!important;color:#50575e!important;line-height:1.5!important}'
+				. '.captain-promo-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}'
+				. '.notice.captain-promo-media-shield-notice .captain-promo-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:6px 16px!important;font-size:13px!important;font-weight:600!important;line-height:1.4!important;border-radius:3px!important;text-decoration:none!important;cursor:pointer!important;transition:all .15s ease!important;box-sizing:border-box!important;box-shadow:none!important;outline:none!important}'
+				. '.notice.captain-promo-media-shield-notice a.captain-promo-btn,.notice.captain-promo-media-shield-notice a.captain-promo-btn:hover,.notice.captain-promo-media-shield-notice a.captain-promo-btn:focus,.notice.captain-promo-media-shield-notice a.captain-promo-btn:active{text-decoration:none!important}'
+				. '.notice.captain-promo-media-shield-notice .captain-promo-btn-primary{background:#2563eb!important;color:#fff!important;border:1px solid #2563eb!important}'
+				. '.notice.captain-promo-media-shield-notice .captain-promo-btn-primary:hover,.notice.captain-promo-media-shield-notice .captain-promo-btn-primary:focus{background:#1d4ed8!important;border-color:#1d4ed8!important;color:#fff!important;text-decoration:none!important}'
+				. '.notice.captain-promo-media-shield-notice .captain-promo-btn-secondary{background:#fff!important;color:#2563eb!important;border:1px solid #2563eb!important}'
+				. '.notice.captain-promo-media-shield-notice .captain-promo-btn-secondary:hover,.notice.captain-promo-media-shield-notice .captain-promo-btn-secondary:focus{background:#eff6ff!important;color:#1d4ed8!important;border-color:#1d4ed8!important;text-decoration:none!important}'
+				. '.captain-promo-close-btn{position:absolute;top:0;right:0;background:transparent;border:none;padding:6px;cursor:pointer;color:#787c82;display:inline-flex;align-items:center;justify-content:center;line-height:1;border-radius:3px;transition:color .15s ease,background-color .15s ease}'
+				. '.captain-promo-close-btn:hover,.captain-promo-close-btn:focus{color:#1e293b;background-color:#f0f0f1;outline:none}'
+				. '.captain-promo-close-btn svg{display:block;width:13px;height:13px}'
+				. '@media (max-width:600px){.captain-promo-inner{flex-direction:column}.captain-promo-body{padding-right:0}.captain-promo-close-btn{top:-6px;right:-6px}}';
+
+			wp_add_inline_style( 'common', $css );
+
+			$js = "(function(){function initCaptainPromo(){var notice=document.querySelector('.captain-promo-media-shield-notice');if(!notice)return;function dismissNotice(e){if(e){e.preventDefault();e.stopPropagation();}var nonce=notice.getAttribute('data-nonce');notice.style.transition='opacity 0.2s ease, margin 0.25s ease, padding 0.25s ease, max-height 0.25s ease';notice.style.opacity='0';setTimeout(function(){if(notice.parentNode){notice.parentNode.removeChild(notice);}},220);var data=new FormData();data.append('action','captain_dismiss_media_shield_promo');data.append('nonce',nonce);fetch(ajaxurl,{method:'POST',body:data}).catch(function(err){console.error('Dismiss error:',err);});}var triggers=notice.querySelectorAll('.captain-promo-dismiss-trigger');for(var i=0;i<triggers.length;i++){triggers[i].addEventListener('click',dismissNotice);}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initCaptainPromo);}else{initCaptainPromo();}})();";
+
+			wp_add_inline_script( 'common', $js );
+		}
+
+		/**
+		 * Render the promotional admin notice markup.
 		 */
 		public function display_notice() {
 			if ( ! $this->should_display() ) {
@@ -126,10 +161,10 @@ if ( ! class_exists( 'Capf_Media_Shield_Notice' ) ) {
 				<div class="captain-promo-inner">
 					<div class="captain-promo-icon-col">
 						<div class="captain-promo-icon-badge">
-							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-								<path d="M12 2L3 6V12C3 17.5 6.8 22.5 12 24C17.2 22.5 21 17.5 21 12V6L12 2Z" fill="white" fill-opacity="0.25"/>
-								<path d="M12 4L5 7.5V12C5 16.3 8 20.2 12 21.5C16 20.2 19 16.3 19 12V7.5L12 4Z" fill="white"/>
-								<path d="M10.5 14.8L7.7 12L6.6 13.1L10.5 17L17.5 10L16.4 8.9L10.5 14.8Z" fill="#2563EB"/>
+							<svg width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+								<path d="M89.5 24.2C84.2 15 76.1 7.8 66.4 3.7 56.8-.4 46.2-1.1 36.1 1.6 26 4.3 17.1 10.3 10.6 18.7 4.1 27.1.4 37.5 0 48.3c-.3 10.8 2.7 21.4 8.6 30.2 5.9 8.9 14.5 15.5 24.3 18.9 9.9 3.4 20.5 3.4 30.4.1 9.9-3.4 18.4-10 24.4-18.8L74.6 69.1c-4 5.9-9.7 10.3-16.3 12.5-6.6 2.3-13.7 2.3-20.3 0-6.6-2.3-12.3-6.7-16.2-12.6-4-5.9-6-13-5.7-20.1.2-7.2 2.7-14.1 7-19.7 4.3-5.6 10.3-9.6 17-11.4 6.7-1.8 13.8-1.3 20.2 1.4 6.4 2.7 11.8 7.5 15.4 13.7L89.5 24.2Z" fill="#2563eb" />
+								<path d="M66 36.5l-16-6-16 6v11c0 10.5 7 19.6 16 22 9-2.4 16-11.5 16-22v-11Z" fill="#2563eb" />
+								<path d="M43.5 49.5l5 5 9-10" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
 							</svg>
 						</div>
 					</div>
@@ -155,199 +190,6 @@ if ( ! class_exists( 'Capf_Media_Shield_Notice' ) ) {
 						</svg>
 					</button>
 				</div>
-
-				<style>
-					.notice.captain-promo-media-shield-notice {
-						background: #ffffff !important;
-						border: 1px solid #c3c4c7 !important;
-						border-left: 4px solid #2563eb !important;
-						box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04) !important;
-						margin: 15px 0 !important;
-						padding: 16px 20px !important;
-						position: relative !important;
-						box-sizing: border-box !important;
-					}
-					.captain-promo-inner {
-						display: flex;
-						align-items: flex-start;
-						gap: 16px;
-						position: relative;
-						box-sizing: border-box;
-					}
-					.captain-promo-icon-col {
-						flex-shrink: 0;
-						padding-top: 1px;
-					}
-					.captain-promo-icon-badge {
-						width: 40px;
-						height: 40px;
-						border-radius: 8px;
-						background: #2563eb;
-						display: flex;
-						align-items: center;
-						justify-content: center;
-						box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
-					}
-					.captain-promo-body {
-						flex: 1;
-						min-width: 0;
-						padding-right: 32px;
-					}
-					.captain-promo-title {
-						margin: 0 0 5px 0 !important;
-						padding: 0 !important;
-						font-size: 14.5px !important;
-						font-weight: 700 !important;
-						color: #1e293b !important;
-						line-height: 1.35 !important;
-						letter-spacing: -0.01em !important;
-					}
-					.captain-promo-desc {
-						margin: 0 0 14px 0 !important;
-						padding: 0 !important;
-						font-size: 13px !important;
-						color: #50575e !important;
-						line-height: 1.5 !important;
-					}
-					.captain-promo-actions {
-						display: flex;
-						align-items: center;
-						gap: 10px;
-						flex-wrap: wrap;
-					}
-					.notice.captain-promo-media-shield-notice .captain-promo-btn {
-						display: inline-flex !important;
-						align-items: center !important;
-						justify-content: center !important;
-						padding: 6px 16px !important;
-						font-size: 13px !important;
-						font-weight: 600 !important;
-						line-height: 1.4 !important;
-						border-radius: 3px !important;
-						text-decoration: none !important;
-						cursor: pointer !important;
-						transition: all 0.15s ease !important;
-						box-sizing: border-box !important;
-						box-shadow: none !important;
-						outline: none !important;
-					}
-					.notice.captain-promo-media-shield-notice a.captain-promo-btn,
-					.notice.captain-promo-media-shield-notice a.captain-promo-btn:hover,
-					.notice.captain-promo-media-shield-notice a.captain-promo-btn:focus,
-					.notice.captain-promo-media-shield-notice a.captain-promo-btn:active {
-						text-decoration: none !important;
-					}
-					.notice.captain-promo-media-shield-notice .captain-promo-btn-primary {
-						background: #2563eb !important;
-						color: #ffffff !important;
-						border: 1px solid #2563eb !important;
-					}
-					.notice.captain-promo-media-shield-notice .captain-promo-btn-primary:hover,
-					.notice.captain-promo-media-shield-notice .captain-promo-btn-primary:focus {
-						background: #1d4ed8 !important;
-						border-color: #1d4ed8 !important;
-						color: #ffffff !important;
-						text-decoration: none !important;
-					}
-					.notice.captain-promo-media-shield-notice .captain-promo-btn-secondary {
-						background: #ffffff !important;
-						color: #2563eb !important;
-						border: 1px solid #2563eb !important;
-					}
-					.notice.captain-promo-media-shield-notice .captain-promo-btn-secondary:hover,
-					.notice.captain-promo-media-shield-notice .captain-promo-btn-secondary:focus {
-						background: #eff6ff !important;
-						color: #1d4ed8 !important;
-						border-color: #1d4ed8 !important;
-						text-decoration: none !important;
-					}
-					.captain-promo-close-btn {
-						position: absolute;
-						top: 0;
-						right: 0;
-						background: transparent;
-						border: none;
-						padding: 6px;
-						cursor: pointer;
-						color: #787c82;
-						display: inline-flex;
-						align-items: center;
-						justify-content: center;
-						line-height: 1;
-						border-radius: 3px;
-						transition: color 0.15s ease, background-color 0.15s ease;
-					}
-					.captain-promo-close-btn:hover,
-					.captain-promo-close-btn:focus {
-						color: #1e293b;
-						background-color: #f0f0f1;
-						outline: none;
-					}
-					.captain-promo-close-btn svg {
-						display: block;
-						width: 13px;
-						height: 13px;
-					}
-					@media (max-width: 600px) {
-						.captain-promo-inner {
-							flex-direction: column;
-						}
-						.captain-promo-body {
-							padding-right: 0;
-						}
-						.captain-promo-close-btn {
-							top: -6px;
-							right: -6px;
-						}
-					}
-				</style>
-
-				<script>
-					(function() {
-						function initCaptainPromo() {
-							var notice = document.querySelector('.captain-promo-media-shield-notice');
-							if (!notice) return;
-
-							function dismissNotice(e) {
-								if (e) {
-									e.preventDefault();
-									e.stopPropagation();
-								}
-								var nonce = notice.getAttribute('data-nonce');
-								
-								notice.style.transition = 'opacity 0.2s ease, margin 0.25s ease, padding 0.25s ease, max-height 0.25s ease';
-								notice.style.opacity = '0';
-								setTimeout(function() {
-									if (notice.parentNode) {
-										notice.parentNode.removeChild(notice);
-									}
-								}, 220);
-
-								var data = new FormData();
-								data.append('action', 'captain_dismiss_media_shield_promo');
-								data.append('nonce', nonce);
-
-								fetch(ajaxurl, {
-									method: 'POST',
-									body: data
-								}).catch(function(err) {
-									console.error('Dismiss error:', err);
-								});
-							}
-
-							var triggers = notice.querySelectorAll('.captain-promo-dismiss-trigger');
-							for (var i = 0; i < triggers.length; i++) {
-								triggers[i].addEventListener('click', dismissNotice);
-							}
-						}
-
-						if (document.readyState === 'loading') {
-							document.addEventListener('DOMContentLoaded', initCaptainPromo);
-						} else {
-							initCaptainPromo();
-						}
-					})();
-				</script>
 			</div>
 			<?php
 		}

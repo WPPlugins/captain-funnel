@@ -30,6 +30,8 @@ $capf_tables = array(
 	$wpdb->prefix . 'capf_broadcasts',
 	$wpdb->prefix . 'capf_broadcast_contacts',
 	$wpdb->prefix . 'capf_broadcast_runs',
+	$wpdb->prefix . 'capf_conversations',
+	$wpdb->prefix . 'capf_messages',
 );
 
 foreach ( $capf_tables as $capf_table ) {
@@ -38,11 +40,30 @@ foreach ( $capf_tables as $capf_table ) {
 }
 
 // ── Delete plugin options ─────────────────────────────────────────────────────
-delete_option( 'capf_settings' );
-delete_option( 'capf_db_version' );
-delete_option( 'capf_integration_settings' );
-delete_option( 'capf_chat_widget_settings' );
-delete_option( 'capf_chat_widget_clicks' );
+$capf_options = array(
+	'capf_settings',
+	'capf_db_version',
+	'capf_integration_settings',
+	'capf_chat_widget_settings',
+	'capf_chat_widget_clicks',
+	'capf_mcp_settings',
+	'capf_install_time',
+	'capf_rating_submitted',
+	'capf_rating_dismissed_never',
+	'capf_rating_dismissed_later',
+	'capf_rating_dismissed_version',
+	'capf_token_expiry_notified',
+	'capf_log_purge_ran',
+	'capf_inbox_purge_ran',
+	'capf_activation_redirect',
+);
+
+foreach ( $capf_options as $capf_opt ) {
+	delete_option( $capf_opt );
+}
+
+// User meta cleanup
+delete_metadata( 'user', 0, 'capf_mcp_test_completed', '', true );
 
 // Contact Form 7 per-form settings.
 delete_post_meta_by_key( '_capf_whatsapp_enabled' );

@@ -101,7 +101,7 @@ class CAPF_Broadcast_Runner {
 	private static function get_credentials( $broadcast ): array {
 		if ( 'custom' === $broadcast->credentials_mode ) {
 			return array(
-				'access_token'          => $broadcast->access_token,
+				'access_token'          => CAPF_WhatsApp_API::decrypt_token( (string) $broadcast->access_token ),
 				'phone_number_id'       => $broadcast->phone_number_id,
 				'message_type'          => $broadcast->message_type,
 				'template_name'         => $broadcast->template_name,
@@ -111,7 +111,7 @@ class CAPF_Broadcast_Runner {
 			);
 		}
 
-		$settings = (array) get_option( 'capf_settings', array() );
+		$settings = CAPF_WhatsApp_API::get_settings();
 		return array(
 			'access_token'          => $settings['access_token'] ?? '',
 			'phone_number_id'       => $settings['phone_number_id'] ?? '',

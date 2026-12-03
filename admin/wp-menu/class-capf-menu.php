@@ -73,6 +73,7 @@ class CAPF_Menu {
 		);
 
 		add_submenu_page( 'capf-dashboard', esc_html__( 'Integrations', 'captain-funnel' ), esc_html__( 'Integrations', 'captain-funnel' ), 'manage_options', 'capf-dashboard', array( $this, 'render_app_page' ) );
+		add_submenu_page( 'capf-dashboard', esc_html__( 'Inbox', 'captain-funnel' ), esc_html__( 'Inbox', 'captain-funnel' ), 'manage_options', 'capf-inbox', array( $this, 'render_app_page' ) );
 		add_submenu_page( 'capf-dashboard', esc_html__( 'Chat Widget', 'captain-funnel' ), esc_html__( 'Chat Widget', 'captain-funnel' ), 'manage_options', 'capf-chat-widget', array( $this, 'render_app_page' ) );
 		add_submenu_page( 'capf-dashboard', esc_html__( 'Settings', 'captain-funnel' ), esc_html__( 'Settings', 'captain-funnel' ), 'manage_options', 'capf-settings', array( $this, 'render_app_page' ) );
 		add_submenu_page( 'capf-dashboard', esc_html__( 'Broadcasts', 'captain-funnel' ), esc_html__( 'Broadcasts', 'captain-funnel' ), 'manage_options', 'capf-broadcasts', array( $this, 'render_app_page' ) );

@@ -300,16 +300,93 @@ class CAPF_Integration_Custom extends CAPF_Integration_Base {
 	}
 
 	/**
-	 * REST permission check.
+	 * Get the real client IP address, safely inspecting reverse proxy / CDN headers.
+	 *
+	 * @return string
+	 */
+	private function get_client_ip(): string {
+		$headers = array(
+			'HTTP_CF_CONNECTING_IP', // Cloudflare
+			'HTTP_X_REAL_IP',        // Nginx / reverse proxy
+			'HTTP_X_FORWARDED_FOR',  // Standard proxy chain
+			'REMOTE_ADDR',           // Direct connection
+		);
+
+		foreach ( $headers as $header ) {
+			if ( empty( $_SERVER[ $header ] ) ) {
+				continue;
+			}
+			$raw = sanitize_text_field( wp_unslash( $_SERVER[ $header ] ) );
+			$ips = explode( ',', $raw );
+			foreach ( $ips as $ip ) {
+				$ip = trim( $ip );
+				if ( filter_var( $ip, FILTER_VALIDATE_IP ) ) {
+					return $ip;
+				}
+			}
+		}
+
+		return '127.0.0.1';
+	}
+
+	/**
+	 * REST permission check with brute-force protection and rate limiting.
 	 *
 	 * @param WP_REST_Request $request Request.
-	 * @return bool
+	 * @return true|WP_Error
 	 */
-	public function rest_permission_check( WP_REST_Request $request ): bool {
-		$api_key  = sanitize_text_field( $request->get_header( 'X-CAPF-API-Key' ) );
+	public function rest_permission_check( WP_REST_Request $request ) {
+		$client_ip       = $this->get_client_ip();
+		$ip_hash         = md5( $client_ip );
+		$throttle_key    = 'capf_wh_fail_' . $ip_hash;
+		$failed_attempts = (int) get_transient( $throttle_key );
+
+		if ( $failed_attempts >= 15 ) {
+			return new WP_Error(
+				'rest_too_many_requests',
+				esc_html__( 'Too many failed authorization attempts. Please try again later.', 'captain-funnel' ),
+				array( 'status' => 429 )
+			);
+		}
+
+		$api_key  = sanitize_text_field( (string) $request->get_header( 'X-CAPF-API-Key' ) );
 		$settings = (array) get_option( 'capf_settings', array() );
-		$saved    = sanitize_text_field( $settings['webhook_api_key'] ?? '' );
-		return ! empty( $saved ) && hash_equals( $saved, $api_key );
+		$saved    = sanitize_text_field( (string) ( $settings['webhook_api_key'] ?? '' ) );
+
+		// Enforce minimum key length (at least 16 characters) to prevent weak/empty keys.
+		if ( empty( $saved ) || strlen( $saved ) < 16 ) {
+			return new WP_Error(
+				'rest_forbidden',
+				esc_html__( 'Webhook API key is not configured or too short (minimum 16 characters required).', 'captain-funnel' ),
+				array( 'status' => 403 )
+			);
+		}
+
+		if ( empty( $api_key ) || ! hash_equals( $saved, $api_key ) ) {
+			set_transient( $throttle_key, $failed_attempts + 1, 5 * MINUTE_IN_SECONDS );
+			return new WP_Error(
+				'rest_forbidden',
+				esc_html__( 'Invalid API key provided.', 'captain-funnel' ),
+				array( 'status' => 401 )
+			);
+		}
+
+		// Reset brute force counter on successful authentication.
+		delete_transient( $throttle_key );
+
+		// Rate limit successful calls (maximum 60 requests per minute).
+		$rate_limit_key = 'capf_wh_rate_' . substr( md5( $saved . '_' . $client_ip ), 0, 20 );
+		$requests_count = (int) get_transient( $rate_limit_key );
+		if ( $requests_count >= 60 ) {
+			return new WP_Error(
+				'rest_too_many_requests',
+				esc_html__( 'Rate limit exceeded. Maximum 60 requests per minute allowed.', 'captain-funnel' ),
+				array( 'status' => 429 )
+			);
+		}
+		set_transient( $rate_limit_key, $requests_count + 1, MINUTE_IN_SECONDS );
+
+		return true;
 	}
 
 	/**
