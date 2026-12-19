@@ -34,8 +34,6 @@ class CAPF_Elementor_WhatsApp_Action extends \ElementorPro\Modules\Forms\Classes
 	private $integration;
 
 	/**
-	 * Keep a reference to the integration that registered this action.
-	 *
 	 * @param CAPF_Integration_Elementor $integration Owning integration instance.
 	 */
 	public function __construct( $integration ) {
@@ -67,8 +65,8 @@ class CAPF_Elementor_WhatsApp_Action extends \ElementorPro\Modules\Forms\Classes
 	 * pages. This just hands the raw submission record back to the
 	 * integration, the same way the old site-wide hook used to.
 	 *
-	 * @param \ElementorPro\Modules\Forms\Classes\Form_Record  $record       Submission record.
-	 * @param \ElementorPro\Modules\Forms\Classes\Ajax_Handler $ajax_handler Ajax handler instance.
+	 * @param \ElementorPro\Modules\Forms\Classes\Form_Record            $record       Submission record.
+	 * @param \ElementorPro\Modules\Forms\Classes\Ajax_Handler            $ajax_handler Ajax handler instance.
 	 */
 	public function run( $record, $ajax_handler ) {
 		$this->integration->handle_submission( $record );
@@ -113,10 +111,10 @@ class CAPF_Elementor_WhatsApp_Action extends \ElementorPro\Modules\Forms\Classes
 		$widget->add_control(
 			'capf_whatsapp_template',
 			array(
-				'label'       => __( 'Template', 'captain-funnel' ),
-				'type'        => \Elementor\Controls_Manager::SELECT,
-				'options'     => $options,
-				'default'     => isset( $options['default'] ) ? 'default' : $labels[0],
+				'label'   => __( 'Template', 'captain-funnel' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'options' => $options,
+				'default' => isset( $options['default'] ) ? 'default' : $labels[0],
 				'description' => __( 'Which named Captain Funnel template this form sends. Manage templates under Captain Funnel → Integrations → Elementor Forms.', 'captain-funnel' ),
 			)
 		);

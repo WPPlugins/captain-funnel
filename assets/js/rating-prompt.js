@@ -55,7 +55,7 @@
 			var consent  = $( '#capf-consent-checkbox' ).is( ':checked' ) ? '1' : '0';
 			var $btn     = $( this );
 
-			$btn.prop( 'disabled', true ).text( 'Sending...' );
+			$btn.prop( 'disabled', true ).text( 'Sending' );
 
 			$.post( ajaxUrl, {
 				action: 'capf_submit_rating',
@@ -64,7 +64,7 @@
 				consent: consent,
 				feedback: feedback,
 			} ).always( function () {
-				$btn.text( 'Thank you! ❤️' );
+				$btn.text( 'Thank you' );
 				setTimeout( closeCard, 1000 );
 			} );
 		} );

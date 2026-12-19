@@ -16,83 +16,31 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class CAPF_Integration_Bookly extends CAPF_Integration_Base {
 
-	/**
-	 * {@inheritDoc}
-	 */
-	public function get_slug(): string {
-		return 'bookly';
-	}
+	public function get_slug(): string     { return 'bookly'; }
+	public function get_label(): string    { return 'Bookly'; }
+	public function get_category(): string { return 'Booking Systems'; }
+	public function get_plugin_file(): string { return 'bookly-responsive-appointment-booking-tool/main.php'; }
 
-	/**
-	 * {@inheritDoc}
-	 */
-	public function get_label(): string {
-		return 'Bookly';
-	}
-
-	/**
-	 * {@inheritDoc}
-	 */
-	public function get_category(): string {
-		return 'Booking Systems';
-	}
-
-	/**
-	 * {@inheritDoc}
-	 */
-	public function get_plugin_file(): string {
-		return 'bookly-responsive-appointment-booking-tool/main.php';
-	}
-
-	/**
-	 * {@inheritDoc}
-	 */
 	public function get_triggers(): array {
 		$vars = $this->get_booking_vars();
 		return array(
-			'bookly_appointment_created'   => array(
-				'label'       => __( 'Appointment Created', 'captain-funnel' ),
-				'description' => __( 'Fires when a Bookly appointment is created.', 'captain-funnel' ),
-				'variables'   => $vars,
-			),
-			'bookly_appointment_confirmed' => array(
-				'label'       => __( 'Appointment Confirmed', 'captain-funnel' ),
-				'description' => __( 'Fires when appointment status becomes approved.', 'captain-funnel' ),
-				'variables'   => $vars,
-			),
-			'bookly_appointment_cancelled' => array(
-				'label'       => __( 'Appointment Cancelled', 'captain-funnel' ),
-				'description' => __( 'Fires when a Bookly appointment is cancelled.', 'captain-funnel' ),
-				'variables'   => $vars,
-			),
+			'bookly_appointment_created'   => array( 'label' => __( 'Appointment Created', 'captain-funnel' ),   'description' => __( 'Fires when a Bookly appointment is created.', 'captain-funnel' ),   'variables' => $vars ),
+			'bookly_appointment_confirmed' => array( 'label' => __( 'Appointment Confirmed', 'captain-funnel' ), 'description' => __( 'Fires when appointment status becomes approved.', 'captain-funnel' ), 'variables' => $vars ),
+			'bookly_appointment_cancelled' => array( 'label' => __( 'Appointment Cancelled', 'captain-funnel' ), 'description' => __( 'Fires when a Bookly appointment is cancelled.', 'captain-funnel' ), 'variables' => $vars ),
 		);
 	}
 
-	/**
-	 * {@inheritDoc}
-	 */
 	public function register_hooks(): void {
-		add_action( 'bookly_appointment_created', array( $this, 'on_created' ) );
+		add_action( 'bookly_appointment_created',   array( $this, 'on_created' ) );
 		add_action( 'bookly_appointment_status_changed', array( $this, 'on_status_changed' ), 10, 2 );
 	}
 
-	/**
-	 * Handle the created event.
-	 *
-	 * @param mixed $appointment Appointment.
-	 */
 	public function on_created( $appointment ): void {
 		$this->handle( $appointment, 'bookly_appointment_created' );
 	}
 
-	/**
-	 * Handle the status changed event.
-	 *
-	 * @param mixed  $appointment Appointment.
-	 * @param string $status      Status.
-	 */
 	public function on_status_changed( $appointment, string $status ): void {
-		$map     = array(
+		$map = array(
 			'approved'  => 'bookly_appointment_confirmed',
 			'cancelled' => 'bookly_appointment_cancelled',
 		);
@@ -102,12 +50,6 @@ class CAPF_Integration_Bookly extends CAPF_Integration_Base {
 		}
 	}
 
-	/**
-	 * Handle the trigger and send the matching message.
-	 *
-	 * @param mixed  $appointment Appointment.
-	 * @param string $trigger_key Trigger key.
-	 */
 	private function handle( $appointment, string $trigger_key ): void {
 		if ( ! is_object( $appointment ) ) {
 			return;
@@ -134,11 +76,6 @@ class CAPF_Integration_Bookly extends CAPF_Integration_Base {
 		$this->fire_trigger( $trigger_key, $phone, $vars );
 	}
 
-	/**
-	 * Get booking vars.
-	 *
-	 * @return array
-	 */
 	private function get_booking_vars(): array {
 		return array(
 			'{customer_name}'  => __( 'Customer full name', 'captain-funnel' ),

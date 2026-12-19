@@ -94,10 +94,10 @@
 
 			var placeholders = {
 				found_better:           'Which plugin did you choose? (optional)',
-				could_not_work:         'What issue did you experience? (optional)',
-				meta_approval:          'What issue did you face with Meta/templates? (optional)',
-				missing_features:       'Which feature did you miss? (optional)',
-				other:                  'Please share what happened... (optional)',
+				could_not_work:         'What went wrong when sending messages? (optional)',
+				api_key_issue:          'What issue did you face with the credentials? (optional)',
+				missing_features:       'Which feature did you miss most? (optional)',
+				other:                  'Please share what happened (optional)',
 				temporary_deactivation: 'Want to share anything else? (optional)'
 			};
 
@@ -154,14 +154,14 @@
 			} );
 		} );
 
-		/* ── Skip & Deactivate ──────────────────── */
+		/* ── Skip & Deactivate ──────────────────────────── */
+		// Nothing is sent when the user skips; the plugin is simply deactivated.
 		$( document ).on( 'click', '#capf-skip-btn', function ( e ) {
 			e.preventDefault();
 			if ( isSubmitting ) {
 				return;
 			}
 			isSubmitting = true;
-
 			$( '#capf-submit-btn, #capf-skip-btn' ).prop( 'disabled', true );
 			doRedirect();
 		} );

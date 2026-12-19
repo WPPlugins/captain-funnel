@@ -41,12 +41,13 @@ class CAPF_Privacy {
 			return;
 		}
 
-		$days       = (int) apply_filters( 'capf_log_retention_days', 90 );
-		$inbox_days = (int) apply_filters( 'capf_inbox_retention_days', 90 );
+		$days = (int) apply_filters( 'capf_log_retention_days', 90 );
 
-		$text  = '<h3>' . esc_html__( 'WhatsApp messages and Inbox', 'captain-funnel' ) . '</h3>';
-		$text .= '<p>' . esc_html__( 'When an order, a form submission or another event on this site triggers a WhatsApp message, or when two-way messaging is used in the Inbox, phone numbers and message content are sent to and received from the WhatsApp Cloud API provided by Meta Platforms, Inc. so that messages can be delivered.', 'captain-funnel' ) . '</p>';
-		$text .= '<p>' . esc_html__( 'The site keeps a log of automated notifications and two-way Inbox conversations in its database. Each entry contains the customer phone number, message text, delivery status, and timestamps.', 'captain-funnel' ) . '</p>';
+		$text  = '<h3>' . esc_html__( 'WhatsApp messages', 'captain-funnel' ) . '</h3>';
+		$text .= '<p>' . esc_html__( 'When an order, a form submission or another event on this site triggers a WhatsApp message, the recipient phone number, the message text and any values inserted into it (for example a name or an order number) are sent to the WhatsApp Cloud API provided by Meta Platforms, Inc. so that the message can be delivered.', 'captain-funnel' ) . '</p>';
+		$text .= '<p>' . esc_html__( 'The site keeps a log of these messages in its database. Each entry contains the phone number, the message text, the delivery status and the response returned by the API.', 'captain-funnel' ) . '</p>';
+
+		$text .= '<p>' . esc_html__( 'The plugin author runs a small service that receives information only through three optional features, after an administrator action: the welcome screen (site details, only when Continue is clicked), the rating prompt (the rating, and site details only with the consent box ticked) and the deactivation feedback form (the answer and site details, only when Submit and Deactivate is clicked). No information about visitors or customers is sent.', 'captain-funnel' ) . '</p>';
 
 		if ( $days > 0 ) {
 			$text .= '<p>' . esc_html(
@@ -58,16 +59,6 @@ class CAPF_Privacy {
 			) . '</p>';
 		} else {
 			$text .= '<p>' . esc_html__( 'Log entries are kept until they are deleted by a site administrator.', 'captain-funnel' ) . '</p>';
-		}
-
-		if ( $inbox_days > 0 ) {
-			$text .= '<p>' . esc_html(
-				sprintf(
-					/* translators: %d: number of days */
-					__( 'Inbox messages are retained for %d days before automatic removal.', 'captain-funnel' ),
-					$inbox_days
-				)
-			) . '</p>';
 		}
 
 		wp_add_privacy_policy_content( 'Captain Funnel', wp_kses_post( $text ) );
@@ -123,47 +114,8 @@ class CAPF_Privacy {
 
 			$args = array_merge( array( $wpdb->prefix . 'capf_logs' ), $args, array( self::PER_PAGE, ( $page - 1 ) * self::PER_PAGE ) );
 
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 			$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE {$where} ORDER BY id ASC LIMIT %d OFFSET %d", $args ) );
-
-			// Also export matching messages from WhatsApp Inbox.
-			list( $where_wa, $args_wa ) = $this->build_where( $phones, 'c.wa_id' );
-			$conv_table = $wpdb->prefix . 'capf_conversations';
-			$msg_table  = $wpdb->prefix . 'capf_messages';
-
-			$inbox_args = array_merge( array( $msg_table, $conv_table ), $args_wa, array( self::PER_PAGE, ( $page - 1 ) * self::PER_PAGE ) );
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			$inbox_rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT m.*, c.wa_id FROM %i m INNER JOIN %i c ON m.conversation_id = c.id WHERE {$where_wa} ORDER BY m.id ASC LIMIT %d OFFSET %d", $inbox_args ) );
-
-			foreach ( $inbox_rows as $irow ) {
-				$items[] = array(
-					'group_id'    => 'capf-inbox-messages',
-					'group_label' => __( 'WhatsApp Inbox messages', 'captain-funnel' ),
-					'item_id'     => 'capf-inbox-msg-' . (int) $irow->id,
-					'data'        => array(
-						array(
-							'name'  => __( 'Phone number', 'captain-funnel' ),
-							'value' => $irow->wa_id,
-						),
-						array(
-							'name'  => __( 'Direction', 'captain-funnel' ),
-							'value' => 'in' === $irow->direction ? __( 'Incoming', 'captain-funnel' ) : __( 'Outgoing', 'captain-funnel' ),
-						),
-						array(
-							'name'  => __( 'Message', 'captain-funnel' ),
-							'value' => $irow->body,
-						),
-						array(
-							'name'  => __( 'Status', 'captain-funnel' ),
-							'value' => $irow->status,
-						),
-						array(
-							'name'  => __( 'Date', 'captain-funnel' ),
-							'value' => $irow->created_at,
-						),
-					),
-				);
-			}
 		}
 
 		foreach ( $rows as $row ) {
@@ -220,24 +172,6 @@ class CAPF_Privacy {
 
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 			$removed = (int) $wpdb->query( $wpdb->prepare( "DELETE FROM %i WHERE {$where}", $args ) );
-
-			// Erase inbox messages and conversations.
-			list( $where_wa, $args_wa ) = $this->build_where( $phones, 'wa_id' );
-			$conv_table = $wpdb->prefix . 'capf_conversations';
-			$msg_table  = $wpdb->prefix . 'capf_messages';
-
-			$conv_args = array_merge( array( $conv_table ), $args_wa );
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			$matching_convs = (array) $wpdb->get_col( $wpdb->prepare( "SELECT id FROM %i WHERE {$where_wa}", $conv_args ) );
-
-			if ( ! empty( $matching_convs ) ) {
-				$placeholders = implode( ',', array_fill( 0, count( $matching_convs ), '%d' ) );
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-				$del_msgs = (int) $wpdb->query( $wpdb->prepare( "DELETE FROM %i WHERE conversation_id IN ({$placeholders})", array_merge( array( $msg_table ), $matching_convs ) ) );
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-				$del_convs = (int) $wpdb->query( $wpdb->prepare( "DELETE FROM %i WHERE id IN ({$placeholders})", array_merge( array( $conv_table ), $matching_convs ) ) );
-				$removed += $del_msgs + $del_convs;
-			}
 		}
 
 		return array(
@@ -299,22 +233,17 @@ class CAPF_Privacy {
 	 * match is on the last nine digits (or the whole number when shorter).
 	 *
 	 * @param string[] $phones Digits only phone numbers.
-	 * @param string   $column Column name to compare against.
 	 * @return array{0:string,1:string[]} WHERE clause with placeholders and its arguments.
 	 */
-	private function build_where( array $phones, string $column = 'customer_phone' ): array {
+	private function build_where( array $phones ): array {
 		global $wpdb;
 
 		$parts = array();
 		$args  = array();
 
-		// Whitelist column name.
-		$valid_cols = array( 'customer_phone', 'wa_id', 'c.wa_id' );
-		$col        = in_array( $column, $valid_cols, true ) ? $column : 'customer_phone';
-
 		foreach ( $phones as $phone ) {
 			$tail    = substr( $phone, -9 );
-			$parts[] = "{$col} LIKE %s";
+			$parts[] = 'customer_phone LIKE %s';
 			$args[]  = '%' . $wpdb->esc_like( $tail );
 		}
 

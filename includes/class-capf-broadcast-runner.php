@@ -101,7 +101,7 @@ class CAPF_Broadcast_Runner {
 	private static function get_credentials( $broadcast ): array {
 		if ( 'custom' === $broadcast->credentials_mode ) {
 			return array(
-				'access_token'          => CAPF_WhatsApp_API::decrypt_token( (string) $broadcast->access_token ),
+				'access_token'          => $broadcast->access_token,
 				'phone_number_id'       => $broadcast->phone_number_id,
 				'message_type'          => $broadcast->message_type,
 				'template_name'         => $broadcast->template_name,
@@ -111,9 +111,9 @@ class CAPF_Broadcast_Runner {
 			);
 		}
 
-		$settings = CAPF_WhatsApp_API::get_settings();
+		$settings = (array) get_option( 'capf_settings', array() );
 		return array(
-			'access_token'          => $settings['access_token'] ?? '',
+			'access_token'          => $settings['access_token']    ?? '',
 			'phone_number_id'       => $settings['phone_number_id'] ?? '',
 			'message_type'          => $broadcast->message_type,
 			'template_name'         => $broadcast->template_name,
@@ -142,10 +142,7 @@ class CAPF_Broadcast_Runner {
 		$broadcast = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $b_table, $broadcast_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 
 		if ( ! $broadcast ) {
-			return array(
-				'success' => false,
-				'message' => __( 'Broadcast not found.', 'captain-funnel' ),
-			);
+			return array( 'success' => false, 'message' => __( 'Broadcast not found.', 'captain-funnel' ) );
 		}
 
 		if ( 'draft' === $broadcast->status || 'completed' === $broadcast->status ) {
@@ -289,12 +286,7 @@ class CAPF_Broadcast_Runner {
 						'customer_phone'   => '',
 						'message'          => '',
 						'status'           => 'failed',
-						'response'         => sprintf(
-							/* translators: 1: broadcast name, 2: error message */
-							__( 'Broadcast "%1$s" stopped: %2$s', 'captain-funnel' ),
-							$broadcast->name,
-							$abort_message
-						),
+						'response'         => sprintf( 'Broadcast "%s" stopped: %s', $broadcast->name, $abort_message ),
 						'integration_slug' => 'broadcast',
 						'trigger_key'      => sanitize_title( $broadcast->name ),
 					)
@@ -377,10 +369,8 @@ class CAPF_Broadcast_Runner {
 	 * @return string MySQL datetime.
 	 */
 	private static function next_recurrence_time( string $recurrence, string $scheduled_at ): string {
-		// scheduled_at holds local site time, so "now" is compared in the same
-		// local timestamp form that strtotime() gives for it.
 		$previous  = strtotime( $scheduled_at );
-		$now       = current_time( 'timestamp' ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
+		$now       = current_time( 'timestamp' ); // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date
 		$previous  = $previous ? $previous : $now;
 		$time_part = gmdate( 'H:i:s', $previous );
 

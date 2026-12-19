@@ -3,7 +3,7 @@
  * Plugin Name:       Captain Funnel
  * Plugin URI:        https://wordpress.org/plugins/captain-funnel
  * Description:       Send automated WhatsApp messages to customers for WooCommerce orders and form submissions via the official Meta WhatsApp Cloud API.
- * Version:           1.2.6
+ * Version:           1.3.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            devangvachheta
@@ -26,12 +26,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'CAPF_VERSION', '1.2.6' );
+define( 'CAPF_VERSION', '1.3.0' );
+// Captain Data service. Used only by the optional rating prompt, deactivation
+// feedback and welcome screen. See "External Services" in readme.txt.
+define( 'CAPF_API_BASE', 'https://captain-data-4o8w.onrender.com/api/' );
 define( 'CAPF_PLUGIN_FILE', __FILE__ );
 define( 'CAPF_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CAPF_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'CAPF_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
-define( 'CAPF_API_BASE', 'https://captain-data-4o8w.onrender.com/api/' );
 
 /**
  * Declare compatibility with WooCommerce High-Performance Order Storage.
@@ -61,7 +63,7 @@ function capf_wp_cron_disabled_notice() {
 		return;
 	}
 	?>
-	<div class="notice notice-warning is-dismissible capf-admin-notice">
+	<div class="notice notice-warning is-dismissible">
 		<p><?php esc_html_e( 'WP-Cron is disabled on this site (DISABLE_WP_CRON). Captain Funnel sends WhatsApp messages through WP-Cron, so messages stay pending unless a server cron job calls wp-cron.php regularly.', 'captain-funnel' ); ?></p>
 	</div>
 	<?php
@@ -88,7 +90,37 @@ function capf_wp_cron_disabled_notice() {
  *  2. If enabled but not available (its parent plugin isn't installed/active) → notice.
  */
 function capf_missing_plugin_notices() {
-	return;
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	if ( ! class_exists( 'CAPF_Integration_Registry' ) ) {
+		return;
+	}
+
+	$registry = CAPF_Integration_Registry::instance();
+
+	foreach ( $registry->get_all_for_api() as $integration ) {
+		if ( ! $integration['enabled'] || $integration['available'] ) {
+			continue;
+		}
+		?>
+		<div class="notice notice-warning is-dismissible">
+			<p>
+				<?php
+				echo wp_kses_post(
+					sprintf(
+						/* translators: 1: Plugin label 2: Integration settings link */
+						__( '<strong>Captain Funnel</strong>: <strong>%1$s</strong> is enabled in your integrations but the plugin is not installed or activated. <a href="%2$s">Disable it in Integrations</a> or install the plugin.', 'captain-funnel' ),
+						esc_html( $integration['label'] ),
+						esc_url( admin_url( 'admin.php?page=capf-dashboard#/integrations' ) )
+					)
+				);
+				?>
+			</p>
+		</div>
+		<?php
+	}
 }
 
 /**
@@ -111,7 +143,7 @@ function capf_upgrade_notices_admin_notice() {
 	foreach ( $notices as $key => $notice ) {
 		// Handle a dismiss click for this specific notice.
 		if ( isset( $_GET['capf_dismiss_notice'], $_GET['_wpnonce'] ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			&& sanitize_key( wp_unslash( $_GET['capf_dismiss_notice'] ) ) === $key // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			&& $key === sanitize_key( wp_unslash( $_GET['capf_dismiss_notice'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'capf_dismiss_notice_' . $key )
 		) {
 			update_option( 'capf_notice_dismissed_' . $key, 1 );
@@ -127,7 +159,7 @@ function capf_upgrade_notices_admin_notice() {
 			'capf_dismiss_notice_' . $key
 		);
 		?>
-		<div class="notice notice-warning capf-admin-notice">
+		<div class="notice notice-warning">
 			<p><strong><?php echo esc_html( $notice['title'] ); ?></strong></p>
 			<p><?php echo esc_html( $notice['body'] ); ?></p>
 			<p>
@@ -165,8 +197,8 @@ function capf_flag_upgrade_notices( string $old_version ): void {
 function capf_init_plugin() {
 	require_once CAPF_PLUGIN_DIR . 'includes/class-capf-loader.php';
 
-	// Missing-plugin admin notices removed per user request.
-	// add_action( 'admin_notices', 'capf_missing_plugin_notices' );
+	// Show per-integration missing-plugin notices - only for enabled integrations.
+	add_action( 'admin_notices', 'capf_missing_plugin_notices' );
 	add_action( 'admin_notices', 'capf_upgrade_notices_admin_notice' );
 	add_action( 'admin_notices', 'capf_wp_cron_disabled_notice' );
 
@@ -175,7 +207,7 @@ function capf_init_plugin() {
 	// tables like wp_capf_broadcasts added in a later version wouldn't
 	// otherwise get created for sites already active on an older version.
 	$capf_old_db_version = get_option( 'capf_db_version' );
-	if ( CAPF_VERSION !== $capf_old_db_version ) {
+	if ( $capf_old_db_version !== CAPF_VERSION ) {
 		require_once CAPF_PLUGIN_DIR . 'includes/class-capf-activator.php';
 		CAPF_Activator::activate();
 
@@ -189,17 +221,6 @@ function capf_init_plugin() {
 
 	$loader = new CAPF_Loader();
 	$loader->run();
-
-	if ( is_admin() ) {
-		require_once CAPF_PLUGIN_DIR . 'admin/class-capf-deactivate-feedback.php';
-		require_once CAPF_PLUGIN_DIR . 'admin/class-capf-deactivate-ajax.php';
-		require_once CAPF_PLUGIN_DIR . 'admin/class-capf-rating-prompt.php';
-		require_once CAPF_PLUGIN_DIR . 'admin/class-capf-rating-ajax.php';
-		Capf_Deactivate_Feedback::get_instance();
-		Capf_Deactivate_Ajax::get_instance();
-		Capf_Rating_Prompt::get_instance();
-		Capf_Rating_Ajax::get_instance();
-	}
 
 	// Re-create the recurring event if it went missing (for example after a
 	// cron option reset or a migration). Without it nothing is dispatched.

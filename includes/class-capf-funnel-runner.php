@@ -32,9 +32,9 @@ class CAPF_Funnel_Runner {
 			return;
 		}
 
-		// Fires after every order status change (from WooCommerce integration).
+		// Fires after every order status change (from WooCommerce integration)
 		add_action( 'capf_order_completed_trigger', array( $this, 'maybe_run_funnels' ), 10, 2 );
-		add_action( 'capf_send_funnel_step', array( $this, 'send_funnel_step_message' ), 10, 2 );
+		add_action( 'capf_send_funnel_step',        array( $this, 'send_funnel_step_message' ), 10, 2 );
 	}
 
 	/**
@@ -52,7 +52,7 @@ class CAPF_Funnel_Runner {
 			return;
 		}
 
-		// Current order status → trigger key (same as WooCommerce integration).
+		// Current order status → trigger key (same as WooCommerce integration)
 		$status_map = array(
 			'pending'    => 'wc_order_pending',
 			'processing' => 'wc_order_processing',
@@ -70,7 +70,7 @@ class CAPF_Funnel_Runner {
 			return;
 		}
 
-		// Find active funnels that match this trigger_event.
+		// Find active funnels that match this trigger_event
 		$funnels = $this->get_active_funnels_by_trigger( $trigger_key );
 		if ( empty( $funnels ) ) {
 			return;
@@ -184,8 +184,8 @@ class CAPF_Funnel_Runner {
 		}
 		$message = str_replace( array_keys( $vars ), array_values( $vars ), $step->message_template );
 
-		// Add {site_name} support.
-		$message = str_replace( '{site_name}', CAPF_WhatsApp_API::get_site_name(), $message );
+		// Add {site_name} support
+		$message = str_replace( '{site_name}', get_bloginfo( 'name' ), $message );
 
 		$result = CAPF_WhatsApp_API::send_message( $phone, $message, (string) ( $step->integration_slug ?? '' ) );
 
@@ -255,7 +255,7 @@ class CAPF_Funnel_Runner {
 	/**
 	 * Get active funnels matching a trigger_event key.
 	 *
-	 * @param string $trigger_key Trigger key, e.g. 'wc_order_processing'.
+	 * @param string $trigger_key e.g. 'wc_order_processing'
 	 * @return array
 	 */
 	private function get_active_funnels_by_trigger( string $trigger_key ): array {

@@ -20,6 +20,10 @@ class CAPF_Activator {
 	 * Run on activation.
 	 */
 	public static function activate() {
+		// Install time for the rating prompt (shown 1 hour later). add_option keeps
+		// the original value when the plugin is activated again.
+		add_option( 'capf_install_time', time() );
+
 		// The templates migration has to run before the table definitions are
 		// applied. If the new columns are added first, the migration would see
 		// them, stop early, and never backfill the old rows or replace the old
@@ -27,11 +31,7 @@ class CAPF_Activator {
 		self::maybe_upgrade_templates_table();
 		self::create_tables();
 		self::maybe_upgrade_tables();
-		self::maybe_encrypt_stored_tokens();
 		self::schedule_cron();
-
-		// Set transient to redirect to Integrations page on activation.
-		set_transient( 'capf_activation_redirect', true, 30 );
 	}
 
 	/**
@@ -172,41 +172,6 @@ class CAPF_Activator {
 			KEY run_at (run_at)
 		) {$charset_collate};";
 
-		// ── wp_capf_conversations - 2-way WhatsApp Inbox conversations ────────
-		$table_conversations = $wpdb->prefix . 'capf_conversations';
-		$sql_conversations   = "CREATE TABLE IF NOT EXISTS {$table_conversations} (
-			id                    BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
-			wa_id                 VARCHAR(30)  NOT NULL DEFAULT '',
-			contact_name          VARCHAR(200) NOT NULL DEFAULT '',
-			last_message_at       DATETIME     NULL,
-			last_inbound_at       DATETIME     NULL,
-			last_message_preview  TEXT,
-			unread_count          INT(11)      NOT NULL DEFAULT 0,
-			created_at            DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-			PRIMARY KEY  (id),
-			UNIQUE KEY wa_id (wa_id),
-			KEY last_message_at (last_message_at)
-		) {$charset_collate};";
-
-		// ── wp_capf_messages - 2-way WhatsApp Inbox message threads ───────────
-		$table_messages = $wpdb->prefix . 'capf_messages';
-		$sql_messages   = "CREATE TABLE IF NOT EXISTS {$table_messages} (
-			id               BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
-			conversation_id  BIGINT(20) UNSIGNED NOT NULL,
-			wa_message_id    VARCHAR(100) DEFAULT NULL,
-			direction        VARCHAR(10)  NOT NULL DEFAULT 'in',
-			msg_type         VARCHAR(20)  NOT NULL DEFAULT 'text',
-			body             TEXT         NOT NULL,
-			media_id         VARCHAR(100) DEFAULT NULL,
-			status           VARCHAR(20)  NOT NULL DEFAULT 'received',
-			error_text       TEXT,
-			source           VARCHAR(20)  NOT NULL DEFAULT 'inbox',
-			created_at       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-			PRIMARY KEY  (id),
-			KEY conv_created (conversation_id, created_at),
-			UNIQUE KEY wa_message_id (wa_message_id)
-		) {$charset_collate};";
-
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		dbDelta( $sql_logs );
 		dbDelta( $sql_funnels );
@@ -215,15 +180,6 @@ class CAPF_Activator {
 		dbDelta( $sql_broadcasts );
 		dbDelta( $sql_bcontacts );
 		dbDelta( $sql_bruns );
-		dbDelta( $sql_conversations );
-		dbDelta( $sql_messages );
-
-		// Ensure a default verify token exists for the webhook.
-		$settings = (array) get_option( 'capf_settings', array() );
-		if ( empty( $settings['webhook_verify_token'] ) ) {
-			$settings['webhook_verify_token'] = wp_generate_password( 32, false );
-			update_option( 'capf_settings', $settings );
-		}
 
 		update_option( 'capf_db_version', CAPF_VERSION );
 	}
@@ -237,10 +193,10 @@ class CAPF_Activator {
 		// Add integration_slug + trigger_key to capf_logs if missing (fresh installs
 		// before v0.0.1 used an older schema without these columns).
 		$col = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-			$wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', $wpdb->prefix . 'capf_logs', 'integration_slug' )
+			$wpdb->prepare( "SHOW COLUMNS FROM %i LIKE 'integration_slug'", $wpdb->prefix . 'capf_logs' )
 		);
 		if ( empty( $col ) ) {
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
 			$wpdb->query(
 				$wpdb->prepare(
 					'ALTER TABLE %i ADD COLUMN `integration_slug` VARCHAR(50) NOT NULL DEFAULT %s AFTER `response`, ADD COLUMN `trigger_key` VARCHAR(100) NOT NULL DEFAULT %s AFTER `integration_slug`',
@@ -249,15 +205,14 @@ class CAPF_Activator {
 					''
 				)
 			);
-			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
 		}
 
 		// Add integration_slug to capf_funnels if missing.
 		$col2 = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-			$wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', $wpdb->prefix . 'capf_funnels', 'integration_slug' )
+			$wpdb->prepare( "SHOW COLUMNS FROM %i LIKE 'integration_slug'", $wpdb->prefix . 'capf_funnels' )
 		);
 		if ( empty( $col2 ) ) {
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
 			$wpdb->query(
 				$wpdb->prepare(
 					'ALTER TABLE %i ADD COLUMN `integration_slug` VARCHAR(50) NOT NULL DEFAULT %s AFTER `trigger_event`',
@@ -265,7 +220,6 @@ class CAPF_Activator {
 					''
 				)
 			);
-			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
 		}
 
 		// Index used by the log retention cleanup and by date sorting.
@@ -307,9 +261,9 @@ class CAPF_Activator {
 			return; // Fresh install - the table is created with the final schema.
 		}
 
-		$has_label   = ! empty(
+		$has_label = ! empty(
 			$wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-				$wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', $table, 'template_label' )
+				$wpdb->prepare( "SHOW COLUMNS FROM %i LIKE 'template_label'", $table )
 			)
 		);
 		$has_old_key = ! empty(
@@ -323,15 +277,15 @@ class CAPF_Activator {
 		}
 
 		if ( ! $has_label ) {
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
 			$wpdb->query(
 				$wpdb->prepare(
-					'ALTER TABLE %i
+					"ALTER TABLE %i
 						ADD COLUMN `template_label` VARCHAR(100) NOT NULL DEFAULT %s AFTER `trigger_key`,
 						ADD COLUMN `message_type` VARCHAR(10) NOT NULL DEFAULT %s AFTER `template_body`,
 						ADD COLUMN `template_name` VARCHAR(200) NOT NULL DEFAULT %s AFTER `message_type`,
 						ADD COLUMN `template_language` VARCHAR(20) NOT NULL DEFAULT %s AFTER `template_name`,
-						ADD COLUMN `template_no_variables` TINYINT(1) NOT NULL DEFAULT 0 AFTER `template_language`',
+						ADD COLUMN `template_no_variables` TINYINT(1) NOT NULL DEFAULT 0 AFTER `template_language`",
 					$table,
 					'default',
 					'text',
@@ -339,7 +293,6 @@ class CAPF_Activator {
 					'en_US'
 				)
 			);
-			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
 		}
 
 		// Backfill each pre-existing row's message settings from the old
@@ -362,7 +315,6 @@ class CAPF_Activator {
 			}
 
 			$cfg = (array) ( $old_settings[ $row->integration_slug ] ?? array() );
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->update(
 				$table,
 				array(
@@ -391,46 +343,6 @@ class CAPF_Activator {
 		if ( $has_old_key ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
 			$wpdb->query( $wpdb->prepare( 'ALTER TABLE %i DROP INDEX integration_trigger', $table ) );
-		}
-	}
-
-	/**
-	 * Encrypt any legacy plaintext access tokens in settings and broadcasts.
-	 */
-	private static function maybe_encrypt_stored_tokens() {
-		if ( ! class_exists( 'CAPF_WhatsApp_API' ) ) {
-			require_once dirname( __FILE__ ) . '/class-capf-whatsapp-api.php';
-		}
-
-		// 1. Settings token.
-		$settings = (array) get_option( 'capf_settings', array() );
-		if ( ! empty( $settings['access_token'] ) && 0 !== strpos( (string) $settings['access_token'], 'capf_enc:' ) ) {
-			$settings['access_token'] = CAPF_WhatsApp_API::encrypt_token( (string) $settings['access_token'] );
-			update_option( 'capf_settings', $settings );
-		}
-
-		// 2. Broadcasts custom tokens.
-		global $wpdb;
-		$table_broadcasts = $wpdb->prefix . 'capf_broadcasts';
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_broadcasts ) ) === $table_broadcasts ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-			$rows = $wpdb->get_results(
-				"SELECT id, access_token FROM {$table_broadcasts} WHERE credentials_mode = 'custom' AND access_token != '' AND access_token NOT LIKE 'capf_enc:%'"
-			);
-			if ( ! empty( $rows ) ) {
-				foreach ( $rows as $row ) {
-					$encrypted = CAPF_WhatsApp_API::encrypt_token( (string) $row->access_token );
-					// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-					$wpdb->update(
-						$table_broadcasts,
-						array( 'access_token' => $encrypted ),
-						array( 'id' => $row->id ),
-						array( '%s' ),
-						array( '%d' )
-					);
-				}
-			}
 		}
 	}
 

@@ -2,9 +2,9 @@
 Contributors: devangvachheta
 Tags: whatsapp, woocommerce, automation, notifications, whatsapp cloud api
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.6
+Stable tag: 1.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -129,6 +129,7 @@ With automated order notifications, bulk broadcasts, multi step funnels, dynamic
 == YouTube Tutorials ==
 
 * [How to Get Your WhatsApp Cloud API Credentials](https://www.youtube.com/watch?v=zpi1CsV61rs) : Step-by-step walkthrough for creating your Meta App and getting the Access Token, Phone Number ID, and Business Account ID needed to connect Captain Funnel.
+* [WooCommerce to WhatsApp Automation](https://www.youtube.com/watch?v=7-Vs9TelUMs) : Learn how to connect WooCommerce to WhatsApp and send automated messages when an order status changes.
 * [Elementor Form to WhatsApp Automation in 2 Minutes](https://www.youtube.com/watch?v=oKRAqUe_keI) : Learn how to connect Elementor Forms to WhatsApp and send automated messages when a form is submitted.
 * [Contact Form 7 to WhatsApp Automation in 3 Minutes](https://www.youtube.com/watch?v=rh6UHleyRj8) : Learn how to connect Contact Form 7 to WhatsApp and send automated messages when a form is submitted.
 * [Gravity Forms to WhatsApp Automation in 2 Minutes](https://www.youtube.com/watch?v=tV7O60zjdTQ) : Learn how to connect Gravity Forms to WhatsApp and send automated messages when a form is submitted.
@@ -217,15 +218,6 @@ Yes. Use <strong>Funnels</strong> to build a multi step automation sequence. Eac
 
 Captain Funnel integrates with WooCommerce, Easy Digital Downloads, Elementor Forms, WPForms, Contact Form 7, Gravity Forms, Fluent Forms, Ninja Forms, Formidable Forms, Forminator, LearnDash, Tutor LMS, LifterLMS, MemberPress, Paid Memberships Pro, Restrict Content Pro, Amelia, Bookly, MotoPress Booking, and User Registration, plus a Custom Automation option for your own events.
 
-= How do I connect the WhatsApp webhook for the Inbox? =
-
-To receive customer WhatsApp replies in your WordPress Inbox:
-1. In WordPress admin, go to Captain Funnel → Settings, turn on the "Enable WhatsApp Inbox" toggle, enter your Meta App Secret, and click "Save Settings". (Note: The toggle must be enabled and saved FIRST before Meta can verify the webhook, as the webhook endpoint responds with 403 when inbox is disabled).
-2. Copy the Callback URL and Verify Token from Settings.
-3. In your Meta App Dashboard, navigate to WhatsApp → Configuration.
-4. Under the Webhook section, click Edit, paste the Callback URL and Verify Token, then click "Verify and save".
-5. Click "Manage webhook fields" and subscribe to the "messages" field.
-
 = Does this plugin store customer data? =
 
 The plugin logs message delivery status, including phone number, message content, status, and timestamp, in a local WordPress database table. This data is only used to display the Logs screen and is removed when the plugin is uninstalled.
@@ -253,44 +245,44 @@ WhatsApp is a trademark of Meta Platforms, Inc. This plugin is not affiliated wi
 == Screenshots ==
 
 1. Dashboard with WhatsApp message statistics
-2. Settings page with Meta WhatsApp Cloud API credentials
-3. Integrations page with 17+ supported plugins
-4. Message Templates editor with dynamic variables
-5. Funnels multi step automation builder
-6. Bulk WhatsApp Broadcasts campaign builder
-7. Message Logs with delivery status tracking
-8. Plugin Rollback screen for restoring previous versions
-9. Chat Widget setup wizard with popup style selection and live preview
+2. Integrations page with 20+ supported plugins
+3. Chat Widget setup wizard with popup style selection and live preview
+4. Settings page with Meta WhatsApp Cloud API credentials
+5. Message Templates editor with dynamic variables
+6. Funnels multi step automation builder
+7. Bulk WhatsApp Broadcasts campaign builder
+8. Message Logs with delivery status tracking
 
 == External Services ==
 
-This plugin integrates with the following external services:
+This plugin sends data to the <strong>Meta WhatsApp Cloud API</strong> (graph.facebook.com) to deliver WhatsApp messages to your customers. This connection is required for the plugin to function.
 
-1. <strong>Meta WhatsApp Cloud API (graph.facebook.com)</strong>
-This connection is required to deliver automated WhatsApp notifications to your customers.
 * Service: Meta WhatsApp Cloud API
 * URL: https://graph.facebook.com/
 * Terms of Service: https://www.whatsapp.com/legal/business-policy/
 * Privacy Policy: https://www.whatsapp.com/legal/privacy-policy-eea
-* Data sent: Customer phone number (to deliver the WhatsApp message) and message content configured by the administrator in Templates, Funnels, or Broadcasts. Messages are only sent when explicitly triggered by configured site events (orders, form submissions, or broadcasts).
 
-2. <strong>YouTube (Google LLC) - Admin screens only</strong>
-The plugin admin Dashboard displays tutorial video thumbnails loaded from img.youtube.com, and the Documentation screen embeds tutorial videos via youtube-nocookie.com (YouTube's privacy-enhanced mode).
-* Service: YouTube (Google LLC)
-* Terms of Service: https://www.youtube.com/t/terms
-* Privacy Policy: https://policies.google.com/privacy
-* Data sent: Requests are made solely by the administrator's browser when viewing the admin Dashboard or Documentation screen. Site visitors are never affected.
+By installing and configuring this plugin, you agree to the Meta WhatsApp Business Policy. Messages are only sent when explicitly triggered by site events, such as an order status change, a form submission, a funnel step, or a broadcast campaign you create. No data is sent without the site admin's own configuration and intent.
 
-3. <strong>Optional Feedback & Rating API (captain-data-4o8w.onrender.com) - Admin screens only</strong>
-When an administrator voluntarily submits an optional star rating or deactivation feedback:
-* Service: Captain Plugin Feedback API
+<strong>Data sent to the Meta WhatsApp Cloud API:</strong>
+
+* <strong>Customer phone number</strong> : Used to deliver the WhatsApp message
+* <strong>Message content</strong> : The message text configured by the site admin in Templates, Funnels, or Broadcasts
+
+<strong>Captain Data service (optional features only):</strong>
+
+The plugin author runs a small service at captain-data-4o8w.onrender.com. The plugin contacts it only through the three optional features below, and only after an admin action. Nothing is sent in the background, and nothing is sent about your visitors or your customers.
+
+1. <strong>Welcome screen</strong>: when an admin clicks "Continue" on the first screen after installing, the plugin sends the WordPress version, PHP version, site URL, site language, web server software, plugin name and the date. "Skip" sends nothing. If the admin then subscribes to the newsletter, the email address they type is sent together with the plugin name.
+2. <strong>Rating prompt</strong>: when an admin picks a rating from 1 to 5, the plugin sends the rating, the plugin name and the plugin version. Optional written feedback is sent if the admin submits it. The admin email, site URL, WordPress version and PHP version are sent only if the admin ticks the consent box on the prompt.
+3. <strong>Deactivation feedback</strong>: when an admin clicks "Submit & Deactivate" on the Plugins screen, the plugin sends the chosen answer, the optional message, the WordPress version, PHP version, site URL, plugin name, plugin version, browser name and the date. "Skip & Deactivate" sends nothing.
+
+* Service: Captain Data API, operated by the plugin author
 * URL: https://captain-data-4o8w.onrender.com/api/
-* Data sent on voluntary deactivation feedback: Selected feedback reason, optional message, site URL, WordPress & PHP version, and browser name. If the administrator chooses "Skip & Deactivate", no data is collected or sent.
-* Data sent on voluntary rating submission: Star rating (1-5) and optional message. If the administrator explicitly checks the consent checkbox, site URL, admin email, WordPress & PHP version are also sent.
 
 <strong>Visitor Privacy:</strong>
 
-No visitor or customer tracking is performed by this plugin. No tracking or analytics scripts are loaded on the front-end. All WhatsApp Cloud API credentials and customer records remain strictly in your local WordPress database.
+The plugin does not track your site visitors. All API credentials are stored locally in your own WordPress database. Transients are used to throttle token expiry emails (once per day) and to limit how often one phone number can receive a form-triggered message. The rating prompt, the welcome screen and the deactivation feedback described above are the only features that send site or admin information to the plugin author. The message log is stored in your own database, and a suggested privacy policy text, a personal data exporter and an eraser are included under Tools.
 
 <strong>Source Code:</strong>
 
@@ -298,83 +290,44 @@ The full source code, including build tools, is included in the plugin package u
 
 == Changelog ==
 
-= 1.2.6 (03/12/2026) =
-
-* New : Two-Way WhatsApp Inbox : Receive incoming customer messages and reply directly from WordPress admin.
-* New : Meta Webhook Endpoint : Added public REST route capf/v1/webhook with hub verification (GET) and HMAC-SHA256 signature verification (POST).
-* New : 24-Hour Customer Service Window : Automatically enforced on free-form replies with approved template fallback.
-* New : Outbound Message Tracking : Automatically record broadcasts, funnels, and integration messages in matching conversation threads with real-time delivery and read receipts.
-* New : Inbox Retention : Added configurable message retention period (default 90 days, 0 = keep forever) purged daily.
-* Privacy & GDPR : Added personal data export and erasure integration for inbox conversations and messages.
-* Improved : Brand Logo : Updated Captain Funnel logo across the WordPress admin menu, navigation sidebar, Our Products, and Quick Support.
-* Fix : AI Abilities (MCP) Registration : Updated ability registration to use standard `permission_callback` and `execute_callback` keys for full compatibility with WordPress 6.9+ Abilities API.
-* Security : Token Encryption At Rest : Meta WhatsApp access tokens are now encrypted in the database using AES-256-CBC, and the debug token verification uses POST body parameters.
-* Security : REST Trigger Rate Limiting : Added brute-force protection, rate limiting, and 16-character minimum key requirement to the custom trigger webhook.
-* Security : Removed Debug Parameters : Removed unauthenticated `capf_reset_rating` and `capf_preview_rating` debug parameter handlers.
-* Privacy : External Services Disclosure : Added clear disclosure of external services in documentation, and ensured clicking "Skip & Deactivate" sends zero data.
-* Fix : Uninstall Cleanup : Added complete cleanup for all plugin options, transients, and user metadata upon uninstallation.
-* Performance : Chat Widget Click Tracker : Added global rate limiting to the chat widget click counter to prevent bot floods and transient bloat.
-
-= 1.2.5 (05/11/2026) =
-
-* New : Integrations Default Screen : Integrations is now the primary landing screen upon installation and activation, making it quick and intuitive to connect apps right away.
+= 1.3.0 (18/12/2026) =
+* New: Video : The WooCommerce to WhatsApp walkthrough is available on the WooCommerce card of the Integrations page, in the WooCommerce documentation, on the dashboard and in this readme.
+* Improvement: Funnels and Broadcasts : A new empty state with quick-start funnels and broadcasts. The funnel trigger list always shows the seven WooCommerce order statuses and explains when WooCommerce is not active. The funnels page text now says that every funnel has its own message steps.
 * Fix: Minor bug fixes and overall improvements for better stability and performance.
 
-= 1.2.4 (08/10/2026) =
-
-* Fix : Plugin Notices On Captain Funnel Screens : The "WP-Cron is disabled" warning and the "enabled integration plugin is missing" warning were hidden on the plugin's own screens; they are now shown at the top of the page content, clear of the sidebar, and follow the light and dark theme.
-* Fix : Switching Off A Missing Integration : An integration that was switched on but whose plugin is not installed showed a greyed-out, locked toggle, so it could not be switched off as the warning asked; the toggle now shows as on and can be switched off.
-* Fix : Site Name In Messages : The {site_name} variable, funnel messages, the test message, and the token expiry email sent the site title with HTML entities (for example "&amp;" instead of "&"); the site name is now sent as plain text.
-* Fix : Broadcast Saving & Resending : Saving a broadcast without a credentials mode or recurrence no longer raises PHP warnings, and "Resend to All" / "Resend Failed" now return a clear error for a broadcast that no longer exists.
-* Fix : Broadcast Run History Filters : The Today, This Week, and This Month filters now use the site time zone.
-* Fix : Log Retention Time Zone : The automatic log cleanup now compares dates in the site time zone instead of the database server's time zone.
-* Fix : Message Logs Pagination : Page number and page size are now kept within safe limits, preventing a database error on an invalid page, and log entries keep their source label after an integration is switched off.
-* Fix : WooCommerce Settings Visibility : The order status and "Require phone at checkout" settings, and the chat widget's WooCommerce options, were hidden when the WooCommerce integration was switched off even though WooCommerce was active.
-* Fix : Chat Widget Device Visibility : The "Desktop only" and "Mobile only" options now also work on pages served from a page cache.
-* Fix : Chat Widget Assets : The chat widget's CSS and JavaScript are no longer loaded on pages where the widget has no agents to show.
-* Security : Per-Form Settings Permissions : Contact Form 7 and Gravity Forms per-form WhatsApp settings now check that the user may edit that form before saving.
-* Security : Input & Query Hardening : The named template message type is sanitized before use, the logs query is built without interpolated SQL, and table names in the uninstall routine are passed through a prepared query.
-* Improved : Chat Widget Accessibility : The popup is announced as a dialog, the launcher button reports whether the popup is open, and the Escape key closes the popup and returns focus to the button.
-* Improved : Chat Widget RTL Support : Widget text now follows the page direction on right-to-left sites.
-* Improved : Privacy & Performance : The admin dashboard no longer loads a font from Google Fonts and uses the same system font stack as wp-admin, and documentation videos use YouTube's privacy-enhanced mode.
-* Improved : Translations : API error messages, broadcast and log messages, and the token expiry email are now translatable.
-* Improved : Admin Menu Icon : The menu icon styles are now added through a registered stylesheet without !important.
-* Improved : Code Quality : WordPress Coding Standards (WPCS) clean-up across the plugin, and the duplicated broadcast template-sending code now uses the shared sender.
-
 = 1.2.3 (05/10/2026) =
-
-* Fix : Custom Automation Post Published Error : Resolved a fatal error that occurred as soon as a template was saved for the "Post Published" notification, ensuring it now sends correctly.
-* Fix : Custom Automation Comment Approved Trigger : Fixed an issue where "Comment Approved" never fired on current WordPress versions; it now fires once upon comment approval, including those approved on submit.
-* Fix : Custom Automation Notification Triggers & Scope : Updated "Post Published" to cover public post types only and skip during imports, and ensured "User Role Changed" no longer fires for new registrations.
-* Fix : Contact Form 7 Duplicate Protection : Fixed an issue where a message was dropped for every other visitor of the same form for a minute after a submission, updating duplicate protection to rely on the submitted data.
-* Fix : Upgrade & Migration Repair : Fixed an issue where sites updating from versions before named templates retained the old unique key and missed the backfill of their message settings, ensuring the migration now runs before table updates to repair these sites.
-* Fix : Broadcast Duplicate Prevention : Contacts are now claimed before sending to prevent double clicks, second tabs, or cron events from sending the same message twice.
-* Fix : Broadcast Scheduling & Credentials : Scheduled broadcasts now send multiple batches per cron run and continue a minute later instead of waiting an hour, while invalid credentials properly stop the broadcast rather than marking contacts as failed.
-* Fix : Broadcast Recurrence & Time Zone : Monthly recurrence is now calculated from the previous run to prevent late finishes from skipping a month, invalid schedule dates are rejected, and the site time zone is displayed next to the time field.
-* Fix : Broadcast Tokens & Phone Number Validation : Custom tokens that expire no longer send the global token's expiry email, and phone numbers longer than 15 digits are now skipped.
-* Fix : Order Notification Statuses : Fixed an issue where unticking all statuses in Settings still sent notifications, and ensured all statuses remain active by default before the first save.
-* Fix : Funnel Step IDs & Follow-Up Handling : Preserved step IDs when editing a funnel so queued follow-ups still send, and ensured follow-ups are skipped if the funnel or step is paused, or if the order is cancelled, refunded, or failed.
-* Fix : Funnel Message Backslashes : Fixed an issue where backslashes in step messages were incorrectly removed.
-* Fix : WooCommerce High-Performance Order Storage Compatibility : Declared compatibility with High-Performance Order Storage (HPOS), updated tracking numbers and delivery dates to be read through the order object, and ensured billing addresses preserve their line separators.
-* Fix : WooCommerce Order Total Currency Entity : Fixed an issue where the order total incorrectly contained an HTML currency entity.
-* Fix : WPForms Toggle & Field Detection : Fixed an issue allowing forms to be toggled off again, and updated field detection to locate name and email fields by their field type.
-* Fix : Template Message Parameter Cleaning : Cleaned values containing line breaks, tabs, multiple spaces, or a pipe (|) before sending them as template parameters to prevent Meta parameter errors.
-* Fix : Bookly, Formidable, and Easy Digital Downloads Integration : Resolved fatal errors caused by missing methods in third-party plugins, and added full support for EDD 3 order status changes.
-* Fix : Floating Chat Widget Matching & Caching : Updated include and exclude lists to match pages and posts only, ensured the click counter functions correctly on cached pages, and stored the counter in its own dedicated option
-* Fix : Chat Widget WooCommerce Visibility Setting : Removed the unused WooCommerce visibility setting from the chat widget.
-* Fix : Message Logs ID & Result Persistence : Fixed an issue where clearing message logs reset log IDs, preventing queued messages from incorrectly writing their results to newer, unrelated rows.
-* Fix : Uninstall Data Cleanup : Ensured queued messages, Contact Form 7 per-form settings, and temporary data are properly removed upon uninstallation, while allowing data retention by adding define( 'CAPF_KEEP_DATA_ON_UNINSTALL', true ); to wp-config.php
-* Fix : Version Rollback : Built package addresses securely on the server, ensured users require proper permissions to install plugins, and respected disabled file modifications.
-* Security : Password Reset & License Key Logging Protection : Password reset links and license keys are no longer stored in the message log, and a reset message is restricted to at most once every five minutes per account.
-* Security : Form-Triggered Message Rate Limiting : Limited form-triggered messages to one per number and trigger per minute and ten per number per day, with both limits customizable using the capf_form_cooldown_seconds and capf_form_daily_cap filters.
-* Security : Integration Error Isolation : Errors inside individual integrations are now caught and written to the message log instead of interrupting the checkout, form, or post save process they ran in.
-* Security : Token Header Transmission & Phone Number ID Validation : The token used to check its own expiry is now sent securely in a request header, and Phone Number IDs are validated to ensure they contain digits only.
-* Improved : Phone Number Country Code & Formatting : Added a new Default Country Code setting where local numbers automatically receive the billing country's code (from WooCommerce) or the default code, while numbers starting with + or 00 remain unchanged.
-* Improved : Custom Automation Webhook API & Validation : Webhook API keys can now be created directly from the integration page, and the endpoint now responds with an error when given an invalid phone number.
-* Improved : Privacy Policy & Data Management : Added suggested privacy policy text along with personal data export and erase tools for the message log, while automatically deleting log entries after 90 days (customizable via the capf_log_retention_days filter).
+* Fix: Custom Automation : The "Post Published" notification caused a fatal error as soon as a template was saved for it. It now sends correctly.
+* Fix: Custom Automation : "Comment Approved" never fired on current WordPress versions. It now fires once when a comment is approved, including comments approved on submit.
+* Fix: Custom Automation : "Post Published" now covers public post types only and is skipped during imports. "User Role Changed" no longer fires for new registrations.
+* Fix: Upgrade : Sites that updated from a version before named templates could keep the old unique key and miss the backfill of their message settings. The migration now runs before the tables are updated and repairs these sites.
+* Fix: Contact Form 7 : A message was dropped for every other visitor of the same form for a minute after a submission. Duplicate protection now uses the submitted data.
+* Fix: Broadcasts : Contacts are claimed before sending, so a double click, a second tab or the cron event can no longer send the same message twice.
+* Fix: Broadcasts : Scheduled broadcasts now send several batches per cron run and continue a minute later instead of waiting an hour. Invalid credentials stop the broadcast instead of marking every contact as failed.
+* Fix: Broadcasts : Monthly recurrence is calculated from the previous run, so a broadcast that finishes late no longer skips a month. An invalid schedule date is rejected, and the site time zone is shown next to the time field.
+* Fix: Broadcasts : A custom token that expires no longer sends the expiry email meant for the global token. Phone numbers longer than 15 digits are skipped.
+* Fix: Order notifications : When all statuses are unticked in Settings, no order notification is sent. Before the first save all statuses stay active.
+* Fix: Funnels : Editing a funnel keeps the step IDs, so follow-ups that are already queued still send. Follow-ups are skipped when the funnel or step is paused, or when the order was cancelled, refunded or failed. Backslashes in step messages are no longer removed.
+* Fix: WooCommerce : High-Performance Order Storage is declared as compatible. Tracking number and delivery date are read through the order object. The billing address keeps its line separators.
+* Fix: WooCommerce : The order total no longer contains an HTML currency entity.
+* Fix: WPForms : A form can be switched off again, and the name and email are found by field type.
+* Fix: Template messages : Values with line breaks, tabs, several spaces or a "|" are cleaned before they are sent as template parameters, which avoids Meta parameter errors.
+* Fix: Bookly, Formidable and Easy Digital Downloads : Missing methods in the other plugin no longer cause a fatal error. EDD 3 order status changes are supported.
+* Fix: Floating chat widget : Include and exclude lists now match pages and posts only, and the click counter works on cached pages. The counter is stored in its own option.
+* Fix: The unused chat widget WooCommerce visibility setting was removed.
+* Fix: WP-Cron : The recurring event is created again when it is missing, and a notice is shown on the plugin screens when WP-Cron is disabled.
+* Fix: Message logs : Clearing the logs no longer resets the log IDs. Queued messages could write their result to a newer, unrelated row.
+* Fix: Uninstall : Queued messages, Contact Form 7 per-form settings and temporary data are removed. Add define( 'CAPF_KEEP_DATA_ON_UNINSTALL', true ); to wp-config.php to keep the data.
+* Fix: Version Rollback : The package address is built on the server, and the user needs the permission to install plugins. Disabled file modifications are respected.
+* Fix: Branding : Remaining "WA Funnel" texts now read "Captain Funnel". Emoji and exclamation marks were removed from messages and the test message.
+* Security: Password reset links and license keys are not stored in the message log, and a reset message is sent at most once every five minutes per account.
+* Security: Form-triggered messages are limited to one per number and trigger per minute and ten per number per day. Both limits can be changed with the capf_form_cooldown_seconds and capf_form_daily_cap filters.
+* Security: An error inside one integration is caught and written to the message log instead of stopping the checkout, form or post save it ran in.
+* Security: The token used to check its own expiry is sent in a request header. The Phone Number ID must contain digits only.
+* Improvement: Phone numbers : New Default Country Code setting. Local numbers get the code of the billing country (WooCommerce) or this default. Numbers that start with + or 00 are left as entered.
+* Improvement: Custom Automation : The webhook API key can now be created from the integration page. The endpoint answers with an error for an invalid phone number.
+* Improvement: Privacy : Suggested privacy policy text, personal data export and erase tools for the message log. Log entries are deleted after 90 days (filter: capf_log_retention_days)
 
 = 1.2.2 (28/09/2026) =
-
 * Improvement: Integrations : The Integration Editor page now shows the integration's own name and icon in its header, so it is clear which integration you are configuring.
 * Improvement: Dark mode : Fixed several places where colors did not adapt correctly in dark mode, including the Integrations page's Installed status, the per-integration YouTube tutorial button, and the Quick Support panel's Free badge and tool icons.
 * Improvement: Rebranded plugin credit, documentation links, and social links to Captain InfoKit.
@@ -384,7 +337,6 @@ The full source code, including build tools, is included in the plugin package u
 * Removed: Removed a one-time notice about the Elementor Forms 1.1.0 change, no longer needed for current installs.
 
 = 1.2.1 (24/09/2026) =
-
 * New: Ninja Forms : Added a new integration, sends a WhatsApp notification when any Ninja Forms form is submitted.
 * New: Formidable Forms : Added a new integration, sends a WhatsApp notification when any Formidable Forms entry is created.
 * New: Forminator : Added a new integration, sends a WhatsApp notification when any Forminator form is submitted.
@@ -398,7 +350,6 @@ The full source code, including build tools, is included in the plugin package u
 * Fix: Copy : Removed stray em dashes from plugin and documentation text.
 
 = 1.2.0 (16/09/2026) =
-
 * New: WhatsApp Chat Widget : Added a new Chat Widget section for creating and customizing your WhatsApp chat button.
 * New: WhatsApp Chat Widget : Customizable floating button, greeting popup, multiple agents, business hours, and visibility rules.
 * New: WhatsApp Chat Widget : Added click tracking, Google Analytics events, and a five-step setup wizard with live preview.
@@ -416,7 +367,6 @@ The full source code, including build tools, is included in the plugin package u
 * Fix: Minor bug fixes and overall improvements for better stability and performance.
 
 = 1.1.0 (07/09/2026) =
-
 * New: Elementor Forms : Added a native "WhatsApp (Captain Funnel)" action under Actions After Submit.
 * New: Elementor Forms : Added a Template dropdown in the "WhatsApp (Captain Funnel)" section to select a configured WhatsApp template after enabling the action.
 * New: Elementor Forms : Added an Elementor Forms integration video to the Integrations page, showing how to set up the "WhatsApp (Captain Funnel)" action.
@@ -430,7 +380,6 @@ The full source code, including build tools, is included in the plugin package u
 * Fix: Minor bug fixes and overall improvements for better stability and performance.
 
 = 1.0.0 (01/09/2026) =
-
 * New: Initial release.
 * New: Automated WooCommerce order status notifications via the Meta WhatsApp Cloud API, supporting Pending, Processing, Completed, Cancelled, Refunded, and Failed statuses.
 * New: Bulk WhatsApp Broadcasts, campaigns to large contact lists using your own custom WhatsApp Cloud API app or the plugin's global Settings credentials, sent immediately, scheduled, or repeated monthly, with full run history.
@@ -451,5 +400,5 @@ The full source code, including build tools, is included in the plugin package u
 
 == Upgrade Notice ==
 
-= 1.2.6 =
-Adds the Two-Way WhatsApp Inbox with Meta webhook support, updates the brand logo, updates AI Abilities (MCP) registration for WP 6.9+ compatibility, adds token encryption at rest, strengthens webhook security with rate limiting, improves uninstall cleanup, and optimizes chat widget tracking.
+= 1.3.0 =
+Adds the WooCommerce video guide, a new logo and brand color, an empty state with quick-start templates for Funnels and Broadcasts, a rating prompt, deactivation feedback and a welcome screen, and the fixes from 1.2.3: fatal errors and double sends in Custom Automation and Broadcasts, a repaired templates upgrade, and a Default Country Code setting. Back up the database before updating.

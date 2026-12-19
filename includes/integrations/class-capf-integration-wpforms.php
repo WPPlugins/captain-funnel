@@ -16,37 +16,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class CAPF_Integration_WPForms extends CAPF_Integration_Base {
 
-	/**
-	 * {@inheritDoc}
-	 */
-	public function get_slug(): string {
-		return 'wpforms';
-	}
+	public function get_slug(): string     { return 'wpforms'; }
+	public function get_label(): string    { return 'WPForms'; }
+	public function get_category(): string { return 'Form Submissions'; }
+	public function get_plugin_file(): string { return 'wpforms-lite/wpforms.php|wpforms/wpforms.php'; }
 
-	/**
-	 * {@inheritDoc}
-	 */
-	public function get_label(): string {
-		return 'WPForms';
-	}
-
-	/**
-	 * {@inheritDoc}
-	 */
-	public function get_category(): string {
-		return 'Form Submissions';
-	}
-
-	/**
-	 * {@inheritDoc}
-	 */
-	public function get_plugin_file(): string {
-		return 'wpforms-lite/wpforms.php|wpforms/wpforms.php';
-	}
-
-	/**
-	 * {@inheritDoc}
-	 */
 	public function get_triggers(): array {
 		return array(
 			'wpforms_submitted' => array(
@@ -57,9 +31,6 @@ class CAPF_Integration_WPForms extends CAPF_Integration_Base {
 		);
 	}
 
-	/**
-	 * {@inheritDoc}
-	 */
 	public function register_hooks(): void {
 		add_action( 'wpforms_process_complete', array( $this, 'on_submit' ), 10, 4 );
 
@@ -113,11 +84,6 @@ class CAPF_Integration_WPForms extends CAPF_Integration_Base {
 		return '';
 	}
 
-	/**
-	 * Get common form vars.
-	 *
-	 * @return array
-	 */
 	private function get_common_form_vars(): array {
 		return array(
 			'{form_name}'    => __( 'Form title', 'captain-funnel' ),

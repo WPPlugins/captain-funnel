@@ -27,7 +27,6 @@ class CAPF_Logger {
 
 		$table = $wpdb->prefix . 'capf_logs';
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table, no core API exists for it.
 		$inserted = $wpdb->insert(
 			$table,
 			array(
@@ -62,7 +61,6 @@ class CAPF_Logger {
 
 		$table = $wpdb->prefix . 'capf_logs';
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table, no core API exists for it.
 		$wpdb->update(
 			$table,
 			array(
@@ -174,17 +172,12 @@ class CAPF_Logger {
 		global $wpdb;
 		$table = $wpdb->prefix . 'capf_logs';
 
-		// created_at holds the site's local time (current_time( 'mysql' )), so
-		// the cutoff is built the same way rather than with the database
-		// server's NOW(), which can be in a different time zone.
-		$cutoff = wp_date( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS );
-
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Admin-triggered bulk delete; table name uses $wpdb->prefix only.
 		return $wpdb->query(
 			$wpdb->prepare(
-				'DELETE FROM %i WHERE created_at < %s',
+				'DELETE FROM %i WHERE created_at < DATE_SUB(NOW(), INTERVAL %d DAY)',
 				$table,
-				$cutoff
+				$days
 			)
 		);
 	}

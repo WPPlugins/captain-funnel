@@ -16,49 +16,24 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class CAPF_Integration_UserRegistration extends CAPF_Integration_Base {
 
-	/**
-	 * {@inheritDoc}
-	 */
-	public function get_slug(): string {
-		return 'user_registration';
-	}
+	public function get_slug(): string     { return 'user_registration'; }
+	public function get_label(): string    { return 'User Registration'; }
+	public function get_category(): string { return 'User Registration'; }
+	public function get_plugin_file(): string { return ''; } // WordPress core - always active.
 
-	/**
-	 * {@inheritDoc}
-	 */
-	public function get_label(): string {
-		return 'User Registration';
-	}
-
-	/**
-	 * {@inheritDoc}
-	 */
-	public function get_category(): string {
-		return 'User Registration';
-	}
-
-	/**
-	 * {@inheritDoc}
-	 */
-	public function get_plugin_file(): string {
-		return ''; } // WordPress core - always active.
-
-	/**
-	 * {@inheritDoc}
-	 */
 	public function get_triggers(): array {
 		$base_vars = array(
-			'{user_name}'     => __( 'User display name', 'captain-funnel' ),
-			'{user_login}'    => __( 'Username / login', 'captain-funnel' ),
-			'{user_email}'    => __( 'User email address', 'captain-funnel' ),
-			'{user_phone}'    => __( 'User phone (billing_phone meta)', 'captain-funnel' ),
-			'{user_role}'     => __( 'User role', 'captain-funnel' ),
-			'{register_date}' => __( 'Registration date', 'captain-funnel' ),
-			'{site_name}'     => __( 'Website name', 'captain-funnel' ),
+			'{user_name}'    => __( 'User display name', 'captain-funnel' ),
+			'{user_login}'   => __( 'Username / login', 'captain-funnel' ),
+			'{user_email}'   => __( 'User email address', 'captain-funnel' ),
+			'{user_phone}'   => __( 'User phone (billing_phone meta)', 'captain-funnel' ),
+			'{user_role}'    => __( 'User role', 'captain-funnel' ),
+			'{register_date}'=> __( 'Registration date', 'captain-funnel' ),
+			'{site_name}'    => __( 'Website name', 'captain-funnel' ),
 		);
 
 		return array(
-			'user_registered'     => array(
+			'user_registered'   => array(
 				'label'       => __( 'New User Registered', 'captain-funnel' ),
 				'description' => __( 'Fires when a new WordPress user registers.', 'captain-funnel' ),
 				'variables'   => $base_vars,
@@ -66,12 +41,9 @@ class CAPF_Integration_UserRegistration extends CAPF_Integration_Base {
 			'user_password_reset' => array(
 				'label'       => __( 'Password Reset Requested', 'captain-funnel' ),
 				'description' => __( 'Fires when user requests a password reset.', 'captain-funnel' ),
-				'variables'   => array_merge(
-					$base_vars,
-					array(
-						'{reset_link}' => __( 'Password reset URL', 'captain-funnel' ),
-					)
-				),
+				'variables'   => array_merge( $base_vars, array(
+					'{reset_link}' => __( 'Password reset URL', 'captain-funnel' ),
+				) ),
 			),
 		);
 	}
@@ -86,19 +58,11 @@ class CAPF_Integration_UserRegistration extends CAPF_Integration_Base {
 		return array( '{reset_link}' );
 	}
 
-	/**
-	 * {@inheritDoc}
-	 */
 	public function register_hooks(): void {
-		add_action( 'user_register', array( $this, 'on_register' ) );
+		add_action( 'user_register',    array( $this, 'on_register' ) );
 		add_action( 'retrieve_password_message', array( $this, 'capture_reset_link' ), 10, 4 );
 	}
 
-	/**
-	 * Handle the register event.
-	 *
-	 * @param int $user_id User ID.
-	 */
 	public function on_register( int $user_id ): void {
 		$user = get_user_by( 'id', $user_id );
 		if ( ! $user ) {
@@ -158,13 +122,13 @@ class CAPF_Integration_UserRegistration extends CAPF_Integration_Base {
 		$reset_link = network_site_url( "wp-login.php?action=rp&key={$key}&login=" . rawurlencode( $user_login ), 'login' );
 
 		$vars = array(
-			'{user_name}'     => $user_data->display_name,
-			'{user_login}'    => $user_login,
-			'{user_email}'    => $user_data->user_email,
-			'{user_phone}'    => $phone,
-			'{user_role}'     => implode( ', ', $user_data->roles ),
-			'{register_date}' => wp_date( get_option( 'date_format' ), strtotime( $user_data->user_registered ) ),
-			'{reset_link}'    => $reset_link,
+			'{user_name}'    => $user_data->display_name,
+			'{user_login}'   => $user_login,
+			'{user_email}'   => $user_data->user_email,
+			'{user_phone}'   => $phone,
+			'{user_role}'    => implode( ', ', $user_data->roles ),
+			'{register_date}'=> wp_date( get_option( 'date_format' ), strtotime( $user_data->user_registered ) ),
+			'{reset_link}'   => $reset_link,
 		);
 
 		$this->fire_trigger( 'user_password_reset', $phone, $vars, $user_data->ID );

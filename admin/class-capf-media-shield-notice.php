@@ -79,8 +79,15 @@ if ( ! class_exists( 'Capf_Media_Shield_Notice' ) ) {
 				return false;
 			}
 
+			// Never render inside any Captain plugin dashboard.
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
+			if ( 0 === strpos( $page, 'captain-' ) ) {
+				return false;
+			}
+
 			// 4. Targeted Screens: Media Library (upload.php), Add New Media (media-new.php),
-			// Plugins (plugins.php), Dashboard (index.php), or Captain plugin admin pages.
+			// Plugins (plugins.php), Dashboard (index.php).
 			global $pagenow;
 			$allowed_pages = array( 'upload.php', 'media-new.php', 'plugins.php', 'index.php' );
 			if ( isset( $pagenow ) && in_array( $pagenow, $allowed_pages, true ) ) {
@@ -95,9 +102,7 @@ if ( ! class_exists( 'Capf_Media_Shield_Notice' ) ) {
 				}
 			}
 
-			$is_captain_page = isset( $_GET['page'] ) && strpos( sanitize_text_field( wp_unslash( $_GET['page'] ) ), 'captain-' ) === 0;
-
-			return $is_captain_page;
+			return false;
 		}
 
 		/**
